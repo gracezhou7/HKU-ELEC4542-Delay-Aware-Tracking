@@ -140,20 +140,22 @@ def discover_splits(
             {"train": 0, "val": 10, "test": 15},
             seed,
         )
-        dance_train = {
-            path.name: _spec(path, path.name, 30.0, dataset="DanceTrack")
-            for path in dance_train_dirs
-        }
+        # DanceTrack's actual seqinfo.ini frameRate is 20 (not 30), so delay
+        # conversion must use the per-sequence metadata.  Fall back to 30 only
+        # for tiny synthetic fixtures that do not contain seqinfo.ini.
+        dance_train = {}
+        for path in dance_train_dirs:
+            fps, _, _ = _read_seqinfo(path)
+            dance_train[path.name] = _spec(
+                path, path.name, fps or 30.0, dataset="DanceTrack"
+            )
         dance_val_by_name = {path.name: path for path in dance_val_dirs}
         dance_specs: Dict[str, SequenceSpec] = dict(dance_train)
-        dance_specs.update(
-            {
-                name: _spec(
-                    dance_val_by_name[name], name, 30.0, dataset="DanceTrack"
-                )
-                for name in dance_val_by_name
-            }
-        )
+        for name, path in dance_val_by_name.items():
+            fps, _, _ = _read_seqinfo(path)
+            dance_specs[name] = _spec(
+                path, name, fps or 30.0, dataset="DanceTrack"
+            )
         result["DanceTrack"] = {
             "train": dance_train,
             "val": {name: dance_specs[name] for name in dance_val_split["val"]},

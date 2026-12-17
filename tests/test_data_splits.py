@@ -116,6 +116,11 @@ class SplitNamesTests(unittest.TestCase):
             base = root / "DanceTrack" / "dancetrack"
             self._make_sequences(base / "train", "dance_train", 40)
             self._make_sequences(base / "val", "dance_val", 25)
+            for split in ("train", "val"):
+                for sequence_dir in (base / split).iterdir():
+                    (sequence_dir / "seqinfo.ini").write_text(
+                        "[Sequence]\nframeRate=20\n", encoding="utf-8"
+                    )
 
             splits = discover_splits(root, strict=False)
 
@@ -125,6 +130,7 @@ class SplitNamesTests(unittest.TestCase):
             self.assertEqual(len(splits["DanceTrack"]["test"]), 15)
             for split in splits["DanceTrack"].values():
                 self.assertTrue(all(spec.dataset == "DanceTrack" for spec in split.values()))
+                self.assertTrue(all(spec.fps == 20.0 for spec in split.values()))
 
     @staticmethod
     def _make_sequences(parent, prefix, count):

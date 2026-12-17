@@ -36,6 +36,10 @@ data/raw/
 Only annotations and `seqinfo.ini` are needed. Images are optional and are not
 used by the models.
 
+Important: DanceTrack's actual `seqinfo.ini` has `frameRate=20` (not 30).  The
+code reads the per-sequence frame rate for DanceTrack/MOT17 and uses 30 for
+DTB70.  A hard-coded 30 for DanceTrack would make every delay 1.5x too large.
+
 ## Setup
 
 ```bash
