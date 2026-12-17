@@ -1,4 +1,5 @@
 .venv/
+.deps*/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -6,3 +7,4 @@ __pycache__/
 *.egg-info/
 data/raw/
 data/processed/
+runs/

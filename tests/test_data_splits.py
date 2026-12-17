@@ -110,6 +110,22 @@ class SplitNamesTests(unittest.TestCase):
                 )
             )
 
+    def test_discovers_official_nested_dancetrack_layout_and_dataset_tags(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            base = root / "DanceTrack" / "dancetrack"
+            self._make_sequences(base / "train", "dance_train", 40)
+            self._make_sequences(base / "val", "dance_val", 25)
+
+            splits = discover_splits(root, strict=False)
+
+            self.assertIn("DanceTrack", splits)
+            self.assertEqual(len(splits["DanceTrack"]["train"]), 40)
+            self.assertEqual(len(splits["DanceTrack"]["val"]), 10)
+            self.assertEqual(len(splits["DanceTrack"]["test"]), 15)
+            for split in splits["DanceTrack"].values():
+                self.assertTrue(all(spec.dataset == "DanceTrack" for spec in split.values()))
+
     @staticmethod
     def _make_sequences(parent, prefix, count):
         for index in range(count):

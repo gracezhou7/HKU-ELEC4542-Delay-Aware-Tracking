@@ -15,6 +15,7 @@ class SequenceSpec:
     annotation_path: Path
     fps: float
     format: str = "mot"
+    dataset: str = "unknown"
 
 
 @dataclass
@@ -25,6 +26,7 @@ class SequenceAnnotations:
     frames: Dict[int, Dict[int, Box]]
     image_width: Optional[int] = None
     image_height: Optional[int] = None
+    dataset: str = "unknown"
 
 
 def _read_seqinfo(sequence_dir: Path) -> Tuple[Optional[float], Optional[int], Optional[int]]:
@@ -100,6 +102,7 @@ def _load_otb_sequence(spec: SequenceSpec) -> SequenceAnnotations:
         frames=frames,
         image_width=image_width,
         image_height=image_height,
+        dataset=spec.dataset,
     )
 
 
@@ -167,4 +170,5 @@ def load_sequence(
         frames=frames,
         image_width=image_width,
         image_height=image_height,
+        dataset=spec.dataset,
     )
