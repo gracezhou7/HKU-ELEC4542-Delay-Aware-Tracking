@@ -1,4 +1,8 @@
 数据集与划分
+> 实现说明（2026-12-17）：当前代码已补上 5 个传统 baseline、LSTM/Transformer/1D-Conv
+> 模型和逐数据集 FDE 评估。由于模型预测的是单个目标时刻，主指标使用 FDE
+> （mean center error）；Kalman 的 Q/R 在 validation 上调参，不是梯度训练。
+> 详见 README.md。
 1) DanceTrack
 用官方的40个Train当作我们的Train
 官方的25个Val当作我们的Val和Test（10val&15test），因为官方没有给Test的GT

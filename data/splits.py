@@ -53,6 +53,7 @@ def _spec(
     name: str,
     fps: float,
     annotation_format: str = "mot",
+    dataset: str = "unknown",
 ) -> SequenceSpec:
     if annotation_format == "otb":
         preferred = sequence_dir / "groundtruth_rect.txt"
@@ -64,12 +65,18 @@ def _spec(
                 "Missing OTB ground truth in {}".format(sequence_dir)
             )
         return SequenceSpec(
-            name=name, annotation_path=candidates[0], fps=fps, format="otb"
+            name=name,
+            annotation_path=candidates[0],
+            fps=fps,
+            format="otb",
+            dataset=dataset,
         )
     annotation_path = sequence_dir / "gt" / "gt.txt"
     if not annotation_path.is_file():
         raise FileNotFoundError("Missing MOT ground truth: {}".format(annotation_path))
-    return SequenceSpec(name=name, annotation_path=annotation_path, fps=fps)
+    return SequenceSpec(
+        name=name, annotation_path=annotation_path, fps=fps, dataset=dataset
+    )
 
 
 def _require_count(
@@ -114,6 +121,11 @@ def discover_splits(
     result: Dict[str, Dict[str, SequenceSpec]] = {}
 
     dance_root = root / "DanceTrack"
+    # The official DanceTrack zip may contain an extra "dancetrack" folder:
+    #   DanceTrack/dancetrack/train/<seq>/gt/gt.txt
+    # Accept both that layout and the flat layout used by some mirrors.
+    if (dance_root / "dancetrack").is_dir():
+        dance_root = dance_root / "dancetrack"
     dance_train_root = dance_root / "train"
     dance_val_root = dance_root / "val"
     if dance_train_root.is_dir() and dance_val_root.is_dir():
@@ -129,13 +141,16 @@ def discover_splits(
             seed,
         )
         dance_train = {
-            path.name: _spec(path, path.name, 30.0) for path in dance_train_dirs
+            path.name: _spec(path, path.name, 30.0, dataset="DanceTrack")
+            for path in dance_train_dirs
         }
         dance_val_by_name = {path.name: path for path in dance_val_dirs}
         dance_specs: Dict[str, SequenceSpec] = dict(dance_train)
         dance_specs.update(
             {
-                name: _spec(dance_val_by_name[name], name, 30.0)
+                name: _spec(
+                    dance_val_by_name[name], name, 30.0, dataset="DanceTrack"
+                )
                 for name in dance_val_by_name
             }
         )
@@ -175,7 +190,7 @@ def discover_splits(
                         selected / "seqinfo.ini"
                     )
                 )
-            mot_specs[name] = _spec(selected, name, fps)
+            mot_specs[name] = _spec(selected, name, fps, dataset="MOT17")
         result["MOT17"] = {
             split: {name: mot_specs[name] for name in mot_split[split]}
             for split in SPLITS
@@ -202,7 +217,13 @@ def discover_splits(
             annotation_format = (
                 "otb" if list(sequence_dir.glob("groundtruth_rect*.txt")) else "mot"
             )
-            dtb_specs[name] = _spec(sequence_dir, name, 30.0, annotation_format)
+            dtb_specs[name] = _spec(
+                sequence_dir,
+                name,
+                30.0,
+                annotation_format,
+                dataset="DTB70",
+            )
         result["DTB70"] = {
             split: {name: dtb_specs[name] for name in dtb_split[split]}
             for split in SPLITS
@@ -211,4 +232,3 @@ def discover_splits(
         raise FileNotFoundError("Missing DTB70 directory under {}".format(dtb_root))
 
     return result
-

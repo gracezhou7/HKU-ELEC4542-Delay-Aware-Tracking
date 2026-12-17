@@ -138,6 +138,7 @@ class SequenceWindowDataset(Dataset):
             ),
             "delay_ms": torch.tensor(delay_ms, dtype=torch.float32),
             "fps": torch.tensor(self.sequence.fps, dtype=torch.float32),
+            "dataset": self.sequence.dataset,
             "sequence": self.sequence.name,
             "track_id": torch.tensor(track_id, dtype=torch.int64),
         }
@@ -281,4 +282,3 @@ def build_eval_loaders(
             persistent_workers=(num_workers > 0),
         )
     return loaders
-

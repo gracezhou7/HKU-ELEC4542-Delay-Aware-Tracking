@@ -40,6 +40,7 @@ class DatasetTests(unittest.TestCase):
         self.assertAlmostEqual(sample["target_motion"][0].item(), 0.3)
         self.assertAlmostEqual(sample["time_intervals"][0].item(), 1.0 / 30.0)
         self.assertAlmostEqual(sample["relative_motion_factor"][0].item(), 3.0)
+        self.assertEqual(sample["dataset"], "unknown")
         self.assertTrue(torch.isfinite(sample["target_motion"]).all())
 
     def test_training_delay_is_sampled_inside_the_range(self):
