@@ -2,13 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-python -m data.preprocess --root data/raw --allow-missing
-python evaluate.py --root data/raw --split test --out results/eval_baselines.csv
+python tools/preprocess.py --root data/raw --allow-missing
+python tools/evaluate.py --config configs/baselines.json
 
-python train.py --model lstm --root data/raw --epochs 30 --seed 0 --output-dir runs/lstm_seed0
-python evaluate.py --root data/raw --split test --checkpoint runs/lstm_seed0/best.pt \
-  --method-name lstm_seed0 --out results/eval_lstm_seed0.csv
+python tools/train.py --config configs/lstm.json
+python tools/evaluate.py --config configs/eval_lstm.json
 
-python train.py --model transformer --root data/raw --epochs 30 --seed 0 --output-dir runs/transformer_seed0
-python evaluate.py --root data/raw --split test --checkpoint runs/transformer_seed0/best.pt \
-  --method-name transformer_seed0 --out results/eval_transformer_seed0.csv
+python tools/train.py --config configs/transformer.json
+python tools/evaluate.py --config configs/eval_transformer.json

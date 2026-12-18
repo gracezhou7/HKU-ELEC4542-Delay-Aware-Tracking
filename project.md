@@ -103,7 +103,7 @@ data/raw/
 运行预处理检查（校验标注、统计窗口；只处理已存在的数据集）：
 
 ```bash
-.venv/bin/python -m data.preprocess --root data/raw --allow-missing
+.venv/bin/python tools/preprocess.py --root data/raw --allow-missing
 ```
 
 默认结果写入 `data/processed/preprocess_summary.json`，其中包含每个数据集/划分的序列数、track 数、框数、窗口数、FPS 和延迟对应未来帧数。当前只有 `MOT17Labels` 时也能运行；补齐 DanceTrack 和 DTB70 后去掉 `--allow-missing` 即可严格校验 40/25、7、70 段。

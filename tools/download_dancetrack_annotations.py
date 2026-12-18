@@ -7,7 +7,7 @@ requests (via remotezip) to fetch just those members.
 
 Usage:
     pip install remotezip
-    python scripts/download_dancetrack_annotations.py --out data/raw
+    python tools/download_dancetrack_annotations.py --out data/raw
 
 Output:
     data/raw/DanceTrack/dancetrack/train/<seq>/gt/gt.txt

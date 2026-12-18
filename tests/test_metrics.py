@@ -1,7 +1,7 @@
 import unittest
 import torch
 
-from metrics import center_error, mean_center_error, normalized_center_error, success_rate
+from core.metrics import center_error, mean_center_error, normalized_center_error, success_rate
 
 
 class MetricTests(unittest.TestCase):

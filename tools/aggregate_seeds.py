@@ -1,7 +1,7 @@
 """Aggregate eval CSVs for multiple seeds into mean/std FDE tables.
 
 Usage:
-    python aggregate_seeds.py --results results
+    python tools/aggregate_seeds.py --results results
 """
 
 from __future__ import annotations

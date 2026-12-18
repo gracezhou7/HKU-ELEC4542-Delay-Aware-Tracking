@@ -1,12 +1,13 @@
 """Train LSTM / Transformer / motion-conv predictors for delay-aware tracking.
 
 Example (from the repository root, with data in data/raw):
-    python train.py --model lstm --root data/raw --epochs 30 --seed 0
-    python train.py --model transformer --root data/raw --epochs 30 --seed 0
+    python tools/train.py --config configs/lstm.json
+    python tools/train.py --config configs/transformer.json
+    python tools/train.py --model lstm --root data/raw --epochs 30 --seed 0
 
 The training target is the 4-D relative target motion from the last observed
 box.  Validation uses a fixed delay (default 100 ms) for checkpoint selection;
-test evaluation at all delays is done by evaluate.py.
+test evaluation at all delays is done by tools/evaluate.py.
 """
 
 from __future__ import annotations
@@ -14,20 +15,27 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 import time
 from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 import numpy as np
 import torch
 import torch.nn as nn
 
+from core.metrics import box_center, center_error
 from data import build_data_loaders
-from metrics import box_center, center_error
 from models import build_model, make_model_inputs, target_centers_from_motion
+from tools.config import parse_with_config
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Train a delay-aware motion predictor")
+    p.add_argument("--config", default="", help="optional JSON config file; CLI options override it")
     p.add_argument("--model", choices=["lstm", "transformer", "conv"], default="lstm")
     p.add_argument("--root", default="data/raw")
     p.add_argument("--output-dir", default="runs/lstm_seed0")
@@ -50,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--allow-missing", action="store_true", help="skip absent datasets")
     p.add_argument("--max-batches", type=int, default=0, help="debug: stop after this many batches per epoch")
     p.add_argument("--device", default="auto")
-    return p.parse_args()
+    return parse_with_config(p, argv)
 
 
 def set_seed(seed: int) -> None:

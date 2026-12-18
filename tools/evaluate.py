@@ -5,8 +5,9 @@ all delays and all methods.  Results are written per (method, dataset, delay)
 so the report can show DanceTrack / MOT17 / DTB70 separately.
 
 Examples:
-    python evaluate.py --root data/raw --split test
-    python evaluate.py --root data/raw --split test \
+    python tools/evaluate.py --config configs/baselines.json
+    python tools/evaluate.py --config configs/eval_lstm.json
+    python tools/evaluate.py --root data/raw --split test \
         --checkpoint runs/lstm_seed0/best.pt --method-name lstm_seed0 \
         --out results/eval_lstm.csv
 """
@@ -15,27 +16,34 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 import numpy as np
 import torch
 
-from baselines import (
+from core.baselines import (
     ca_kalman,
     cv_kalman,
     linear_extrapolation,
     no_compensation,
     polynomial_extrapolation,
 )
+from core.metrics import box_center, center_error, normalized_center_error, success_rate
 from data import build_eval_loaders
-from metrics import box_center, center_error, normalized_center_error, success_rate
-from models import build_model, make_model_inputs, target_centers_from_motion
+from models import build_model, target_centers_from_motion
+from tools.config import parse_with_config
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Evaluate delay-aware tracking baselines/models")
+    p.add_argument("--config", default="", help="optional JSON config file; CLI options override it")
     p.add_argument("--root", default="data/raw")
     p.add_argument("--split", choices=["val", "test"], default="test")
     p.add_argument("--delays", type=float, nargs="+", default=[33, 66, 100, 133, 166, 200])
@@ -54,7 +62,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--kalman-q", type=float, default=1.0)
     p.add_argument("--kalman-r", type=float, default=0.01)
     p.add_argument("--poly-degree", type=int, default=2)
-    return p.parse_args()
+    return parse_with_config(p, argv)
 
 
 def choose_device(name: str) -> torch.device:

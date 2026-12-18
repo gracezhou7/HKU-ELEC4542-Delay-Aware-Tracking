@@ -1,4 +1,4 @@
-"""Plot FDE-vs-delay curves from one or more evaluate.py CSV files."""
+"""Plot FDE-vs-delay curves from one or more evaluation CSV files."""
 
 from __future__ import annotations
 

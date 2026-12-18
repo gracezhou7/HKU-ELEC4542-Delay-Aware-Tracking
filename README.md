@@ -20,6 +20,25 @@ suite for comparing classical delay compensation with learned motion predictors.
 - FDE evaluation per dataset and per delay; optional model checkpoint
 - Unit tests for data, baselines, metrics and model shapes
 
+## Project structure
+
+```text
+configs/                # Experiment and evaluation JSON configs
+core/                   # Classical baselines and evaluation metrics
+data/                   # Dataset loaders, splits, windows, features, preprocessing
+models/                 # LSTM / Transformer / motion-conv predictors
+tools/                  # CLI entry points: preprocess, train, evaluate, plot, ...
+scripts/                # Shell setup and experiment runners
+tests/                  # Unit tests
+results/                # Evaluation CSVs and figures
+data/raw/               # External raw data (ignored by Git)
+runs/                   # Checkpoints and training logs (ignored by Git)
+output/                 # Generated output (ignored by Git)
+```
+
+All Python entry points live under `tools/`; the repository root keeps only
+project metadata, documentation, and directories.
+
 ## Data layout
 
 ```text
@@ -47,7 +66,7 @@ fetch only `gt/gt.txt` + `seqinfo.ini` with HTTP range requests:
 
 ```bash
 pip install remotezip
-python scripts/download_dancetrack_annotations.py --out data/raw
+python tools/download_dancetrack_annotations.py --out data/raw
 ```
 
 This creates `data/raw/DanceTrack/dancetrack/{train,val}/<seq>/...` with
@@ -77,7 +96,7 @@ installs the local package in editable mode, and runs the unit tests.
 ## Preprocess check
 
 ```bash
-python -m data.preprocess --root data/raw --allow-missing
+python tools/preprocess.py --root data/raw --allow-missing
 ```
 
 `--allow-missing` skips datasets that are not downloaded yet. The summary is
@@ -86,11 +105,13 @@ written to `data/processed/preprocess_summary.json`.
 ## Baselines (no training)
 
 ```bash
-python evaluate.py \
-  --root data/raw \
-  --split test \
-  --delays 33 66 100 133 166 200 \
-  --out results/eval_baselines.csv
+python tools/evaluate.py --config configs/baselines.json
+```
+
+The config can be overridden from the command line:
+
+```bash
+python tools/evaluate.py --config configs/baselines.json --out results/eval_baselines.csv
 ```
 
 This evaluates No-compensation, Linear extrapolation, CV-Kalman, CA-Kalman,
@@ -100,24 +121,19 @@ and Polynomial extrapolation on the same test episodes.  Results are grouped by
 ## Train a model
 
 ```bash
-python train.py --model lstm --root data/raw --epochs 30 --seed 0 \
-  --output-dir runs/lstm_seed0
-
-python train.py --model transformer --root data/raw --epochs 30 --seed 0 \
-  --output-dir runs/transformer_seed0
+python tools/train.py --config configs/lstm.json
+python tools/train.py --config configs/transformer.json
 ```
 
 Use `--allow-missing` if only some datasets are downloaded. Checkpoint
-selection uses validation FDE at 100 ms by default.
+selection uses validation FDE at 100 ms by default. Config values are defaults;
+explicit CLI options override them.
 
 ## Evaluate trained model
 
 ```bash
-python evaluate.py \
-  --root data/raw --split test \
-  --checkpoint runs/lstm_seed0/best.pt \
-  --method-name lstm_seed0 \
-  --out results/eval_lstm_seed0.csv
+python tools/evaluate.py --config configs/eval_lstm.json
+python tools/evaluate.py --config configs/eval_transformer.json
 ```
 
 The CSV contains:
@@ -138,7 +154,7 @@ not gradient-trained.
 
 ## Optional ablations
 
-- No delay input: add `--no-delay` to `train.py`; the delay encoding is zeroed.
+- No delay input: add `--no-delay` to `tools/train.py`; the delay encoding is zeroed.
 - History length: `--history 4/8/16`; use a fixed common anchor set if comparing
   history lengths (the anchor builder otherwise depends on history length).
 - Motion-only conv baseline: `--model conv` (approximation of PVT++ motion branch).
@@ -146,11 +162,11 @@ not gradient-trained.
 ## Main files
 
 ```text
+configs/                # JSON experiment and evaluation configs
+core/                   # classical methods and evaluation metrics
 data/                   # dataset, splits, windows, features, loaders
-baselines.py            # classical methods on a batch
-models.py               # LSTM / Transformer / motion-conv
-metrics.py              # FDE, normalized error, success
-train.py                # training loop
-evaluate.py             # per-dataset, per-delay evaluation
+models/                 # LSTM / Transformer / motion-conv predictors
+tools/                  # CLI entry points (train, evaluate, preprocess, plot)
+scripts/                # setup and full-run shell scripts
 tests/                  # unit tests
 ```

@@ -1,7 +1,7 @@
 import unittest
 import torch
 
-from baselines import (
+from core.baselines import (
     ca_kalman,
     cv_kalman,
     linear_extrapolation,
@@ -9,7 +9,7 @@ from baselines import (
     polynomial_extrapolation,
     target_center,
 )
-from metrics import box_center
+from core.metrics import box_center
 
 
 def make_constant_velocity_batch():

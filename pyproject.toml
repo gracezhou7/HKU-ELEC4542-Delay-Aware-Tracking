@@ -13,11 +13,8 @@ dependencies = [
     "matplotlib>=3.8",
 ]
 
-[tool.setuptools]
-py-modules = ["baselines", "models", "metrics", "train", "evaluate", "plot_results"]
-
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["data"]
+include = ["core", "data", "models", "tools"]
 exclude = ["tests"]
 namespaces = false

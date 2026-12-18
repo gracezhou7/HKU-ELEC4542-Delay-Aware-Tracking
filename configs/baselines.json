@@ -1,0 +1,13 @@
+{
+  "root": "data/raw",
+  "split": "test",
+  "delays": [33, 66, 100, 133, 166, 200],
+  "batch_size": 256,
+  "num_workers": 4,
+  "history": 8,
+  "stride": 1,
+  "out": "results/eval_baselines.csv",
+  "kalman_q": 1.0,
+  "kalman_r": 0.01,
+  "poly_degree": 2
+}
