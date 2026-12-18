@@ -1,12 +1,11 @@
 数据集与划分
-> 实现说明（2026-12-17）：当前代码已补上 5 个传统 baseline、LSTM/Transformer/1D-Conv
-> 模型和逐数据集 FDE 评估。由于模型预测的是单个目标时刻，主指标使用 FDE
-> （mean center error）；Kalman 的 Q/R 在 validation 上调参，不是梯度训练。
-> 详见 README.md。
+> 实现说明：传统方法含 No-comp、Linear、CV-Kalman、CA-Kalman、IMM、Polynomial；
+> 学习方法含 LSTM、Transformer、PVT++P_M，同一套 Smooth L1 / AdamW / epoch 预算。
+> 指标是轨迹 ADE 和终点 FDE。Kalman 的 q 在 validation ADE 上选择。详见 README.md。
 1) DanceTrack
 用官方的40个Train当作我们的Train
 官方的25个Val当作我们的Val和Test（10val&15test），因为官方没有给Test的GT
-FPS：按每段 seqinfo.ini，DanceTrack 实际为 20 FPS（不是 30；代码使用逐序列 FPS）
+FPS：统一 30 FPS。官方 seqinfo.ini 里的 frameRate=20 不是本实验的延迟时钟。
 
 
 2) MOT17
@@ -82,7 +81,7 @@ data/raw/
     └── <sequence>/{groundtruth_rect.txt,img/}
 ```
 
-当前数据加载器读取 MOTChallenge 的 `gt/gt.txt` 和 DTB70 的 OTB `groundtruth_rect.txt` 两种格式。DanceTrack 与 MOT17 从每段序列的 `seqinfo.ini` 读取真实帧率（DanceTrack 实际为 20 FPS，MOT17-05 为 14 FPS，MOT17 还有 25/30 FPS 序列），DTB70 为 30 FPS。延迟换算必须逐序列进行。MOT17 若提供多个检测器版本，只使用 FRCNN 版本（没有时按名称确定性选择一个），避免同一段视频跨划分或重复计数。只使用 GT 框的模型不需要图像；`MOT17Labels/train` 已包含 `gt/gt.txt`，可直接用于当前管线。
+当前数据加载器读取 MOTChallenge 的 `gt/gt.txt` 和 DTB70 的 OTB `groundtruth_rect.txt` 两种格式。DanceTrack 与 DTB70 使用统一 30 FPS 作为延迟时钟，不采用 DanceTrack `seqinfo.ini` 里的 20 FPS。MOT17 仍从每段 `seqinfo.ini` 读取真实帧率（MOT17-05 为 14 FPS，其余为 25 或 30 FPS）。延迟换算按该时钟逐序列进行。MOT17 若提供多个检测器版本，只使用 FRCNN 版本（没有时按名称确定性选择一个），避免同一段视频跨划分或重复计数。只使用 GT 框的模型不需要图像；`MOT17Labels/train` 已包含 `gt/gt.txt`，可直接用于当前管线。
 
 序列划分使用固定随机种子 `4542`：DanceTrack 官方 train 全部用于训练，官方 val 按 10/15 划为 val/test；MOT17 的 7 段按 5/1/1 划分；DTB70 的 70 段按 50/10/10 划分。数据目录序列数不符合预期时会报错，不会静默使用不完整数据。仅调试部分数据时可传 `strict=False` 或使用下面的 `--allow-missing`。
 

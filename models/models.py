@@ -123,11 +123,9 @@ class TransformerPredictor(nn.Module):
     ) -> torch.Tensor:
         x = _tokens(normalized_motion, time_intervals, delay_encoding)
         x = self.pos(self.input_proj(x))
-        t = x.size(1)
-        causal = torch.triu(
-            torch.ones(t, t, dtype=torch.bool, device=x.device), diagonal=1
-        )
-        out = self.encoder(x, mask=causal)
+        # Full encoder attention: the last token can use every history step,
+        # which is the global window the delay-aware Transformer is built for.
+        out = self.encoder(x)
         return self.head(self.norm(out[:, -1]))
 
 
@@ -172,6 +170,94 @@ class MotionConvPredictor(nn.Module):
         return self.head(torch.cat([h, delay_encoding], dim=-1))
 
 
+class PVTPPPredictor(nn.Module):
+    """PVT++ motion baseline: 1D-conv motion branch and 3D-conv visual branch.
+
+    The motion branch reads the same per-step token as the LSTM and
+    Transformer, ``[m_i; Δf_i; e(Δ)]``. The visual branch reads a stack of
+    target crops ``[B, T, 3, H, W]`` when frames are available. With
+    ``frames is None`` the visual vector is zero and that branch is not
+    applied, so a motion-only run does not pretend to have seen pixels.
+    """
+
+    uses_frames = True
+
+    def __init__(
+        self,
+        motion_channels: int = 64,
+        visual_channels: int = 32,
+        delay_dim: int = 16,
+        dropout: float = 0.1,
+    ) -> None:
+        super().__init__()
+        token_dim = 2 + 1 + delay_dim
+        self.visual_channels = visual_channels
+        self.motion = nn.Sequential(
+            nn.Conv1d(token_dim, motion_channels, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.Conv1d(motion_channels, motion_channels, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.AdaptiveAvgPool1d(1),
+        )
+        self.visual = nn.Sequential(
+            nn.Conv3d(3, 16, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.MaxPool3d(kernel_size=(1, 2, 2)),
+            nn.Conv3d(16, visual_channels, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.AdaptiveAvgPool3d(1),
+        )
+        self.head = nn.Sequential(
+            nn.Linear(motion_channels + visual_channels + delay_dim, 128),
+            nn.ReLU(inplace=True),
+            nn.Dropout(dropout),
+            nn.Linear(128, 4),
+        )
+
+    def forward(
+        self,
+        normalized_motion: torch.Tensor,
+        time_intervals: torch.Tensor,
+        delay_encoding: torch.Tensor,
+        frames: torch.Tensor | None = None,
+        has_visual: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        tokens = _tokens(normalized_motion, time_intervals, delay_encoding)
+        motion_feat = self.motion(tokens.transpose(1, 2)).squeeze(-1)
+        if frames is None:
+            visual_feat = motion_feat.new_zeros(motion_feat.shape[0], self.visual_channels)
+        else:
+            if frames.dim() != 5:
+                raise ValueError("frames must have shape [B, T, 3, H, W]")
+            visual_feat = self.visual(frames.permute(0, 2, 1, 3, 4).contiguous()).flatten(1)
+            if has_visual is not None:
+                visual_feat = visual_feat * has_visual.reshape(-1, 1).to(visual_feat.dtype)
+        fused = torch.cat((motion_feat, visual_feat, delay_encoding), dim=-1)
+        return self.head(fused)
+
+
+def trajectory_from_motion(
+    last_boxes: torch.Tensor,
+    target_motion: torch.Tensor,
+    steps: int,
+) -> torch.Tensor:
+    """Straight center path from the last observation to the predicted box.
+
+    The learned models emit one 4D relative-motion vector at the target time.
+    The path used for ADE moves the center at a constant rate over the delay.
+    The last point is the FDE position.
+    """
+    if steps < 1:
+        raise ValueError("steps must be at least 1")
+    last_center = target_centers_from_motion(last_boxes, torch.zeros_like(target_motion))
+    pred_center = target_centers_from_motion(last_boxes, target_motion)
+    fractions = torch.arange(
+        1, steps + 1, device=last_boxes.device, dtype=last_boxes.dtype
+    ) / steps
+    delta = pred_center - last_center
+    return last_center[:, None, :] + delta[:, None, :] * fractions[None, :, None]
+
+
 def build_model(name: str, **kwargs):
     name = name.lower()
     if name == "lstm":
@@ -182,6 +268,9 @@ def build_model(name: str, **kwargs):
         # Remove architecture-specific kwargs that MotionConvPredictor does not use.
         allowed = {"channels", "delay_dim", "dropout"}
         return MotionConvPredictor(**{k: v for k, v in kwargs.items() if k in allowed})
+    if name in ("pvt", "pvtpp", "pvt++p_m", "pvtpp_pm"):
+        allowed = {"motion_channels", "visual_channels", "delay_dim", "dropout"}
+        return PVTPPPredictor(**{k: v for k, v in kwargs.items() if k in allowed})
     raise ValueError(f"Unknown model: {name}")
 
 

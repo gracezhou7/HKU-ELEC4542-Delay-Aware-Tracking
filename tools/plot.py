@@ -1,6 +1,14 @@
-"""Plot FDE-vs-delay curves from one or more evaluation CSV files."""
+"""Plot ADE-vs-delay curves from one or more evaluate.py CSV files."""
 
 from __future__ import annotations
+
+
+import sys
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 import argparse
 import csv
@@ -16,8 +24,8 @@ def read_rows(paths):
         with open(path, newline="") as f:
             for row in csv.DictReader(f):
                 row["delay_ms"] = float(row["delay_ms"])
-                row["fde"] = float(row["fde"])
-                row["fde_std"] = float(row.get("fde_std", 0.0))
+                row["ade"] = float(row["ade"]) if "ade" in row and row["ade"] != "" else float(row["fde"])
+                row["fde"] = float(row.get("fde", row["ade"]))
                 rows.append(row)
     return rows
 
@@ -44,25 +52,21 @@ def main() -> None:
         fig, ax = plt.subplots(figsize=(7.0, 4.5))
         for method in methods:
             data = sorted(
-                [(r["delay_ms"], r["fde"], r["fde_std"]) for r in rows
-                 if r["dataset"] == dataset and r["method"] == method]
+                (r["delay_ms"], r["ade"]) for r in rows
+                if r["dataset"] == dataset and r["method"] == method
             )
             if not data:
                 continue
             x = [d[0] for d in data]
             y = [d[1] for d in data]
-            e = [d[2] for d in data]
             ax.plot(x, y, marker="o", label=method, linewidth=1.6)
-            if not args.no_ci:
-                ax.fill_between(x, [a - b for a, b in zip(y, e)],
-                                [a + b for a, b in zip(y, e)], alpha=0.12)
-        ax.set_xlabel("Delay (ms)")
-        ax.set_ylabel("FDE (pixel, mean center error)")
-        ax.set_title(f"{dataset}: FDE vs delay")
+        ax.set_xlabel("Simulated delay (ms)")
+        ax.set_ylabel("ADE (pixels)")
+        ax.set_title(f"{dataset}: ADE vs injected delay")
         ax.grid(True, alpha=0.3)
         ax.legend(fontsize=7, ncol=2)
         fig.tight_layout()
-        out = Path(args.out_dir) / f"fde_vs_delay_{dataset}.png"
+        out = Path(args.out_dir) / f"ade_vs_delay_{dataset}.png"
         fig.savefig(out, dpi=180)
         plt.close(fig)
         print("saved", out)

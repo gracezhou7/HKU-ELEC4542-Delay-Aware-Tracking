@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Set
 
 from data.annotations import SequenceSpec, _read_seqinfo
+from data.protocol import DANCE_FPS, DTB_FPS, SPLIT_SEED
 
-DEFAULT_SEED = 4542
+DEFAULT_SEED = SPLIT_SEED
 SPLITS = ("train", "val", "test")
 
 
@@ -140,22 +141,17 @@ def discover_splits(
             {"train": 0, "val": 10, "test": 15},
             seed,
         )
-        # DanceTrack's actual seqinfo.ini frameRate is 20 (not 30), so delay
-        # conversion must use the per-sequence metadata.  Fall back to 30 only
-        # for tiny synthetic fixtures that do not contain seqinfo.ini.
-        dance_train = {}
-        for path in dance_train_dirs:
-            fps, _, _ = _read_seqinfo(path)
-            dance_train[path.name] = _spec(
-                path, path.name, fps or 30.0, dataset="DanceTrack"
-            )
+        # Protocol clock: every DanceTrack sequence is simulated at 30 FPS.
+        # Official seqinfo.ini stores frameRate=20; that metadata is not the
+        # delay clock used by this experiment. Delays are injected in code.
+        dance_train = {
+            path.name: _spec(path, path.name, DANCE_FPS, dataset="DanceTrack")
+            for path in dance_train_dirs
+        }
         dance_val_by_name = {path.name: path for path in dance_val_dirs}
         dance_specs: Dict[str, SequenceSpec] = dict(dance_train)
         for name, path in dance_val_by_name.items():
-            fps, _, _ = _read_seqinfo(path)
-            dance_specs[name] = _spec(
-                path, name, fps or 30.0, dataset="DanceTrack"
-            )
+            dance_specs[name] = _spec(path, name, DANCE_FPS, dataset="DanceTrack")
         result["DanceTrack"] = {
             "train": dance_train,
             "val": {name: dance_specs[name] for name in dance_val_split["val"]},
@@ -222,7 +218,7 @@ def discover_splits(
             dtb_specs[name] = _spec(
                 sequence_dir,
                 name,
-                30.0,
+                DTB_FPS,
                 annotation_format,
                 dataset="DTB70",
             )
@@ -234,3 +230,32 @@ def discover_splits(
         raise FileNotFoundError("Missing DTB70 directory under {}".format(dtb_root))
 
     return result
+
+
+def assert_protocol_splits(
+    splits: Mapping[str, Mapping[str, object]],
+    require_dtb: bool = False,
+) -> None:
+    """Check the project split sizes.
+
+    DTB70 may be absent. A dataset that is present must still match
+    DanceTrack 40/10/15, MOT17 5/1/1, or DTB70 50/10/10.
+    """
+    expected = {
+        "DanceTrack": {"train": 40, "val": 10, "test": 15},
+        "MOT17": {"train": 5, "val": 1, "test": 1},
+        "DTB70": {"train": 50, "val": 10, "test": 10},
+    }
+    for name, counts in expected.items():
+        if name not in splits:
+            if name == "DTB70" and not require_dtb:
+                continue
+            raise FileNotFoundError("Protocol split is missing dataset {}".format(name))
+        for split, count in counts.items():
+            actual = len(splits[name][split])
+            if actual != count:
+                raise ValueError(
+                    "{} {}: expected {} sequences, found {}".format(
+                        name, split, count, actual
+                    )
+                )

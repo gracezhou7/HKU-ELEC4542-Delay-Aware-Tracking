@@ -1,9 +1,9 @@
 """Evaluation metrics for delay-aware target prediction.
 
-All functions operate on center points in pixels.  A "single target time"
-prediction has one predicted center per sample, so ADE equals FDE; we report
-FDE (mean center error) as the primary metric and do not pretend it is a
-multi-step trajectory average.
+Center errors are Euclidean distances in pixels. ``trajectory_ade`` averages
+that distance along a predicted path. ``trajectory_fde`` is the error at the
+final timestamp. A one-step forecast still has an ADE: the path is the
+constant-rate line from the last observation to the predicted box.
 """
 
 from __future__ import annotations
@@ -22,6 +22,16 @@ def box_center(boxes: torch.Tensor) -> torch.Tensor:
 def center_error(pred_centers: torch.Tensor, target_centers: torch.Tensor) -> torch.Tensor:
     """Euclidean center error per sample, in pixels."""
     return torch.linalg.norm(pred_centers - target_centers, dim=-1)
+
+
+def trajectory_ade(pred_traj: torch.Tensor, gt_traj: torch.Tensor) -> torch.Tensor:
+    """Mean Euclidean error along a predicted trajectory. Both are [B, S, 2]."""
+    return center_error(pred_traj, gt_traj).mean(dim=-1)
+
+
+def trajectory_fde(pred_traj: torch.Tensor, gt_traj: torch.Tensor) -> torch.Tensor:
+    """Euclidean error at the final timestamp. Trajectories are [B, S, 2]."""
+    return center_error(pred_traj[:, -1], gt_traj[:, -1])
 
 
 def mean_center_error(pred_centers: torch.Tensor, target_centers: torch.Tensor) -> torch.Tensor:

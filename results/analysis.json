@@ -1,0 +1,6983 @@
+{
+  "primary_learned_by_val_fde": "lstm",
+  "primary_kalman_by_val_ade": "cv_kalman",
+  "acceleration_reference_kalman": "cv_kalman",
+  "crossover": {
+    "DanceTrack": [
+      {
+        "learned": "pvt",
+        "kalman": "cv_kalman",
+        "delays": [
+          {
+            "mean_diff": -1.0005663414208832,
+            "ci_low": -1.0997059119750943,
+            "ci_high": -0.9047241172242656,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.1555111840173415,
+            "ci_low": -1.2896486942003058,
+            "ci_high": -1.0304540478686903,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.248229098253371,
+            "ci_low": -1.421312599192479,
+            "ci_high": -1.090370613885579,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.8471875935617437,
+            "ci_low": -2.0810852349055042,
+            "ci_high": -1.6311210240023746,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.384441758498104,
+            "ci_low": -2.696867524094729,
+            "ci_high": -2.1075761942105298,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.1670078729593882,
+            "ci_low": -3.5405506440259633,
+            "ci_high": -2.8332622834964787,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "pvt",
+        "kalman": "ca_kalman",
+        "delays": [
+          {
+            "mean_diff": -2.7896959810498863,
+            "ci_low": -2.9841881285866223,
+            "ci_high": -2.5919317354854643,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.7304991431726426,
+            "ci_low": -4.0157090876184265,
+            "ci_high": -3.459981300675433,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -5.0864818127798666,
+            "ci_low": -5.489068438960569,
+            "ci_high": -4.705863936468332,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -7.3915842164657,
+            "ci_low": -7.977796189862125,
+            "ci_high": -6.827957603992033,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -10.152400625922274,
+            "ci_low": -10.963118577513628,
+            "ci_high": -9.370326969875208,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -13.750869131104402,
+            "ci_low": -14.788752691361674,
+            "ci_high": -12.726192008220973,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "pvt",
+        "kalman": "imm",
+        "delays": [
+          {
+            "mean_diff": -0.26307869594420463,
+            "ci_low": -0.31224304935736735,
+            "ci_high": -0.21577711215661194,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -0.6046008003221619,
+            "ci_low": -0.7058439985319761,
+            "ci_high": -0.5109910251696599,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -0.9502576313500972,
+            "ci_low": -1.118632347064554,
+            "ci_high": -0.7960295685933058,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.8450633127410576,
+            "ci_low": -2.104291992952567,
+            "ci_high": -1.611488586540325,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.7356109586433064,
+            "ci_low": -3.0870441550536665,
+            "ci_high": -2.410740951167482,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.928803500123557,
+            "ci_low": -4.377874996175519,
+            "ci_high": -3.5249238380274956,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "lstm",
+        "kalman": "cv_kalman",
+        "delays": [
+          {
+            "mean_diff": -1.0187080206279413,
+            "ci_low": -1.1252841532516369,
+            "ci_high": -0.9188684283541845,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.3426949505795545,
+            "ci_low": -1.4877112543504982,
+            "ci_high": -1.211558488101727,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.6683652544544598,
+            "ci_low": -1.8577717243232852,
+            "ci_high": -1.5002954747358155,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.1708465758895343,
+            "ci_low": -2.4133582804305984,
+            "ci_high": -1.9534393247267623,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.7902307672877065,
+            "ci_low": -3.1122635699675687,
+            "ci_high": -2.492508120436593,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.526559471077709,
+            "ci_low": -3.907285006327937,
+            "ci_high": -3.1575757536260154,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "lstm",
+        "kalman": "ca_kalman",
+        "delays": [
+          {
+            "mean_diff": -2.8078376602569444,
+            "ci_low": -3.001208501655605,
+            "ci_high": -2.600710584356476,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.9176829097348556,
+            "ci_low": -4.1997872052669525,
+            "ci_high": -3.637452794040879,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -5.506617968980955,
+            "ci_low": -5.9269863933423625,
+            "ci_high": -5.10581023498935,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -7.715243198793491,
+            "ci_low": -8.291657209895032,
+            "ci_high": -7.147803594843273,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -10.558189634711876,
+            "ci_low": -11.348948273301017,
+            "ci_high": -9.76131775250583,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -14.110420729222723,
+            "ci_low": -15.180579996135435,
+            "ci_high": -13.05229414701839,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "lstm",
+        "kalman": "imm",
+        "delays": [
+          {
+            "mean_diff": -0.28122037515126275,
+            "ci_low": -0.3348455351470202,
+            "ci_high": -0.2324895590469019,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -0.7917845668843748,
+            "ci_low": -0.8880760802325758,
+            "ci_high": -0.7015425526563203,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.370393787551186,
+            "ci_low": -1.5359781303606421,
+            "ci_high": -1.2157510584078255,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.1687222950688483,
+            "ci_low": -2.416749209067674,
+            "ci_high": -1.9391079331889414,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.1413999674329087,
+            "ci_low": -3.488042968397718,
+            "ci_high": -2.816994999510953,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -4.288355098241878,
+            "ci_low": -4.745357795232615,
+            "ci_high": -3.863218025970162,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "transformer",
+        "kalman": "cv_kalman",
+        "delays": [
+          {
+            "mean_diff": -1.0679461371725085,
+            "ci_low": -1.1758228004017033,
+            "ci_high": -0.968478371164865,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.3806967104614492,
+            "ci_low": -1.52600106227883,
+            "ci_high": -1.2532513590358805,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.3937185661666778,
+            "ci_low": -1.5652828454644838,
+            "ci_high": -1.2377405809783188,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.184173405324856,
+            "ci_low": -2.423481969142059,
+            "ci_high": -1.969211876466802,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.5487591347596172,
+            "ci_low": -2.8567291002967323,
+            "ci_high": -2.264223580077687,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.50152441732817,
+            "ci_low": -3.8796515001658567,
+            "ci_high": -3.157701034678389,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "transformer",
+        "kalman": "ca_kalman",
+        "delays": [
+          {
+            "mean_diff": -2.8570757768015116,
+            "ci_low": -3.0547212746269485,
+            "ci_high": -2.6511520976050944,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -3.9556846696167502,
+            "ci_low": -4.246831312678236,
+            "ci_high": -3.67886260855538,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -5.231971280693173,
+            "ci_low": -5.634779217871131,
+            "ci_high": -4.840899765016055,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -7.728570028228813,
+            "ci_low": -8.304123645873727,
+            "ci_high": -7.159163599300554,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -10.316718002183787,
+            "ci_low": -11.099881639100277,
+            "ci_high": -9.55021006473562,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -14.085385675473184,
+            "ci_low": -15.156706649935723,
+            "ci_high": -13.0602874973582,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      },
+      {
+        "learned": "transformer",
+        "kalman": "imm",
+        "delays": [
+          {
+            "mean_diff": -0.33045849169582997,
+            "ci_low": -0.38650694377881034,
+            "ci_high": -0.2805160626985089,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 33.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -0.8297863267662695,
+            "ci_low": -0.9331564154019368,
+            "ci_high": -0.7359316185062811,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 66.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -1.095747099263404,
+            "ci_low": -1.250228532522513,
+            "ci_high": -0.9492873964713936,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 100.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.1820491245041698,
+            "ci_low": -2.419651810868028,
+            "ci_high": -1.958353868549074,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -2.8999283349048195,
+            "ci_low": -3.244521099447368,
+            "ci_high": -2.5965683159553876,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 166.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -4.263320044492339,
+            "ci_low": -4.684591307440061,
+            "ci_high": -3.8631324521394736,
+            "n": 16984,
+            "n_blocks": 167,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          33.0,
+          66.0,
+          100.0,
+          133.0,
+          166.0,
+          200.0
+        ],
+        "crossover_ms": 33.0,
+        "first_significant_ms": 33.0
+      }
+    ],
+    "MOT17": [
+      {
+        "learned": "pvt",
+        "kalman": "cv_kalman",
+        "delays": [
+          {
+            "mean_diff": 1.2838553735404452,
+            "ci_low": 0.9456893102690948,
+            "ci_high": 1.6939136203854512,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.0870844923832652,
+            "ci_low": 0.7835627327671851,
+            "ci_high": 1.427101886074833,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.713485420640176,
+            "ci_low": 0.4946305930837586,
+            "ci_high": 0.9494364525857295,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 2.0730240018111274,
+            "ci_low": 1.578457977324958,
+            "ci_high": 2.5909377578711923,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 2.9905904300858883,
+            "ci_low": 2.321659439221271,
+            "ci_high": 3.706726624912158,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 3.8135273484527428,
+            "ci_low": 2.929087420063311,
+            "ci_high": 4.806826942484136,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "pvt",
+        "kalman": "ca_kalman",
+        "delays": [
+          {
+            "mean_diff": 1.0857337924536277,
+            "ci_low": 0.7498525273290146,
+            "ci_high": 1.4801161046766687,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.7308067244008343,
+            "ci_low": 0.4431046615974839,
+            "ci_high": 1.0652696364820669,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.07895577902039941,
+            "ci_low": -0.1365303111286318,
+            "ci_high": 0.31447904638283714,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.0406417575868767,
+            "ci_low": 0.5554408367920434,
+            "ci_high": 1.5434178639455305,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.4396625233508908,
+            "ci_low": 0.8005900686115275,
+            "ci_high": 2.1328923314674797,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.6198018347619136,
+            "ci_low": 0.7779968795351588,
+            "ci_high": 2.5816628012859675,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "pvt",
+        "kalman": "imm",
+        "delays": [
+          {
+            "mean_diff": 1.246351029359238,
+            "ci_low": 0.8965343345136262,
+            "ci_high": 1.6677559080744506,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.939460215089249,
+            "ci_low": 0.6160912860770301,
+            "ci_high": 1.3009157870159527,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.45315852657154476,
+            "ci_low": 0.21160401511937563,
+            "ci_high": 0.7351950396410687,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.6988506306356435,
+            "ci_low": 1.1743196288203723,
+            "ci_high": 2.281468695796246,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 2.48677108135605,
+            "ci_low": 1.8115530512965512,
+            "ci_high": 3.2891883828349635,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 3.168172473062235,
+            "ci_low": 2.2424712041759047,
+            "ci_high": 4.226885289747367,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "lstm",
+        "kalman": "cv_kalman",
+        "delays": [
+          {
+            "mean_diff": 1.502179135581276,
+            "ci_low": 1.177153078067897,
+            "ci_high": 1.8913813094946537,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.2922349802972848,
+            "ci_low": 0.1936720423729438,
+            "ci_high": 0.41030435646111896,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.0204213350800195,
+            "ci_low": 0.7175092980074654,
+            "ci_high": 1.409470887349901,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.7175506615517788,
+            "ci_low": 0.48797517813356883,
+            "ci_high": 1.0175625621869226,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.3339551808840233,
+            "ci_low": 0.9862270970765282,
+            "ci_high": 1.762635053950173,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.3752319488851255,
+            "ci_low": 1.0682894157275646,
+            "ci_high": 1.7493355029544049,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "lstm",
+        "kalman": "ca_kalman",
+        "delays": [
+          {
+            "mean_diff": 1.3040575544944584,
+            "ci_low": 0.9767503708779509,
+            "ci_high": 1.6894698790019445,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": -0.06404278768514615,
+            "ci_low": -0.16297599192327142,
+            "ci_high": 0.056948325698796036,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.385891693460243,
+            "ci_low": 0.0987317354655424,
+            "ci_high": 0.7620508310991215,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": -0.3148315826724719,
+            "ci_low": -0.5601946336797673,
+            "ci_high": -0.0359833174231285,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": true
+          },
+          {
+            "mean_diff": -0.21697272585097416,
+            "ci_low": -0.5697587218773041,
+            "ci_high": 0.17679221528715722,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": -0.8184935648057037,
+            "ci_low": -1.2136033607500454,
+            "ci_high": -0.422436205195569,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": true
+          }
+        ],
+        "significant_delays_ms": [
+          133.0,
+          200.0
+        ],
+        "crossover_ms": 200.0,
+        "first_significant_ms": 133.0
+      },
+      {
+        "learned": "lstm",
+        "kalman": "imm",
+        "delays": [
+          {
+            "mean_diff": 1.4646747914000686,
+            "ci_low": 1.1087907299788464,
+            "ci_high": 1.8652941665301725,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.14461070300326861,
+            "ci_low": 0.04473556270218894,
+            "ci_high": 0.2760961405663712,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.7600944410113883,
+            "ci_low": 0.4455599238827286,
+            "ci_high": 1.1589448278285133,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.34337729037629483,
+            "ci_low": 0.08412928271421803,
+            "ci_high": 0.6761139380213969,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.830135832154185,
+            "ci_low": 0.4612513348343975,
+            "ci_high": 1.297088600759985,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.7298770734946176,
+            "ci_low": 0.39700050793839725,
+            "ci_high": 1.1701431961905215,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "transformer",
+        "kalman": "cv_kalman",
+        "delays": [
+          {
+            "mean_diff": 2.544765980075617,
+            "ci_low": 1.9184544276120212,
+            "ci_high": 3.288266398650027,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.9309758304733822,
+            "ci_low": 0.6435375276386737,
+            "ci_high": 1.2765015892780693,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 2.3888629059012048,
+            "ci_low": 1.7530526413218976,
+            "ci_high": 3.1204424581298826,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.0728056693070238,
+            "ci_low": 0.8211765907755831,
+            "ci_high": 1.3472701719425297,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.2833668316755822,
+            "ci_low": 1.0073691945354093,
+            "ci_high": 1.5823811603392057,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.7016197526299752,
+            "ci_low": 1.2002145609370551,
+            "ci_high": 2.275389237379814,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "transformer",
+        "kalman": "ca_kalman",
+        "delays": [
+          {
+            "mean_diff": 2.3466443989887997,
+            "ci_low": 1.7374939845010438,
+            "ci_high": 3.085443052565668,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.5746980624909512,
+            "ci_low": 0.30046438417664034,
+            "ci_high": 0.9140049541472932,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.7543332642814282,
+            "ci_low": 1.1698350930061723,
+            "ci_high": 2.462412128004152,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.04042342508277308,
+            "ci_low": -0.2031106754255359,
+            "ci_high": 0.2993567681202615,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": -0.2675610750594153,
+            "ci_low": -0.5660412596621899,
+            "ci_high": 0.07617862886506127,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": -0.4921057610608539,
+            "ci_low": -1.0224342796068262,
+            "ci_high": 0.09579257224056469,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      },
+      {
+        "learned": "transformer",
+        "kalman": "imm",
+        "delays": [
+          {
+            "mean_diff": 2.5072616358944098,
+            "ci_low": 1.8546495078730787,
+            "ci_high": 3.2679727852274927,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 33.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.783351553179366,
+            "ci_low": 0.494160443337221,
+            "ci_high": 1.1423794567692964,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 66.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 2.1285360118325736,
+            "ci_low": 1.4772082714666657,
+            "ci_high": 2.8775595213462495,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 100.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.6986322981315398,
+            "ci_low": 0.41840111003846625,
+            "ci_high": 1.0188012724842552,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 133.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 0.7795474829457438,
+            "ci_low": 0.47326023809655965,
+            "ci_high": 1.1308321807995059,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 166.0,
+            "learned_better": false
+          },
+          {
+            "mean_diff": 1.0562648772394674,
+            "ci_low": 0.539893114675954,
+            "ci_high": 1.6565021877468626,
+            "n": 1306,
+            "n_blocks": 102,
+            "delay_ms": 200.0,
+            "learned_better": false
+          }
+        ],
+        "significant_delays_ms": [],
+        "crossover_ms": null,
+        "first_significant_ms": null
+      }
+    ]
+  },
+  "acceleration": {
+    "learned": "lstm",
+    "kalman": "cv_kalman",
+    "n_tracklets": 574,
+    "n_crossed": 105,
+    "n_left_censored": 378,
+    "n_right_censored": 91,
+    "loglog_tau_vs_a": {
+      "slope": -0.11711825046256928,
+      "intercept": -1.7715172053040456,
+      "r2": 0.01569942674704683,
+      "log_corr": -0.12529735331221778,
+      "n": 105,
+      "ci_low": -0.26705603768578134,
+      "ci_high": 0.03082802095227827,
+      "supports_inverse": false,
+      "supports_inverse_sqrt": false,
+      "pearson_tau_vs_2_over_a": 0.04263061270765487,
+      "pearson_tau_vs_sqrt_2_over_a": 0.052471350665386954
+    },
+    "cv_ade_vs_half_a_tau2_pearson": 0.8103436664365968,
+    "tracklets": [
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 586.1896865556078,
+        "n_windows": 3,
+        "tau_ms": 196.04497413101373,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 765.7794259567653,
+        "n_windows": 29,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 774.0225673698931,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 0,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 505.1172006247093,
+        "n_windows": 7,
+        "tau_ms": 58.91726562280782,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 0,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 797.5309328297458,
+        "n_windows": 4,
+        "tau_ms": 119.14338474801255,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 0,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 955.6350849086003,
+        "n_windows": 47,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 797.9663636846811,
+        "n_windows": 35,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 818.067677597512,
+        "n_windows": 33,
+        "tau_ms": 41.17065269503903,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 699.472980715786,
+        "n_windows": 6,
+        "tau_ms": 58.47384535583534,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 830.1979480678212,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 1,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 898.6901275602017,
+        "n_windows": 47,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 940.856958850838,
+        "n_windows": 35,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 848.1041699436099,
+        "n_windows": 15,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 2,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 703.2427818397011,
+        "n_windows": 18,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 2,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 734.6769121421005,
+        "n_windows": 75,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 712.5099617132976,
+        "n_windows": 126,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0004",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 702.6643772551863,
+        "n_windows": 20,
+        "tau_ms": 44.466814350069136,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 195.51404612843993,
+        "n_windows": 46,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 614.6372158753013,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 0,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 409.8385849715797,
+        "n_windows": 93,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 185.21847195403166,
+        "n_windows": 44,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 309.2240485392866,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 429.51017197268055,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 317.6470588232431,
+        "n_windows": 50,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 1,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 425.8196332491849,
+        "n_windows": 21,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 133.59974559602517,
+        "n_windows": 16,
+        "tau_ms": 55.44429767934206,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 449.17660331353375,
+        "n_windows": 92,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 2,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 497.7185598491342,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 2,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 359.99999999997954,
+        "n_windows": 12,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 313.23412325799916,
+        "n_windows": 79,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 387.9995443410504,
+        "n_windows": 28,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 3,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 504.08684365534043,
+        "n_windows": 37,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 330.1340702772466,
+        "n_windows": 91,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 520.2874628871418,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 284.45482185476055,
+        "n_windows": 84,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 424.0137140261101,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 359.9999999999503,
+        "n_windows": 47,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 427.894250346689,
+        "n_windows": 149,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 402.4922359496876,
+        "n_windows": 122,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0007",
+        "track_id": 7,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 551.457003334948,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 619.3788756737107,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 856.3402345815176,
+        "n_windows": 122,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 619.0738928761244,
+        "n_windows": 149,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 633.7674619447995,
+        "n_windows": 31,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 642.7277171662644,
+        "n_windows": 116,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 509.29703282105345,
+        "n_windows": 67,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 3,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 539.6793348037938,
+        "n_windows": 60,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 646.3162137911554,
+        "n_windows": 57,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 915.1591564961352,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 4,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 717.5129459362389,
+        "n_windows": 79,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 626.3943429533629,
+        "n_windows": 27,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 529.201951190922,
+        "n_windows": 64,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 567.8805487032507,
+        "n_windows": 29,
+        "tau_ms": 37.899511020476766,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0010",
+        "track_id": 5,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 714.44579002545,
+        "n_windows": 17,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 349.64578924282023,
+        "n_windows": 58,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 360.00000000008185,
+        "n_windows": 16,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 719.9999999999591,
+        "n_windows": 12,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 498.8803833945823,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 738.7880888348784,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 455.35459179189365,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 0,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 359.84395315659884,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 714.9179786437189,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 437.53744504566964,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 307.513651412646,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 1,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 683.7182157486485,
+        "n_windows": 43,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 381.2492315120101,
+        "n_windows": 68,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 99.38837346730787,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 2,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 508.2383367047768,
+        "n_windows": 5,
+        "tau_ms": 165.27229428398508,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 2,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 427.5620543319962,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 2,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 512.8493543816775,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 224.4901308983308,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 344.3898601410252,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 211.8054259493394,
+        "n_windows": 21,
+        "tau_ms": 103.05833242603028,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 310.99511188694436,
+        "n_windows": 5,
+        "tau_ms": 123.33162057041805,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 9,
+        "fps": 30.0,
+        "normal_acceleration": 653.087429083511,
+        "n_windows": 18,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 12,
+        "fps": 30.0,
+        "normal_acceleration": 314.4125049343642,
+        "n_windows": 3,
+        "tau_ms": 143.20614845216554,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 13,
+        "fps": 30.0,
+        "normal_acceleration": 484.419978092125,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 3,
+        "segment": 14,
+        "fps": 30.0,
+        "normal_acceleration": 490.9966874194231,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 259.25514478207333,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 315.7910802404371,
+        "n_windows": 45,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 347.18886579828813,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 340.30271905169656,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 543.1550830279868,
+        "n_windows": 15,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 601.3776910660156,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 4,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 569.9661088942725,
+        "n_windows": 26,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 343.4043316971158,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 401.3864796804361,
+        "n_windows": 47,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 434.95770340730496,
+        "n_windows": 42,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 657.5935982441549,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 416.80038171546164,
+        "n_windows": 12,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 464.58825554545444,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 5,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 576.9815727744465,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 374.38544566214574,
+        "n_windows": 22,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 6,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 227.0886641332211,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 6,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 616.5608001827954,
+        "n_windows": 37,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 6,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 782.3437650271452,
+        "n_windows": 3,
+        "tau_ms": 102.76618410270417,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 6,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 406.8788338915572,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 6,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 561.5562739992843,
+        "n_windows": 21,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 303.5988989152644,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 404.95980962381157,
+        "n_windows": 10,
+        "tau_ms": 71.45218063577244,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 349.2513000525204,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 597.3550067315305,
+        "n_windows": 32,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 519.0508631397237,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 555.627590340993,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 7,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 478.1327338878607,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 8,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 261.93847503890794,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 8,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 573.1425729862065,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 8,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 227.7801102389731,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 8,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 657.5670932498297,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 8,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 564.8144691983979,
+        "n_windows": 45,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 8,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 424.1987922952647,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 395.3256289960254,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 320.58971957135964,
+        "n_windows": 45,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 599.336441570464,
+        "n_windows": 35,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 519.7406137387813,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 625.5348368795028,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 599.0762119232634,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 9,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 700.6700850823806,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 203.72650246630567,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 500.4397362057216,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 381.1690216224493,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 176.22389985690035,
+        "n_windows": 4,
+        "tau_ms": 121.46952415392143,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 166.35827547061183,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 258.15451544855995,
+        "n_windows": 17,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 10,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 500.5467692817,
+        "n_windows": 70,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 11,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 711.6905629068011,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 11,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 611.6602830714031,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 11,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 419.0847493367867,
+        "n_windows": 20,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 11,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 326.2942353892673,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0014",
+        "track_id": 11,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 563.4891303299836,
+        "n_windows": 43,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 474.1233176652799,
+        "n_windows": 163,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 476.48371888387044,
+        "n_windows": 32,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 524.6845132632216,
+        "n_windows": 12,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 0,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 345.37158056558263,
+        "n_windows": 39,
+        "tau_ms": 117.59563970326533,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 0,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 716.7483197088112,
+        "n_windows": 42,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 522.7305519676254,
+        "n_windows": 205,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 293.9591751717021,
+        "n_windows": 14,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 804.01424724615,
+        "n_windows": 63,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 583.9030327993805,
+        "n_windows": 299,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 537.5084023029141,
+        "n_windows": 246,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 682.5971741819096,
+        "n_windows": 50,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 575.1746018491008,
+        "n_windows": 57,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 746.1477459880031,
+        "n_windows": 36,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 610.047679879229,
+        "n_windows": 88,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 400.28485742482724,
+        "n_windows": 6,
+        "tau_ms": 107.30550402769359,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 596.634851703931,
+        "n_windows": 3,
+        "tau_ms": 170.30488949081743,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 383.61766253145953,
+        "n_windows": 6,
+        "tau_ms": 199.6167072079732,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 4,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 761.2937702874624,
+        "n_windows": 83,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 577.9670796291402,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 465.9593766178189,
+        "n_windows": 184,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 796.9395745132852,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 547.8366227041041,
+        "n_windows": 46,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 253.9946344635524,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 602.3873941869888,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 560.2299737932826,
+        "n_windows": 29,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 448.5541127660177,
+        "n_windows": 22,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 391.53990511676676,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0019",
+        "track_id": 6,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 688.4600542180408,
+        "n_windows": 70,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 313.976766972804,
+        "n_windows": 153,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 441.75952277534054,
+        "n_windows": 157,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 505.36810634582883,
+        "n_windows": 157,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 426.69918575257634,
+        "n_windows": 151,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 179.12974096758114,
+        "n_windows": 3,
+        "tau_ms": 104.06381491505061,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 468.87438036174484,
+        "n_windows": 157,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0030",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 381.0468339391442,
+        "n_windows": 157,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 685.8741541326614,
+        "n_windows": 45,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 447.36224233974605,
+        "n_windows": 35,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 297.048059814104,
+        "n_windows": 23,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 456.1582980278596,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 530.3405258881039,
+        "n_windows": 18,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 836.8107302826728,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 352.6780237972054,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 565.6754668643496,
+        "n_windows": 90,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 199.69207064118027,
+        "n_windows": 17,
+        "tau_ms": 100.05075252119727,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 457.0806322919391,
+        "n_windows": 61,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 462.2342217027027,
+        "n_windows": 46,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 409.2770388613614,
+        "n_windows": 48,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 7,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 170.12134292693548,
+        "n_windows": 8,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 7,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 486.2183417581769,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 7,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 288.4852809637149,
+        "n_windows": 15,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 8,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 309.4588021619878,
+        "n_windows": 9,
+        "tau_ms": 103.64789675674635,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 8,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 471.8875648982967,
+        "n_windows": 15,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 8,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 477.8968772406214,
+        "n_windows": 42,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 8,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 723.2398176957474,
+        "n_windows": 32,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 9,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 659.1022203650788,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 9,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 642.4516732466184,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 9,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 420.19042772309723,
+        "n_windows": 52,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 9,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 523.7636916293274,
+        "n_windows": 22,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 10,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 1011.0352161183862,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 10,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 299.9511915980462,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 10,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 211.61547064216953,
+        "n_windows": 16,
+        "tau_ms": 88.27189863458433,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 10,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 645.9989756111188,
+        "n_windows": 5,
+        "tau_ms": 55.67393018101768,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 12,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 177.5603230354775,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 12,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 357.854324154902,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 12,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 547.907173472219,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 12,
+        "segment": 10,
+        "fps": 30.0,
+        "normal_acceleration": 136.25930024206383,
+        "n_windows": 6,
+        "tau_ms": 164.62425109404413,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 12,
+        "segment": 11,
+        "fps": 30.0,
+        "normal_acceleration": 246.95796260523687,
+        "n_windows": 16,
+        "tau_ms": 68.03436500547106,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 13,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 388.97321423378526,
+        "n_windows": 42,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 13,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 182.24649567947662,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 13,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 172.87057382356053,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 13,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 317.92138535960834,
+        "n_windows": 22,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 13,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 255.79146995228683,
+        "n_windows": 19,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 376.8600035465639,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 2,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 450.6255450581715,
+        "n_windows": 43,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 2,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 162.4903507596051,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 2,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 143.99999999997218,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 385.6640724993417,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 6,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 969.2554306108967,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 6,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 261.80608382638513,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 6,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 203.01015450526623,
+        "n_windows": 10,
+        "tau_ms": 130.672780204631,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 607.7136489031478,
+        "n_windows": 46,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 221.55977972766095,
+        "n_windows": 9,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 461.02115808352926,
+        "n_windows": 4,
+        "tau_ms": 39.082209373471684,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 5,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 720.7612837351053,
+        "n_windows": 46,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 11,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 242.64245869270363,
+        "n_windows": 17,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 11,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 381.83766184069884,
+        "n_windows": 21,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 11,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 317.33242921885625,
+        "n_windows": 5,
+        "tau_ms": 81.2372770398176,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 11,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 345.53977658663115,
+        "n_windows": 15,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 11,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 191.94680971531815,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0034",
+        "track_id": 11,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 202.07504287859416,
+        "n_windows": 18,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 402.4922359499622,
+        "n_windows": 88,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 321.99378875998804,
+        "n_windows": 23,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 572.3423354944125,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 352.8883514388109,
+        "n_windows": 14,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 402.4922359498903,
+        "n_windows": 70,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 322.8272153751674,
+        "n_windows": 22,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 414.6271339219431,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 280.93648907742465,
+        "n_windows": 6,
+        "tau_ms": 59.241472458683035,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 7,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 283.60364887778036,
+        "n_windows": 12,
+        "tau_ms": 116.3996955542757,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 7,
+        "segment": 10,
+        "fps": 30.0,
+        "normal_acceleration": 290.2412789388527,
+        "n_windows": 3,
+        "tau_ms": 72.27573238321457,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 7,
+        "segment": 12,
+        "fps": 30.0,
+        "normal_acceleration": 260.6998498689659,
+        "n_windows": 18,
+        "tau_ms": 67.57344795073514,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 7,
+        "segment": 13,
+        "fps": 30.0,
+        "normal_acceleration": 254.5584412272676,
+        "n_windows": 5,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 7,
+        "segment": 14,
+        "fps": 30.0,
+        "normal_acceleration": 341.5259872980879,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 14,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 367.4234384329782,
+        "n_windows": 6,
+        "tau_ms": 90.44076310559163,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 14,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 569.4994783672013,
+        "n_windows": 9,
+        "tau_ms": 128.45226103241131,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 14,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 297.0230522485342,
+        "n_windows": 57,
+        "tau_ms": 34.590347802215206,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 14,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 295.95899063526804,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 14,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 447.8560067980462,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 16,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 299.9043965144888,
+        "n_windows": 3,
+        "tau_ms": 64.96182697527513,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 16,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 331.60350754123726,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 16,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 381.75511126972026,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 16,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 303.1478414220592,
+        "n_windows": 47,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 16,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 301.27720883975996,
+        "n_windows": 33,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 17,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 278.36105634889486,
+        "n_windows": 5,
+        "tau_ms": 58.41890858300755,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 17,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 305.9245737954075,
+        "n_windows": 11,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 17,
+        "segment": 9,
+        "fps": 30.0,
+        "normal_acceleration": 297.4794004255759,
+        "n_windows": 14,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 17,
+        "segment": 12,
+        "fps": 30.0,
+        "normal_acceleration": 258.51143401249124,
+        "n_windows": 32,
+        "tau_ms": 131.44603364627307,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 17,
+        "segment": 13,
+        "fps": 30.0,
+        "normal_acceleration": 373.0519873087748,
+        "n_windows": 6,
+        "tau_ms": 68.4534398552318,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 18,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 413.21690526949806,
+        "n_windows": 15,
+        "tau_ms": 53.32567349826435,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 18,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 379.7778795528884,
+        "n_windows": 61,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 18,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 407.2935059634861,
+        "n_windows": 39,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 359.9999999998772,
+        "n_windows": 13,
+        "tau_ms": 104.49251776642748,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 438.95018523463716,
+        "n_windows": 26,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 291.24718085154325,
+        "n_windows": 23,
+        "tau_ms": 141.86918184159947,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 368.8470878685383,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 436.4694528668447,
+        "n_windows": 10,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 353.1883364544657,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 19,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 482.9906831396983,
+        "n_windows": 3,
+        "tau_ms": 35.09525759661404,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 21,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 384.47592019070885,
+        "n_windows": 7,
+        "tau_ms": 53.54649099948699,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 21,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 360.63947170345836,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 21,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 588.1158606432241,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 21,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 350.822366143425,
+        "n_windows": 50,
+        "tau_ms": 40.76417985580984,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 21,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 312.21792801198654,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 21,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 480.0437226254864,
+        "n_windows": 31,
+        "tau_ms": 67.54714465282846,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 15,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 374.0584019066127,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 15,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 344.931941419375,
+        "n_windows": 4,
+        "tau_ms": 147.0114188885266,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 15,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 210.4448942797025,
+        "n_windows": 3,
+        "tau_ms": 35.822152668058514,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 15,
+        "segment": 11,
+        "fps": 30.0,
+        "normal_acceleration": 302.3629087303083,
+        "n_windows": 8,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 15,
+        "segment": 20,
+        "fps": 30.0,
+        "normal_acceleration": 416.2729004491666,
+        "n_windows": 5,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 13,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 336.18929182584964,
+        "n_windows": 3,
+        "tau_ms": 69.53357503443486,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 13,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 298.67418275419965,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 13,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 271.8549419987316,
+        "n_windows": 4,
+        "tau_ms": 171.41452371833452,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 13,
+        "segment": 10,
+        "fps": 30.0,
+        "normal_acceleration": 403.67210793532433,
+        "n_windows": 15,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 13,
+        "segment": 16,
+        "fps": 30.0,
+        "normal_acceleration": 245.54169024738556,
+        "n_windows": 3,
+        "tau_ms": 120.04231948015376,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 13,
+        "segment": 17,
+        "fps": 30.0,
+        "normal_acceleration": 180.92545597169374,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 282.40723459870037,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 271.69621946126813,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 9,
+        "fps": 30.0,
+        "normal_acceleration": 336.14943296249186,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 10,
+        "fps": 30.0,
+        "normal_acceleration": 388.3142674284262,
+        "n_windows": 4,
+        "tau_ms": 73.41426125797278,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 11,
+        "fps": 30.0,
+        "normal_acceleration": 241.4953415699956,
+        "n_windows": 4,
+        "tau_ms": 115.73135854752661,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 12,
+        "fps": 30.0,
+        "normal_acceleration": 360.0,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 12,
+        "segment": 20,
+        "fps": 30.0,
+        "normal_acceleration": 252.29635478013657,
+        "n_windows": 3,
+        "tau_ms": 84.32285451661697,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 20,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 508.63635673861876,
+        "n_windows": 3,
+        "tau_ms": 104.00489138121463,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 20,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 453.848720624451,
+        "n_windows": 3,
+        "tau_ms": 60.03288941686825,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 20,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 376.23674369770816,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 20,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 284.75292583150474,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 20,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 382.6549162200685,
+        "n_windows": 15,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 20,
+        "segment": 12,
+        "fps": 30.0,
+        "normal_acceleration": 301.8638205634331,
+        "n_windows": 6,
+        "tau_ms": 115.01838994702445,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 395.88797645920073,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 263.8534554425728,
+        "n_windows": 40,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 2,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 260.8041778223576,
+        "n_windows": 23,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 2,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 439.25179140096446,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 10,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 338.11707598151486,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 10,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 234.28489444420077,
+        "n_windows": 7,
+        "tau_ms": 165.6102758183664,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 10,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 324.76000690861764,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 10,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 241.43856680336205,
+        "n_windows": 15,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 10,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 265.45361209661064,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 10,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 301.07322482267165,
+        "n_windows": 10,
+        "tau_ms": 154.46694930515378,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 348.45792383886265,
+        "n_windows": 8,
+        "tau_ms": 45.79497468921613,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 308.49905634523617,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 437.54828562902406,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 247.34543694298708,
+        "n_windows": 14,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 310.0580507722915,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 9,
+        "fps": 30.0,
+        "normal_acceleration": 540.0000000000643,
+        "n_windows": 3,
+        "tau_ms": 40.47406328929265,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 10,
+        "fps": 30.0,
+        "normal_acceleration": 454.85256922271424,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 11,
+        "segment": 11,
+        "fps": 30.0,
+        "normal_acceleration": 314.98485220073127,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 336.34824971032856,
+        "n_windows": 7,
+        "tau_ms": 55.027948865271654,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 4,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 561.6710818840506,
+        "n_windows": 19,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 4,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 228.06679931511826,
+        "n_windows": 11,
+        "tau_ms": 69.19635600484277,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 4,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 269.3988903474351,
+        "n_windows": 18,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 4,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 531.0496705743788,
+        "n_windows": 3,
+        "tau_ms": 183.24968571721678,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 9,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 352.5892690911485,
+        "n_windows": 10,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 9,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 289.282066093715,
+        "n_windows": 30,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 9,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 198.86616193516784,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 9,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 296.84742487050596,
+        "n_windows": 14,
+        "tau_ms": 84.76225135680441,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 9,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 329.76219325846546,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 8,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 436.26895838181014,
+        "n_windows": 10,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 8,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 281.68955304569135,
+        "n_windows": 27,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 8,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 480.1115297333773,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 8,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 267.5241453718037,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 8,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 337.8035220541418,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 380.6608386010223,
+        "n_windows": 13,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 6,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 289.55350242942893,
+        "n_windows": 37,
+        "tau_ms": 186.0491295614329,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 6,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 367.88564390836547,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 6,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 677.6396834367131,
+        "n_windows": 5,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 366.27129971768767,
+        "n_windows": 11,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 434.5611131401888,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 433.9738595101423,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 239.02093877787365,
+        "n_windows": 16,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 276.56118694328586,
+        "n_windows": 14,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 399.9776060910074,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 5,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 435.84134341530864,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 283.9258459709538,
+        "n_windows": 13,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 262.4022375257067,
+        "n_windows": 26,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 3,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 236.7345417197602,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 3,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 479.0475617024682,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0041",
+        "track_id": 3,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 339.37561562947,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 464.5377268081261,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 698.3412715444928,
+        "n_windows": 17,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 332.4152775311385,
+        "n_windows": 14,
+        "tau_ms": 44.24834859738193,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 510.9286910250098,
+        "n_windows": 15,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 342.22512004079044,
+        "n_windows": 14,
+        "tau_ms": 134.4941161365426,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 352.6274753601182,
+        "n_windows": 6,
+        "tau_ms": 48.432031014023586,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 537.4166166733378,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 424.46707271436355,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 687.825360815823,
+        "n_windows": 20,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 456.47773195485405,
+        "n_windows": 22,
+        "tau_ms": 36.5903841133654,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 12,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 410.1566356943062,
+        "n_windows": 12,
+        "tau_ms": 38.500148190147286,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0043",
+        "track_id": 12,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 270.95424926288956,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 232.09740229532997,
+        "n_windows": 119,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 249.61508830126652,
+        "n_windows": 23,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 254.55844122721498,
+        "n_windows": 129,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 218.28206253265154,
+        "n_windows": 13,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 298.9898990000661,
+        "n_windows": 76,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 479.2207713154419,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 2,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 557.6949822077044,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 2,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 273.1113067831308,
+        "n_windows": 25,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 2,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 211.42774217585844,
+        "n_windows": 13,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 2,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 426.8924654938543,
+        "n_windows": 4,
+        "tau_ms": 78.58970537659062,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 262.0698119634068,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 244.46059450279338,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 3,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 349.4611236220462,
+        "n_windows": 118,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 271.834943838351,
+        "n_windows": 149,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 208.36186792789772,
+        "n_windows": 11,
+        "tau_ms": 90.14328009149105,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 252.8088779436268,
+        "n_windows": 104,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 239.94076267959449,
+        "n_windows": 29,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 246.4448180183367,
+        "n_windows": 149,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 243.74383854545601,
+        "n_windows": 125,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0047",
+        "track_id": 7,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 303.3854341419218,
+        "n_windows": 21,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 1134.7264750280829,
+        "n_windows": 87,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 1093.0625163524778,
+        "n_windows": 87,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 743.847769151942,
+        "n_windows": 4,
+        "tau_ms": 103.83500323877733,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 1083.2829758333214,
+        "n_windows": 80,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 1353.3293611890392,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 1200.7938613296658,
+        "n_windows": 74,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 819.057946098648,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0065",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 1307.9715961054815,
+        "n_windows": 80,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 169.8188950620176,
+        "n_windows": 122,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 258.24845813316404,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 105.90271297463497,
+        "n_windows": 92,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 4.750001049823843e-11,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 89.94284706324837,
+        "n_windows": 114,
+        "tau_ms": 107.36401648397228,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 136.8514658285214,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 104.45425248056176,
+        "n_windows": 99,
+        "tau_ms": 104.75783993405614,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 3,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 80.49844719004123,
+        "n_windows": 11,
+        "tau_ms": 114.82491157496557,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 518.1143562114913,
+        "n_windows": 8,
+        "tau_ms": 170.2325666823126,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 309.52270949372024,
+        "n_windows": 54,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 4,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 410.58469541549437,
+        "n_windows": 22,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 4,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 171.64665643294913,
+        "n_windows": 30,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 179.99999999999181,
+        "n_windows": 17,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 6,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 305.2116402479858,
+        "n_windows": 99,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 546.0266278736451,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 7,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 297.11593003558505,
+        "n_windows": 74,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 7,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 273.3827926129169,
+        "n_windows": 36,
+        "tau_ms": 112.32179642795214,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 8,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 306.71958336238123,
+        "n_windows": 5,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 8,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 268.940709833841,
+        "n_windows": 9,
+        "tau_ms": 173.16291251318253,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 8,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 227.68399153214918,
+        "n_windows": 94,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 9,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 200.36530566872787,
+        "n_windows": 66,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 9,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 384.62920149333667,
+        "n_windows": 20,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 9,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 218.4793003817536,
+        "n_windows": 31,
+        "tau_ms": 197.05106924664062,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 10,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 305.2793894419566,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 10,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 218.2820625326731,
+        "n_windows": 82,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 10,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 105.27504774589764,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 11,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 287.36212546265733,
+        "n_windows": 12,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 11,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 338.20970006352263,
+        "n_windows": 69,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 11,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 311.41708911451167,
+        "n_windows": 29,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 12,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 380.654734872754,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 12,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 293.5254530395573,
+        "n_windows": 113,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 13,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 377.2825988742319,
+        "n_windows": 26,
+        "tau_ms": 40.78956411016728,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 13,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 316.4177170668455,
+        "n_windows": 94,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 14,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 262.43780083477486,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 14,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 176.27660308370577,
+        "n_windows": 37,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 14,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 416.3157182866859,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 14,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 217.47863691959674,
+        "n_windows": 19,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 15,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 424.1538884623604,
+        "n_windows": 14,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 15,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 274.7889951132845,
+        "n_windows": 71,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 15,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 164.33565606236812,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 15,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 179.9999999999267,
+        "n_windows": 17,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 15,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 189.34921470291033,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 16,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 553.8870098425349,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 16,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 387.6974056533994,
+        "n_windows": 54,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 16,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 466.18721984117224,
+        "n_windows": 27,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 16,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 89.68911824206015,
+        "n_windows": 16,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 17,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 343.814557088736,
+        "n_windows": 81,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 18,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 792.5684207245381,
+        "n_windows": 8,
+        "tau_ms": 127.15726698016256,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 18,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 465.1339542280316,
+        "n_windows": 12,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 18,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 331.2780900509726,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 18,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 358.06779418877386,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 18,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 119.6812017594113,
+        "n_windows": 3,
+        "tau_ms": 89.26902965736568,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 18,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 211.53519199575018,
+        "n_windows": 18,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 19,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 301.28336464689323,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 19,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 123.47898130258488,
+        "n_windows": 12,
+        "tau_ms": 44.64395906237634,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 19,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 241.49534156992152,
+        "n_windows": 5,
+        "tau_ms": 138.28050221913233,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 19,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 317.70813892383563,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 476.40712087854774,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 316.0110974294772,
+        "n_windows": 59,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 591.2183631975004,
+        "n_windows": 20,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0081",
+        "track_id": 5,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 226.97949848298632,
+        "n_windows": 31,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 1146.5500784045646,
+        "n_windows": 27,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 0,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 480.22053757199694,
+        "n_windows": 60,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 0,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 492.49710281053956,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 0,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 298.4265622100214,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 574.7194670041142,
+        "n_windows": 107,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 285.38902668412044,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 813.8526152206333,
+        "n_windows": 27,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 537.0345497094743,
+        "n_windows": 94,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 307.37437786180965,
+        "n_windows": 28,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 3,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 186.568921529646,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 3,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 748.5880317751966,
+        "n_windows": 19,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 3,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 506.71237851742444,
+        "n_windows": 45,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 643.9596284898462,
+        "n_windows": 112,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 4,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 309.6322514654845,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 267.2165482155451,
+        "n_windows": 26,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 358.14591042015525,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 5,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 360.88229066228917,
+        "n_windows": 9,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 5,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 469.9115044247841,
+        "n_windows": 56,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 5,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 324.953867455591,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 5,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 364.18250257850946,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 993.2229156559365,
+        "n_windows": 36,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 6,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 476.6136510183225,
+        "n_windows": 75,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 6,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 336.885498584167,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 494.49803021517704,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 7,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 379.10741639464527,
+        "n_windows": 60,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 7,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 605.8517958895416,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 7,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 250.36105275049738,
+        "n_windows": 11,
+        "tau_ms": 124.22804764430174,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 8,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 859.8816816267438,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 8,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 359.9999999998772,
+        "n_windows": 104,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 8,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 225.03039052990948,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 9,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 344.4841113610827,
+        "n_windows": 11,
+        "tau_ms": 131.79068089469487,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 9,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 80.49844719010225,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 9,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 738.680675679677,
+        "n_windows": 86,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 9,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 282.49828814731313,
+        "n_windows": 9,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 10,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 163.13323683764008,
+        "n_windows": 14,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 10,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 373.3766121543794,
+        "n_windows": 81,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 10,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 262.13661546160426,
+        "n_windows": 4,
+        "tau_ms": 107.60388185468828,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 11,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 96.28667654600656,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 11,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 797.6028995657502,
+        "n_windows": 40,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 11,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 524.3039947389744,
+        "n_windows": 47,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 11,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 308.4698706580813,
+        "n_windows": 11,
+        "tau_ms": 34.197295184009,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 13,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 255.49505788654716,
+        "n_windows": 23,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 13,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 179.87560464001996,
+        "n_windows": 16,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 13,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 1001.9761783773229,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 13,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 436.02355126034644,
+        "n_windows": 18,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 13,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 431.79402459227094,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 13,
+        "segment": 9,
+        "fps": 30.0,
+        "normal_acceleration": 262.2724316868995,
+        "n_windows": 14,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 95.55023133781869,
+        "n_windows": 3,
+        "tau_ms": 114.82318664989124,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 132.7795254705551,
+        "n_windows": 4,
+        "tau_ms": 73.18577977150066,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 180.1225028015581,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 139.50470981268379,
+        "n_windows": 4,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 692.2972423015119,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 411.4067684631999,
+        "n_windows": 10,
+        "tau_ms": 56.856901658420256,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 9,
+        "fps": 30.0,
+        "normal_acceleration": 585.5878297595289,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 10,
+        "fps": 30.0,
+        "normal_acceleration": 165.89848972310554,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0090",
+        "track_id": 12,
+        "segment": 11,
+        "fps": 30.0,
+        "normal_acceleration": 702.4911261288726,
+        "n_windows": 23,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 306.52895458653984,
+        "n_windows": 74,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 274.66734178860656,
+        "n_windows": 53,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 1,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 308.69745325621653,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 252.9683255593501,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 564.3535989492264,
+        "n_windows": 3,
+        "tau_ms": 101.54448894394359,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 227.02330227890218,
+        "n_windows": 44,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 353.77580826732543,
+        "n_windows": 74,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 6,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 321.6112797470354,
+        "n_windows": 54,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 6,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 663.8072009249887,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 9,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 263.6845672495616,
+        "n_windows": 48,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 9,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 365.3883409798955,
+        "n_windows": 24,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 10,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 673.0519062537787,
+        "n_windows": 6,
+        "tau_ms": 194.8912869446796,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 10,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 299.5381059616831,
+        "n_windows": 65,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 11,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 487.64543770087636,
+        "n_windows": 3,
+        "tau_ms": 106.26139349696093,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 11,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 494.98283409232965,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 11,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 526.7101838273928,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 14,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 442.85394728107,
+        "n_windows": 3,
+        "tau_ms": 192.6922303571783,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 14,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 416.48703825766336,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 14,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 646.890535284131,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 14,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 519.1604643078746,
+        "n_windows": 8,
+        "tau_ms": 54.01041924083796,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 14,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 424.5189147881275,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 14,
+        "segment": 7,
+        "fps": 30.0,
+        "normal_acceleration": 441.26815163600816,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 15,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 179.99999999990445,
+        "n_windows": 36,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 15,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 307.36137603679606,
+        "n_windows": 19,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 15,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 282.16117164337817,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 16,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 178.68799428926405,
+        "n_windows": 3,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 16,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 199.7534398857806,
+        "n_windows": 5,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 17,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 301.6637851115355,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 17,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 460.78606736082054,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 17,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 646.5593742188688,
+        "n_windows": 39,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 18,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 640.5856944399031,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 18,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 177.39822641822815,
+        "n_windows": 40,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 18,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 641.9599284015047,
+        "n_windows": 9,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 20,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 130.92343385830952,
+        "n_windows": 11,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 20,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 114.60686295749039,
+        "n_windows": 5,
+        "tau_ms": 115.36096701834796,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 20,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 349.88480885940703,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 20,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 368.70846347001316,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 24,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 432.8802658078601,
+        "n_windows": 4,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 24,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 216.2030713170153,
+        "n_windows": 36,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 24,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 623.3879367828399,
+        "n_windows": 9,
+        "tau_ms": 36.210771844466855,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 13,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 157.01305499317814,
+        "n_windows": 12,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 13,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 80.4984471900931,
+        "n_windows": 3,
+        "tau_ms": 66.50029247639297,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 13,
+        "segment": 8,
+        "fps": 30.0,
+        "normal_acceleration": 307.85753354954875,
+        "n_windows": 7,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 7,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 621.8414057358588,
+        "n_windows": 10,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 7,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 133.70064348773573,
+        "n_windows": 12,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 7,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 506.3504235653972,
+        "n_windows": 26,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 19,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 448.6041668940198,
+        "n_windows": 13,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 19,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 617.0143793944036,
+        "n_windows": 3,
+        "tau_ms": 56.111264196841006,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 19,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 527.2712784293665,
+        "n_windows": 7,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 19,
+        "segment": 6,
+        "fps": 30.0,
+        "normal_acceleration": 925.5762843866503,
+        "n_windows": 3,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 8,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 619.8904284257476,
+        "n_windows": 3,
+        "tau_ms": 112.41445385828912,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 8,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 164.9823452606151,
+        "n_windows": 40,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 8,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 424.51891478795943,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 8,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 375.24532391189763,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 4,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 219.77944940641754,
+        "n_windows": 34,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 21,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 133.700643487504,
+        "n_windows": 7,
+        "tau_ms": 92.51256387123397,
+        "tau_status": "crossed"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 22,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 443.87726572431217,
+        "n_windows": 18,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 22,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 636.3961030678628,
+        "n_windows": 39,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 12,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 174.07618733193465,
+        "n_windows": 19,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 12,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 219.31477166888706,
+        "n_windows": 25,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 23,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 340.2235224270582,
+        "n_windows": 5,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 23,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 405.5979561357036,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 23,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 285.69142886218435,
+        "n_windows": 6,
+        "tau_ms": null,
+        "tau_status": "right_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 23,
+        "segment": 5,
+        "fps": 30.0,
+        "normal_acceleration": 669.7875667816759,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 5,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 663.69750792241,
+        "n_windows": 8,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 5,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 169.46635032101298,
+        "n_windows": 31,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0094",
+        "track_id": 5,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 358.00854351637554,
+        "n_windows": 26,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 0,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 655.544871256038,
+        "n_windows": 127,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 0,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 647.2985894604772,
+        "n_windows": 11,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 1,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 494.7333525757664,
+        "n_windows": 70,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 1,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 607.2415263866051,
+        "n_windows": 37,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 1,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 412.80473107009414,
+        "n_windows": 29,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 2,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 245.466850496589,
+        "n_windows": 12,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 2,
+        "segment": 1,
+        "fps": 30.0,
+        "normal_acceleration": 730.4920239249643,
+        "n_windows": 39,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 2,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 814.0879709994774,
+        "n_windows": 30,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 2,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 735.7272058021374,
+        "n_windows": 63,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 3,
+        "segment": 0,
+        "fps": 30.0,
+        "normal_acceleration": 349.0788821733245,
+        "n_windows": 41,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 3,
+        "segment": 2,
+        "fps": 30.0,
+        "normal_acceleration": 498.5423023502881,
+        "n_windows": 6,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 3,
+        "segment": 3,
+        "fps": 30.0,
+        "normal_acceleration": 697.9634839381087,
+        "n_windows": 60,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      },
+      {
+        "sequence": "dancetrack0097",
+        "track_id": 3,
+        "segment": 4,
+        "fps": 30.0,
+        "normal_acceleration": 550.8878791853031,
+        "n_windows": 31,
+        "tau_ms": 33.0,
+        "tau_status": "left_censored"
+      }
+    ],
+    "delays_ms": [
+      33.0,
+      66.0,
+      100.0,
+      133.0,
+      166.0,
+      200.0
+    ]
+  }
+}

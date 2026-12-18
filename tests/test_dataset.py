@@ -35,6 +35,8 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(sample["relative_motion_factor"].shape, (7,))
         self.assertEqual(sample["delay_encoding"].shape, (16,))
         self.assertEqual(sample["target_motion"].shape, (4,))
+        self.assertEqual(tuple(sample["trajectory_boxes"].shape), (8, 4))
+        self.assertTrue(torch.allclose(sample["trajectory_boxes"][-1], sample["target_box"]))
         self.assertAlmostEqual(sample["delay_ms"].item(), 100.0)
         self.assertAlmostEqual(sample["target_box"][0].item(), 11.0)
         self.assertAlmostEqual(sample["target_motion"][0].item(), 0.3)

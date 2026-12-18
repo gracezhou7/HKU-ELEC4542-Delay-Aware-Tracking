@@ -1,0 +1,49 @@
+"""Shared protocol constants for the delay-tracking experiments.
+
+Every delay in this project is sampled in software and injected into the
+dataloader. These values are not measurements of camera, network, or detector
+latency.
+
+DanceTrack and DTB70 use one simulation clock, 30 FPS, on every sequence.
+MOT17 keeps the frameRate stored in each sequence's seqinfo.ini (the public
+training set mixes 14, 25, and 30 FPS).
+"""
+
+HISTORY = 8
+STRIDE = 8
+DELAY_MIN_MS = 33.0
+DELAY_MAX_MS = 200.0
+# Identical grid for validation tuning, test evaluation, and the ADE curves.
+EVAL_DELAYS_MS = (33.0, 66.0, 100.0, 133.0, 166.0, 200.0)
+DANCE_FPS = 30.0
+DTB_FPS = 30.0
+TRAJ_STEPS = 8
+SPLIT_SEED = 4542
+FOURIER_FREQUENCIES = 8
+# Measurement variance in pixels^2. Process-noise scale q is what gets tuned.
+KALMAN_R = 1.0
+FINAL_EPOCHS = 30
+# Same trial list and the same epoch count for every learned model.
+SEARCH_EPOCHS = 5
+SEARCH_CONFIGS = (
+    {"lr": 1e-3, "weight_decay": 1e-4, "dropout": 0.1},
+    {"lr": 1e-3, "weight_decay": 1e-5, "dropout": 0.0},
+    {"lr": 1e-3, "weight_decay": 1e-3, "dropout": 0.2},
+    {"lr": 3e-4, "weight_decay": 1e-4, "dropout": 0.0},
+    {"lr": 3e-4, "weight_decay": 0.0, "dropout": 0.1},
+    {"lr": 3e-4, "weight_decay": 1e-3, "dropout": 0.2},
+    {"lr": 1e-4, "weight_decay": 1e-4, "dropout": 0.1},
+    {"lr": 3e-3, "weight_decay": 1e-5, "dropout": 0.0},
+    {"lr": 3e-3, "weight_decay": 1e-4, "dropout": 0.2},
+)
+
+
+def trajectory_fractions(steps: int = TRAJ_STEPS) -> tuple:
+    """Fractions k/steps for k=1..steps. The last fraction is exactly 1.
+
+    Dataset targets and baseline forecasts both use this grid, so ADE compares
+    positions at the same future times and FDE is the error at fraction 1.
+    """
+    if steps < 1:
+        raise ValueError("steps must be at least 1")
+    return tuple(step / float(steps) for step in range(1, steps + 1))
