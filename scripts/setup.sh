@@ -53,7 +53,10 @@ if [[ -n "${TORCH_INDEX_URL}" ]]; then
 else
     "${VENV_PYTHON}" -m pip install 'torch>=2.2'
 fi
-"${VENV_PYTHON}" -m pip install --editable "${PROJECT_ROOT}"
+# Use the already-installed setuptools in the venv.  On AutoDL the default
+# Aliyun index sometimes fails while pip creates its isolated build env
+# (setuptools>=68 "from versions: none"); --no-build-isolation avoids that.
+"${VENV_PYTHON}" -m pip install --no-build-isolation --editable "${PROJECT_ROOT}"
 "${VENV_PYTHON}" -m unittest discover -s "${PROJECT_ROOT}/tests" -v
 
 "${VENV_PYTHON}" -c '

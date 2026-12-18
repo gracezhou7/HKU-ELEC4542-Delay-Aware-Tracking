@@ -36,6 +36,34 @@ data/raw/
 Only annotations and `seqinfo.ini` are needed. Images are optional and are not
 used by the models.
 
+Important: DanceTrack's actual `seqinfo.ini` has `frameRate=20` (not 30).  The
+code reads the per-sequence frame rate for DanceTrack/MOT17 and uses 30 for
+DTB70.  A hard-coded 30 for DanceTrack would make every delay 1.5x too large.
+
+### Annotation-only downloads
+
+DanceTrack's official Hugging Face zips include all images (several GB).  To
+fetch only `gt/gt.txt` + `seqinfo.ini` with HTTP range requests:
+
+```bash
+pip install remotezip
+python scripts/download_dancetrack_annotations.py --out data/raw
+```
+
+This creates `data/raw/DanceTrack/dancetrack/{train,val}/<seq>/...` with
+40 train and 25 val sequences.
+
+MOT17 labels are a small separate archive:
+
+```bash
+wget https://motchallenge.net/data/MOT17Labels.zip
+mkdir -p data/raw/MOT17Labels
+unzip -q MOT17Labels.zip -d data/raw/MOT17Labels
+```
+
+DTB70's archive is downloaded separately; keep only
+`<seq>/groundtruth_rect.txt` (images are optional for the model).
+
 ## Setup
 
 ```bash
