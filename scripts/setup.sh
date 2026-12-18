@@ -1,5 +1,7 @@
-
 #!/usr/bin/env bash
+export PIP_DEFAULT_TIMEOUT=120
+export PIP_RETRIES=10
+
 set -euo pipefail
 
 PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -29,8 +31,7 @@ esac
 TORCH_INDEX_URL="${TORCH_INDEX_URL-${DEFAULT_TORCH_INDEX_URL}}"
 
 # General Python package index.
-# Default: official PyPI, instead of a potentially unreliable mirror.
-PYPI_INDEX_URL="${PYPI_INDEX_URL:-https://pypi.org/simple}"
+PYPI_INDEX_URL="${PYPI_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 
 # --------------------------------------------------
 # Check Python
