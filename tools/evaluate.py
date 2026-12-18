@@ -1,108 +1,130 @@
-"""Evaluate classical baselines and optionally a trained learned model.
+"""Evaluate every baseline and every trained model on the same episodes.
 
-The evaluation uses build_eval_loaders(), which shares the same anchors across
-all delays and all methods.  Results are written per (method, dataset, delay)
-so the report can show DanceTrack / MOT17 / DTB70 separately.
+One pass builds the anchor set at the maximum delay and retargets it to each
+injected delay, so observation windows and sample order match across methods.
+Kalman q values come from ``tune_kalman.py``. Learned checkpoints are whatever
+``train.py`` saved from validation FDE.
 
-Examples:
-    python tools/evaluate.py --config configs/baselines.json
-    python tools/evaluate.py --config configs/eval_lstm.json
-    python tools/evaluate.py --root data/raw --split test \
-        --checkpoint runs/lstm_seed0/best.pt --method-name lstm_seed0 \
-        --out results/eval_lstm.csv
+Example:
+    python tools/evaluate.py --root data/raw --split test --allow-missing \
+        --kalman-config results/kalman_q.json \
+        --checkpoint checkpoints/lstm.pt checkpoints/transformer.pt checkpoints/pvt.pt \
+        --out results/eval_test.csv \
+        --per-sample results/per_sample_test.npz
 """
 
 from __future__ import annotations
 
-import argparse
-import csv
+
 import sys
-import time
-from collections import defaultdict
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+import argparse
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
 import numpy as np
 import torch
 
-from core.baselines import (
-    ca_kalman,
-    cv_kalman,
-    linear_extrapolation,
-    no_compensation,
-    polynomial_extrapolation,
+from core.baselines import baseline_trajectories
+from data.datasets import build_eval_loaders
+from data.protocol import EVAL_DELAYS_MS, HISTORY, KALMAN_R, STRIDE, TRAJ_STEPS
+from data.splits import assert_protocol_splits, discover_splits
+from core.metrics import (
+    box_center,
+    normalized_center_error,
+    success_rate,
+    trajectory_ade,
+    trajectory_fde,
 )
-from core.metrics import box_center, center_error, normalized_center_error, success_rate
-from data import build_eval_loaders
-from models import build_model, target_centers_from_motion
+from models import build_model, trajectory_from_motion
 from tools.config import parse_with_config
+from tools.train import choose_device, forward_model
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Evaluate delay-aware tracking baselines/models")
-    p.add_argument("--config", default="", help="optional JSON config file; CLI options override it")
-    p.add_argument("--root", default="data/raw")
-    p.add_argument("--split", choices=["val", "test"], default="test")
-    p.add_argument("--delays", type=float, nargs="+", default=[33, 66, 100, 133, 166, 200])
-    p.add_argument("--batch-size", type=int, default=256)
-    p.add_argument("--num-workers", type=int, default=4)
-    p.add_argument("--history", type=int, default=8)
-    p.add_argument("--stride", type=int, default=1,
-                   help="evaluation stride; 1 gives more test samples than train stride=8")
-    p.add_argument("--checkpoint", default="")
-    p.add_argument("--method-name", default="")
-    p.add_argument("--no-baselines", action="store_true")
-    p.add_argument("--out", default="results/eval.csv")
-    p.add_argument("--max-batches", type=int, default=0)
-    p.add_argument("--allow-missing", action="store_true")
-    p.add_argument("--device", default="auto")
-    p.add_argument("--kalman-q", type=float, default=1.0)
-    p.add_argument("--kalman-r", type=float, default=0.01)
-    p.add_argument("--poly-degree", type=int, default=2)
-    return parse_with_config(p, argv)
+    parser = argparse.ArgumentParser(description="Evaluate delay-aware predictors")
+    parser.add_argument("--config", default="", help="optional JSON config; CLI options override it")
+    parser.add_argument("--root", default="data/raw")
+    parser.add_argument("--split", choices=["val", "test"], default="test")
+    parser.add_argument("--delays", type=float, nargs="+", default=list(EVAL_DELAYS_MS))
+    parser.add_argument("--batch-size", type=int, default=512)
+    parser.add_argument("--num-workers", type=int, default=4)
+    parser.add_argument("--history", type=int, default=HISTORY)
+    parser.add_argument("--stride", type=int, default=STRIDE)
+    parser.add_argument("--checkpoint", nargs="*", default=[])
+    parser.add_argument("--kalman-config", default="")
+    parser.add_argument("--out", default="results/eval.csv")
+    parser.add_argument("--per-sample", default="")
+    parser.add_argument("--max-batches", type=int, default=0)
+    parser.add_argument("--allow-missing", action="store_true")
+    parser.add_argument("--require-dtb", action="store_true")
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--poly-degree", type=int, default=2)
+    parser.add_argument("--kalman-r", type=float, default=KALMAN_R)
+    parser.add_argument("--kalman-q", type=float, default=1.0)
+    return parse_with_config(parser, argv)
 
 
-def choose_device(name: str) -> torch.device:
-    if name != "auto":
-        return torch.device(name)
-    if torch.cuda.is_available():
-        return torch.device("cuda")
-    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
-        return torch.device("mps")
-    return torch.device("cpu")
-
-
-def baseline_functions(args) -> dict:
-    funcs = {
-        "no_comp": no_compensation,
-        "linear": linear_extrapolation,
-        "cv_kalman": lambda b: cv_kalman(b, q=args.kalman_q, r=args.kalman_r),
-        "ca_kalman": lambda b: ca_kalman(b, q=args.kalman_q, r=args.kalman_r),
-        "polynomial": lambda b: polynomial_extrapolation(b, degree=args.poly_degree),
+def load_kalman(args) -> dict:
+    chosen = {
+        "r": args.kalman_r,
+        "q_cv": args.kalman_q,
+        "q_ca": args.kalman_q,
+        "q_imm_cv": args.kalman_q,
+        "q_imm_ca": args.kalman_q,
     }
-    return funcs
+    if not args.kalman_config:
+        return chosen
+    payload = json.loads(Path(args.kalman_config).read_text(encoding="utf-8"))
+    chosen["r"] = float(payload.get("r", chosen["r"]))
+    chosen["q_cv"] = float(payload["cv_kalman"]["q"])
+    chosen["q_ca"] = float(payload["ca_kalman"]["q"])
+    chosen["q_imm_cv"] = float(payload["imm"]["q_cv"])
+    chosen["q_imm_ca"] = float(payload["imm"]["q_ca"])
+    return chosen
+
+
+def _names(value, count: int) -> list[str]:
+    if isinstance(value, str):
+        return [value] * count
+    return [str(item) for item in value]
+
+
+def _move_float(batch: dict, device: torch.device) -> dict:
+    moved = {}
+    for key, value in batch.items():
+        if torch.is_tensor(value) and value.is_floating_point():
+            moved[key] = value.to(device)
+        else:
+            moved[key] = value
+    return moved
 
 
 def main() -> None:
     args = parse_args()
     device = choose_device(args.device)
-    ckpt = None
-    model = None
-    model_name = args.method_name
-    no_delay = False
-    history = args.history
-    if args.checkpoint:
-        ckpt = torch.load(args.checkpoint, map_location=device, weights_only=False)
+    splits = discover_splits(args.root, strict=not args.allow_missing)
+    assert_protocol_splits(splits, require_dtb=args.require_dtb or not args.allow_missing)
+    kalman = load_kalman(args)
+    print("kalman", {key: round(value, 6) if isinstance(value, float) else value for key, value in kalman.items()})
+
+    models = []
+    load_images = False
+    for path in args.checkpoint:
+        ckpt = torch.load(path, map_location=device, weights_only=False)
         model = build_model(ckpt["model"], **ckpt["model_kwargs"]).to(device)
         model.load_state_dict(ckpt["state_dict"])
         model.eval()
-        no_delay = bool(ckpt.get("no_delay", False))
-        history = int(ckpt.get("history", args.history))
-        model_name = model_name or f"{ckpt['model']}_seed{ckpt.get('args', {}).get('seed', '?')}"
-        print(f"loaded {args.checkpoint}: model={ckpt['model']} history={history} no_delay={no_delay}")
+        load_images = load_images or bool(ckpt.get("load_images", False))
+        models.append((ckpt["model"], model, bool(ckpt.get("no_delay", False)), path))
+        print("loaded {} from {}".format(ckpt["model"], path))
 
     loaders = build_eval_loaders(
         root=args.root,
@@ -110,107 +132,148 @@ def main() -> None:
         split=args.split,
         batch_size=args.batch_size,
         num_workers=args.num_workers,
-        history=history,
+        history=args.history,
         stride=args.stride,
-        delay_range_ms=(33.0, 200.0),
         strict=not args.allow_missing,
+        load_images=load_images,
     )
 
-    # (method, dataset, delay) -> list of per-sample errors
-    errors: dict[tuple[str, str, float], list[torch.Tensor]] = defaultdict(list)
-    norm_errors: dict[tuple[str, str, float], list[torch.Tensor]] = defaultdict(list)
-    success: dict[tuple[str, str, float], list[torch.Tensor]] = defaultdict(list)
-    timing = defaultdict(lambda: [0.0, 0])  # method -> [seconds, samples]
-    params = {}
-    if model is not None:
-        params[model_name] = sum(p.numel() for p in model.parameters())
+    method_names = None
+    per_delay = {}
+    pooled = defaultdict(lambda: defaultdict(list))
 
+    reference_ids = None
     for delay, loader in loaders.items():
-        print(f"delay={delay} ms: {len(loader)} batches")
-        for batch_idx, batch in enumerate(loader):
-            if args.max_batches and batch_idx >= args.max_batches:
+        print("delay {:.0f} ms, batches {}".format(delay, len(loader)))
+        ade_chunks = defaultdict(list)
+        fde_chunks = defaultdict(list)
+        ids = []
+        for batch_index, batch in enumerate(loader):
+            if args.max_batches and batch_index >= args.max_batches:
                 break
-            target_boxes = batch["target_box"].float()
-            target_centers = box_center(target_boxes)
-            data_sets = batch.get("dataset")
-            if data_sets is None:
-                data_sets = ["unknown"] * len(target_centers)
-            if isinstance(data_sets, str):
-                data_sets = [data_sets] * len(target_centers)
+            count = batch["history_boxes"].shape[0]
+            datasets = _names(batch["dataset"], count)
+            sequences = _names(batch["sequence"], count)
+            tracks = batch["track_id"].reshape(-1).tolist()
+            anchors = batch["anchor_frame"].reshape(-1).tolist()
+            ids.extend(zip(datasets, sequences, tracks, anchors))
 
-            methods = {}
-            if not args.no_baselines:
-                for method_name, method_fn in baseline_functions(args).items():
-                    methods[method_name] = method_fn(batch)
+            device_batch = _move_float(batch, device)
+            gt = box_center(device_batch["trajectory_boxes"])
+            forecasts = baseline_trajectories(
+                device_batch,
+                steps=TRAJ_STEPS,
+                q_cv=kalman["q_cv"],
+                q_ca=kalman["q_ca"],
+                q_imm_cv=kalman["q_imm_cv"],
+                q_imm_ca=kalman["q_imm_ca"],
+                r=kalman["r"],
+                poly_degree=args.poly_degree,
+            )
+            with torch.no_grad():
+                for name, model, no_delay, _path in models:
+                    pred_motion = forward_model(model, batch, device, no_delay)
+                    last = device_batch["history_boxes"][:, -1]
+                    forecasts[name] = trajectory_from_motion(last, pred_motion, TRAJ_STEPS)
 
-            # Learned model forward.
-            if model is not None:
-                motion = batch["normalized_motion"].to(device).float()
-                intervals = batch["time_intervals"].to(device).float()
-                delay_enc = batch["delay_encoding"].to(device).float()
-                if no_delay:
-                    delay_enc = torch.zeros_like(delay_enc)
-                if device.type == "cuda":
-                    torch.cuda.synchronize()
-                t0 = time.perf_counter()
-                with torch.no_grad():
-                    pred_motion = model(motion, intervals, delay_enc)
-                if device.type == "cuda":
-                    torch.cuda.synchronize()
-                timing[model_name][0] += time.perf_counter() - t0
-                timing[model_name][1] += len(pred_motion)
-                pred_centers = target_centers_from_motion(
-                    batch["history_boxes"][:, -1].to(device).float(), pred_motion
-                ).cpu()
-                methods[model_name] = pred_centers
+            if method_names is None:
+                method_names = list(forecasts)
+            endpoint_gt = gt[:, -1]
+            target_boxes = device_batch["target_box"]
+            for name, pred in forecasts.items():
+                ade = trajectory_ade(pred, gt).detach().cpu()
+                fde = trajectory_fde(pred, gt).detach().cpu()
+                ade_chunks[name].append(ade)
+                fde_chunks[name].append(fde)
+                norm = normalized_center_error(pred[:, -1], endpoint_gt, target_boxes).detach().cpu()
+                ok = success_rate(pred[:, -1], endpoint_gt, target_boxes).detach().cpu()
+                for dataset_name in sorted(set(datasets)):
+                    mask = torch.tensor([item == dataset_name for item in datasets])
+                    key = (name, dataset_name, float(delay))
+                    pooled[key]["ade"].append(ade[mask])
+                    pooled[key]["fde"].append(fde[mask])
+                    pooled[key]["norm"].append(norm[mask])
+                    pooled[key]["success"].append(ok[mask])
 
-            for method, pred_centers in methods.items():
-                pred_centers = pred_centers.float().cpu()
-                err = center_error(pred_centers, target_centers)
-                norm = normalized_center_error(pred_centers, target_centers, target_boxes)
-                ok = success_rate(pred_centers, target_centers, target_boxes)
-                # group by dataset name for this batch
-                for dataset_name in sorted(set(data_sets)):
-                    mask = torch.tensor([d == dataset_name for d in data_sets])
-                    key = (method, dataset_name, float(delay))
-                    if mask.any():
-                        errors[key].append(err[mask])
-                        norm_errors[key].append(norm[mask])
-                        success[key].append(ok[mask])
+        packed_ids = np.array(ids, dtype=object)
+        if reference_ids is None:
+            reference_ids = packed_ids
+        elif packed_ids.shape != reference_ids.shape or not np.array_equal(packed_ids, reference_ids):
+            raise RuntimeError("Evaluation episodes differ across delays; refusing an unpaired comparison")
+        per_delay[float(delay)] = {
+            name: (
+                torch.cat(ade_chunks[name]).numpy(),
+                torch.cat(fde_chunks[name]).numpy(),
+            )
+            for name in method_names
+        }
 
     rows = []
-    for (method, dataset, delay), chunks in errors.items():
-        err = torch.cat(chunks)
-        nerr = torch.cat(norm_errors[(method, dataset, delay)])
-        ok = torch.cat(success[(method, dataset, delay)])
-        ms = 0.0
-        if method in timing and timing[method][1] > 0:
-            ms = timing[method][0] / timing[method][1] * 1000.0
-        rows.append({
-            "method": method,
-            "dataset": dataset,
-            "delay_ms": delay,
-            "n": int(err.numel()),
-            "fde": float(err.mean().item()),
-            "fde_std": float(err.std(unbiased=False).item()) if err.numel() > 1 else 0.0,
-            "norm_fde": float(nerr.mean().item()),
-            "success_0.5diag": float(ok.mean().item()),
-            "params": params.get(method, 0),
-            "ms_per_sample": ms,
-        })
-
-    rows.sort(key=lambda r: (r["dataset"], r["delay_ms"], r["method"]))
+    for (method, dataset, delay), chunks in pooled.items():
+        ade = torch.cat(chunks["ade"])
+        fde = torch.cat(chunks["fde"])
+        norm = torch.cat(chunks["norm"])
+        ok = torch.cat(chunks["success"])
+        rows.append(
+            {
+                "method": method,
+                "dataset": dataset,
+                "delay_ms": delay,
+                "n": int(ade.numel()),
+                "ade": float(ade.mean()),
+                "ade_std": float(ade.std(unbiased=False)) if ade.numel() > 1 else 0.0,
+                "fde": float(fde.mean()),
+                "fde_std": float(fde.std(unbiased=False)) if fde.numel() > 1 else 0.0,
+                "norm_fde": float(norm.mean()),
+                "success_0.5diag": float(ok.mean()),
+            }
+        )
+    rows.sort(key=lambda row: (row["dataset"], row["delay_ms"], row["method"]))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else [])
+    with out.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(f=handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    print("saved {}".format(out))
+    print("{:12s} {:>7s} {:14s} {:>8s} {:>8s} {:>8s}".format("dataset", "delay", "method", "n", "ADE", "FDE"))
+    for row in rows:
+        print(
+            "{:12s} {:7.0f} {:14s} {:8d} {:8.2f} {:8.2f}".format(
+                row["dataset"], row["delay_ms"], row["method"], row["n"], row["ade"], row["fde"]
+            )
+        )
 
-    print(f"\nSaved {len(rows)} rows to {out}\n")
-    print(f"{'dataset':10s} {'delay':>7s} {'method':15s} {'n':>8s} {'FDE':>9s}")
-    for r in rows:
-        print(f"{r['dataset']:10s} {r['delay_ms']:7.0f} {r['method']:15s} {r['n']:8d} {r['fde']:9.2f}")
+    if args.per_sample:
+        delays = [float(item) for item in args.delays]
+        ade = np.stack(
+            [
+                np.stack([per_delay[delay][name][0] for name in method_names], axis=0)
+                for delay in delays
+            ],
+            axis=0,
+        )
+        fde = np.stack(
+            [
+                np.stack([per_delay[delay][name][1] for name in method_names], axis=0)
+                for delay in delays
+            ],
+            axis=0,
+        )
+        per_path = Path(args.per_sample)
+        per_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            per_path,
+            delay_ms=np.asarray(delays, dtype=np.float32),
+            methods=np.asarray(method_names),
+            dataset=reference_ids[:, 0].astype(str),
+            sequence=reference_ids[:, 1].astype(str),
+            track_id=reference_ids[:, 2].astype(np.int64),
+            anchor_frame=reference_ids[:, 3].astype(np.int64),
+            ade=ade.astype(np.float32),
+            fde=fde.astype(np.float32),
+        )
+        print("saved {} ade shape {}".format(per_path, ade.shape))
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ class SequenceAnnotations:
     image_width: Optional[int] = None
     image_height: Optional[int] = None
     dataset: str = "unknown"
+    image_dir: Optional[Path] = None
 
 
 def _read_seqinfo(sequence_dir: Path) -> Tuple[Optional[float], Optional[int], Optional[int]]:
@@ -103,6 +104,7 @@ def _load_otb_sequence(spec: SequenceSpec) -> SequenceAnnotations:
         image_width=image_width,
         image_height=image_height,
         dataset=spec.dataset,
+        image_dir=sequence_dir,
     )
 
 
@@ -171,4 +173,5 @@ def load_sequence(
         image_width=image_width,
         image_height=image_height,
         dataset=spec.dataset,
+        image_dir=sequence_dir,
     )

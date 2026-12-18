@@ -1,7 +1,14 @@
 import unittest
 import torch
 
-from models import MotionConvPredictor, TransformerPredictor, LSTMPredictor, target_centers_from_motion
+from models import (
+    LSTMPredictor,
+    MotionConvPredictor,
+    PVTPPPredictor,
+    TransformerPredictor,
+    target_centers_from_motion,
+    trajectory_from_motion,
+)
 
 
 class ModelTests(unittest.TestCase):
@@ -28,6 +35,24 @@ class ModelTests(unittest.TestCase):
         model = MotionConvPredictor(channels=16)
         out = model(*self._inputs())
         self.assertEqual(tuple(out.shape), (2, 4))
+
+    def test_pvt_shape_and_visual_branch(self):
+        model = PVTPPPredictor(motion_channels=16, visual_channels=8, dropout=0.0)
+        motion, intervals, delay = self._inputs()
+        plain = model(motion, intervals, delay)
+        frames = torch.rand(2, 7, 3, 32, 32)
+        with_frames = model(motion, intervals, delay, frames)
+        self.assertEqual(tuple(plain.shape), (2, 4))
+        self.assertEqual(tuple(with_frames.shape), (2, 4))
+        self.assertTrue(torch.isfinite(with_frames).all())
+        self.assertFalse(torch.allclose(plain, with_frames))
+
+    def test_endpoint_trajectory_matches_reconstructed_center(self):
+        last = torch.tensor([[0.0, 0.0, 20.0, 40.0]])
+        motion = torch.tensor([[1.0, 2.0, 0.0, 0.0]])
+        traj = trajectory_from_motion(last, motion, steps=4)
+        self.assertEqual(tuple(traj.shape), (1, 4, 2))
+        self.assertTrue(torch.allclose(traj[:, -1], target_centers_from_motion(last, motion)))
 
     def test_reconstruct_centers(self):
         last = torch.tensor([[0.0, 0.0, 20.0, 40.0]])

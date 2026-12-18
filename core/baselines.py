@@ -1,190 +1,451 @@
-"""Classical delay-compensation baselines operating on a DataLoader batch.
+"""Classical delay compensation on one dataloader batch.
 
-All functions take a batch dictionary from data.datasets and return predicted
-center points [B, 2] in pixels at the exact target time (anchor + delay).
-They use only observations up to the anchor (t - delay), so they are directly
-comparable with LSTM/Transformer predictions.
+Predictions use only the history window. The simulated delay is read from the
+batch; it is not a hardware measurement. Kalman process noise uses the
+standard discrete white-noise formulas. The scalar spectral density q is
+selected on the validation split. The measurement variance r stays fixed.
+
+Each trajectory has ``steps`` positions at fractions k/steps of the delay,
+k = 1..steps. The last position is the target time, which is the FDE instant.
+ADE averages the Euclidean error over those positions.
 """
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import torch
 
-from data.features import box_center as _box_center_tuple
+BASELINE_NAMES = (
+    "no_comp",
+    "linear",
+    "polynomial",
+    "cv_kalman",
+    "ca_kalman",
+    "imm",
+)
 
 
 def batch_centers(batch: dict) -> torch.Tensor:
-    """History box centers [B, H, 2] and target center [B, 2]."""
+    """History box centers, shape [B, H, 2]."""
     boxes = batch["history_boxes"].float()
-    centers = torch.stack(
-        [boxes[..., 0] + boxes[..., 2] / 2.0, boxes[..., 1] + boxes[..., 3] / 2.0],
+    return torch.stack(
+        (boxes[..., 0] + boxes[..., 2] / 2.0, boxes[..., 1] + boxes[..., 3] / 2.0),
         dim=-1,
     )
-    return centers
 
 
 def target_center(batch: dict) -> torch.Tensor:
-    return _box_center_tensor(batch["target_box"].float())
-
-
-def _box_center_tensor(boxes: torch.Tensor) -> torch.Tensor:
+    boxes = batch["target_box"].float()
     return torch.stack(
-        [boxes[..., 0] + boxes[..., 2] / 2.0, boxes[..., 1] + boxes[..., 3] / 2.0],
+        (boxes[..., 0] + boxes[..., 2] / 2.0, boxes[..., 1] + boxes[..., 3] / 2.0),
         dim=-1,
     )
 
 
+def trajectory_times(delay_s: torch.Tensor, steps: int) -> torch.Tensor:
+    """Future times in seconds, shape [B, steps], ending at ``delay_s``."""
+    if steps < 1:
+        raise ValueError("steps must be at least 1")
+    fractions = torch.arange(1, steps + 1, device=delay_s.device, dtype=delay_s.dtype) / steps
+    return delay_s.reshape(-1, 1) * fractions.reshape(1, -1)
+
+
+def _frame_dt(batch: dict) -> torch.Tensor:
+    fps = batch["fps"].float().reshape(-1)
+    if torch.any(fps <= 0):
+        raise ValueError("fps must be positive")
+    return 1.0 / fps
+
+
 def no_compensation(batch: dict) -> torch.Tensor:
-    """Return the last observed center: the naive tracking baseline."""
+    """Last observed center. The delay is ignored."""
     return batch_centers(batch)[:, -1]
+
+
+def no_comp_trajectory(batch: dict, steps: int) -> torch.Tensor:
+    last = no_compensation(batch)
+    return last[:, None, :].expand(-1, steps, -1).clone()
 
 
 def linear_extrapolation(batch: dict) -> torch.Tensor:
     """Constant-velocity extrapolation from the last two observed centers."""
+    return linear_trajectory(batch, steps=1)[:, -1]
+
+
+def linear_trajectory(batch: dict, steps: int) -> torch.Tensor:
     centers = batch_centers(batch)
-    fps = batch["fps"].float()
-    dt = 1.0 / fps
+    dt = _frame_dt(batch)
     velocity = (centers[:, -1] - centers[:, -2]) / dt[:, None]
-    target_dt = batch["delay_ms"].float() / 1000.0
-    return centers[:, -1] + velocity * target_dt[:, None]
+    tau = trajectory_times(batch["delay_ms"].float() / 1000.0, steps)
+    return centers[:, -1][:, None, :] + velocity[:, None, :] * tau[:, :, None]
 
 
 def polynomial_extrapolation(batch: dict, degree: int = 2) -> torch.Tensor:
-    """Fit a polynomial to recent centers (time relative to anchor) and extrapolate."""
+    return polynomial_trajectory(batch, steps=1, degree=degree)[:, -1]
+
+
+def polynomial_trajectory(batch: dict, steps: int, degree: int = 2) -> torch.Tensor:
+    """Least-squares polynomial in time, extrapolated over the delay."""
     centers = batch_centers(batch).detach().cpu().numpy()
-    fps = batch["fps"].detach().cpu().numpy()
-    delay_s = batch["delay_ms"].detach().cpu().numpy() / 1000.0
+    fps = batch["fps"].detach().cpu().numpy().reshape(-1)
+    tau = trajectory_times(batch["delay_ms"].float() / 1000.0, steps).detach().cpu().numpy()
     n, h, _ = centers.shape
-    t_hist = (np.arange(h, dtype=np.float32) - (h - 1))[None, :] / fps[:, None]
-    pred = np.empty((n, 2), dtype=np.float32)
+    pred = np.empty((n, steps, 2), dtype=np.float32)
     for i in range(n):
+        t_hist = (np.arange(h, dtype=np.float64) - (h - 1)) / fps[i]
         for axis in range(2):
-            # A tiny ridge term makes the fit stable for short/strange tracks.
             try:
-                coef = np.polyfit(t_hist[i], centers[i, :, axis], deg=degree)
-                pred[i, axis] = np.polyval(coef, delay_s[i])
+                coef = np.polyfit(t_hist, centers[i, :, axis], deg=degree)
+                pred[i, :, axis] = np.polyval(coef, tau[i])
             except (ValueError, np.linalg.LinAlgError):
-                pred[i, axis] = centers[i, -1, axis]
-    return torch.from_numpy(pred).to(batch["history_boxes"].device)
+                pred[i, :, axis] = centers[i, -1, axis]
+    return torch.from_numpy(pred).to(device=batch["history_boxes"].device, dtype=torch.float32)
 
 
-def cv_kalman(
-    batch: dict,
-    q: float = 1.0,
-    r: float = 0.01,
-) -> torch.Tensor:
-    """Batched constant-velocity Kalman filter.
+def cv_process_noise(dt: torch.Tensor, q: float) -> torch.Tensor:
+    """Discrete CWNA process noise for state [x, y, vx, vy].
 
-    State per sample is [cx, cy, vx, vy].  The filter is updated only with the
-    history observations (up to the anchor), then predicted forward by the
-    exact requested delay in seconds.  q/r must be tuned on validation; they
-    are noise covariances, not learned parameters.
+    q is the power spectral density of white acceleration noise. The 2x2
+    block per axis is q * [[dt^3/3, dt^2/2], [dt^2/2, dt]].
     """
-    obs = batch_centers(batch)                 # [B, H, 2]
-    fps = batch["fps"].float()
-    dt = (1.0 / fps).to(obs.device)             # [B]
-    target_tau = (batch["delay_ms"].float() / 1000.0).to(obs.device)  # [B]
-    n, h, _ = obs.shape
+    if q < 0:
+        raise ValueError("q must be non-negative")
+    dt = dt.reshape(-1)
+    dt2 = dt * dt
+    dt3 = dt2 * dt
+    q_pp = q * dt3 / 3.0
+    q_pv = q * dt2 / 2.0
+    q_vv = q * dt
+    zeros = torch.zeros_like(dt)
+    # Rows are [x, y, vx, vy].
+    rows = [
+        (q_pp, zeros, q_pv, zeros),
+        (zeros, q_pp, zeros, q_pv),
+        (q_pv, zeros, q_vv, zeros),
+        (zeros, q_pv, zeros, q_vv),
+    ]
+    return torch.stack([torch.stack(row, dim=-1) for row in rows], dim=-2)
 
-    eye4 = torch.eye(4, device=obs.device, dtype=obs.dtype).unsqueeze(0).repeat(n, 1, 1)
-    # Initial state from the first two observations.
-    v0 = (obs[:, 1] - obs[:, 0]) / dt[:, None]
-    state = torch.cat([obs[:, 0], v0], dim=-1)  # [B, 4]
-    P = eye4 * 10.0
 
-    # Process-noise matrix for a continuous white-noise acceleration model.
-    G = torch.zeros(n, 4, 2, device=obs.device, dtype=obs.dtype)
-    G[:, 0, 0] = dt * dt / 2.0
-    G[:, 1, 1] = dt * dt / 2.0
-    G[:, 2, 0] = dt
-    G[:, 3, 1] = dt
-    Q = q * (G @ G.transpose(-1, -2))
-    R = r * torch.eye(2, device=obs.device, dtype=obs.dtype).unsqueeze(0).repeat(n, 1, 1)
+def ca_process_noise(dt: torch.Tensor, q: float) -> torch.Tensor:
+    """Discrete CWPA process noise for state [x, y, vx, vy, ax, ay].
 
-    Hmat = torch.zeros(n, 2, 4, device=obs.device, dtype=obs.dtype)
-    Hmat[:, 0, 0] = 1.0
-    Hmat[:, 1, 1] = 1.0
+    q is the power spectral density of white jerk. The 3x3 block per axis is
+    q * [[dt^5/20, dt^4/8, dt^3/6],
+         [dt^4/8,  dt^3/3, dt^2/2],
+         [dt^3/6,  dt^2/2, dt]].
+    """
+    if q < 0:
+        raise ValueError("q must be non-negative")
+    dt = dt.reshape(-1)
+    dt2 = dt * dt
+    dt3 = dt2 * dt
+    dt4 = dt3 * dt
+    dt5 = dt4 * dt
+    q_pp = q * dt5 / 20.0
+    q_pv = q * dt4 / 8.0
+    q_pa = q * dt3 / 6.0
+    q_vv = q * dt3 / 3.0
+    q_va = q * dt2 / 2.0
+    q_aa = q * dt
+    zeros = torch.zeros_like(dt)
+    # Order: x, y, vx, vy, ax, ay. x uses (0, 2, 4), y uses (1, 3, 5).
+    entries = {
+        (0, 0): q_pp, (0, 2): q_pv, (0, 4): q_pa,
+        (2, 0): q_pv, (2, 2): q_vv, (2, 4): q_va,
+        (4, 0): q_pa, (4, 2): q_va, (4, 4): q_aa,
+        (1, 1): q_pp, (1, 3): q_pv, (1, 5): q_pa,
+        (3, 1): q_pv, (3, 3): q_vv, (3, 5): q_va,
+        (5, 1): q_pa, (5, 3): q_va, (5, 5): q_aa,
+    }
+    rows = []
+    for row in range(6):
+        cols = []
+        for col in range(6):
+            cols.append(entries.get((row, col), zeros))
+        rows.append(torch.stack(cols, dim=-1))
+    return torch.stack(rows, dim=-2)
 
-    F = eye4.clone()
+
+def _eye(batch: int, dim: int, ref: torch.Tensor) -> torch.Tensor:
+    return torch.eye(dim, device=ref.device, dtype=ref.dtype).expand(batch, dim, dim).clone()
+
+
+def _measurement(dim: int, ref: torch.Tensor) -> torch.Tensor:
+    batch = ref.shape[0]
+    H = torch.zeros(batch, 2, dim, device=ref.device, dtype=ref.dtype)
+    H[:, 0, 0] = 1.0
+    H[:, 1, 1] = 1.0
+    return H
+
+
+def _measurement_noise(batch: int, r: float, ref: torch.Tensor) -> torch.Tensor:
+    R = torch.zeros(batch, 2, 2, device=ref.device, dtype=ref.dtype)
+    R[:, 0, 0] = r
+    R[:, 1, 1] = r
+    return R
+
+
+def _kalman_update(state, P, F, Q, H, R, z):
+    """One linear Kalman predict+update. ``state`` is [B, D]."""
+    state = (F @ state.unsqueeze(-1)).squeeze(-1)
+    P = F @ P @ F.transpose(-1, -2) + Q
+    innovation = z - (H @ state.unsqueeze(-1)).squeeze(-1)
+    S = H @ P @ H.transpose(-1, -2) + R
+    S = 0.5 * (S + S.transpose(-1, -2))
+    S = S + torch.eye(2, device=S.device, dtype=S.dtype).expand_as(S) * 1e-6
+    # K = P H^T S^{-1}. solve(S, M) with M = (P H^T)^T because S is symmetric.
+    PHt = P @ H.transpose(-1, -2)
+    K = torch.linalg.solve(S, PHt.transpose(-1, -2)).transpose(-1, -2)
+    state = state + (K @ innovation.unsqueeze(-1)).squeeze(-1)
+    eye = torch.eye(state.shape[-1], device=state.device, dtype=state.dtype)
+    P = (eye - K @ H) @ P
+    P = 0.5 * (P + P.transpose(-1, -2))
+    P = P + eye * 1e-8
+    return state, P, innovation, S
+
+
+def _cv_transition(dt: torch.Tensor) -> torch.Tensor:
+    F = _eye(dt.shape[0], 4, dt)
     F[:, 0, 2] = dt
     F[:, 1, 3] = dt
-
-    for t in range(1, h):
-        state = (F @ state.unsqueeze(-1)).squeeze(-1)
-        P = F @ P @ F.transpose(-1, -2) + Q
-        z = obs[:, t]
-        innovation = z - (Hmat @ state.unsqueeze(-1)).squeeze(-1)
-        S = Hmat @ P @ Hmat.transpose(-1, -2) + R
-        K = P @ Hmat.transpose(-1, -2) @ torch.linalg.inv(S)
-        state = state + (K @ innovation.unsqueeze(-1)).squeeze(-1)
-        P = (eye4 - K @ Hmat) @ P
-
-    # Exact constant-velocity prediction to the requested target time.
-    # The prediction is added to the last filtered position; no future
-    # observation is used.
-    return state[:, :2] + state[:, 2:] * target_tau[:, None]
+    return F
 
 
-def ca_kalman(
-    batch: dict,
-    q: float = 1.0,
-    r: float = 0.01,
-) -> torch.Tensor:
-    """Batched constant-acceleration Kalman filter.
-
-    State is [cx, cy, vx, vy, ax, ay].  It is the CA counterpart of
-    cv_kalman().  Like CV, Q/R are validation-tuned noise covariances.
-    """
-    obs = batch_centers(batch)                 # [B, H, 2]
-    fps = batch["fps"].float()
-    dt = (1.0 / fps).to(obs.device)
-    target_tau = (batch["delay_ms"].float() / 1000.0).to(obs.device)
-    n, h, _ = obs.shape
-
-    eye6 = torch.eye(6, device=obs.device, dtype=obs.dtype).unsqueeze(0).repeat(n, 1, 1)
-
-    # Initial state from the first three observations.
-    v0 = (obs[:, 1] - obs[:, 0]) / dt[:, None]
-    a0 = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / (dt[:, None] ** 2)
-    state = torch.cat([obs[:, 0], v0, a0], dim=-1)  # [B, 6]
-    P = eye6 * 10.0
-
-    F = eye6.clone()
+def _ca_transition(dt: torch.Tensor) -> torch.Tensor:
+    F = _eye(dt.shape[0], 6, dt)
+    dt2 = dt * dt
     F[:, 0, 2] = dt
-    F[:, 0, 4] = 0.5 * dt * dt
+    F[:, 0, 4] = 0.5 * dt2
     F[:, 1, 3] = dt
-    F[:, 1, 5] = 0.5 * dt * dt
+    F[:, 1, 5] = 0.5 * dt2
     F[:, 2, 4] = dt
     F[:, 3, 5] = dt
+    return F
 
-    G = torch.zeros(n, 6, 2, device=obs.device, dtype=obs.dtype)
-    G[:, 0, 0] = dt ** 3 / 6.0
-    G[:, 1, 1] = dt ** 3 / 6.0
-    G[:, 2, 0] = dt ** 2 / 2.0
-    G[:, 3, 1] = dt ** 2 / 2.0
-    G[:, 4, 0] = dt
-    G[:, 5, 1] = dt
-    Q = q * (G @ G.transpose(-1, -2))
-    R = r * torch.eye(2, device=obs.device, dtype=obs.dtype).unsqueeze(0).repeat(n, 1, 1)
 
-    Hmat = torch.zeros(n, 2, 6, device=obs.device, dtype=obs.dtype)
-    Hmat[:, 0, 0] = 1.0
-    Hmat[:, 1, 1] = 1.0
+def _run_cv(batch: dict, q: float, r: float):
+    obs = batch_centers(batch)
+    dt = _frame_dt(batch).to(obs.device)
+    n, h, _ = obs.shape
+    velocity = (obs[:, 1] - obs[:, 0]) / dt[:, None]
+    state = torch.cat((obs[:, 0], velocity), dim=-1)
+    P = _eye(n, 4, obs)
+    P[:, 0, 0] = 100.0
+    P[:, 1, 1] = 100.0
+    P[:, 2, 2] = 1.0e3
+    P[:, 3, 3] = 1.0e3
+    F = _cv_transition(dt)
+    Q = cv_process_noise(dt, q)
+    H = _measurement(4, obs)
+    R = _measurement_noise(n, r, obs)
+    for t in range(1, h):
+        state, P, _, _ = _kalman_update(state, P, F, Q, H, R, obs[:, t])
+    return state
+
+
+def _cv_at(state: torch.Tensor, tau: torch.Tensor) -> torch.Tensor:
+    """``tau`` is [B] or [B, S]. Returns [B, 2] or [B, S, 2]."""
+    if tau.dim() == 1:
+        return state[:, 0:2] + state[:, 2:4] * tau[:, None]
+    return state[:, None, 0:2] + state[:, None, 2:4] * tau[:, :, None]
+
+
+def cv_kalman(batch: dict, q: float = 1.0, r: float = 1.0) -> torch.Tensor:
+    """Constant-velocity Kalman endpoint at the injected delay."""
+    state = _run_cv(batch, q, r)
+    delay_s = batch["delay_ms"].float().reshape(-1) / 1000.0
+    return _cv_at(state, delay_s.to(state.device))
+
+
+def cv_kalman_trajectory(batch: dict, steps: int, q: float, r: float) -> torch.Tensor:
+    state = _run_cv(batch, q, r)
+    tau = trajectory_times(batch["delay_ms"].float() / 1000.0, steps).to(state.device)
+    return _cv_at(state, tau)
+
+
+def _run_ca(batch: dict, q: float, r: float):
+    obs = batch_centers(batch)
+    dt = _frame_dt(batch).to(obs.device)
+    n, h, _ = obs.shape
+    velocity = (obs[:, 1] - obs[:, 0]) / dt[:, None]
+    accel = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / dt[:, None].square()
+    state = torch.cat((obs[:, 0], velocity, accel), dim=-1)
+    P = _eye(n, 6, obs) * 100.0
+    P[:, 2:6, 2:6] = torch.eye(4, device=obs.device, dtype=obs.dtype) * 1.0e3
+    F = _ca_transition(dt)
+    Q = ca_process_noise(dt, q)
+    H = _measurement(6, obs)
+    R = _measurement_noise(n, r, obs)
+    for t in range(1, h):
+        state, P, _, _ = _kalman_update(state, P, F, Q, H, R, obs[:, t])
+    return state
+
+
+def _ca_at(state: torch.Tensor, tau: torch.Tensor) -> torch.Tensor:
+    if tau.dim() == 1:
+        step = tau[:, None]
+        return state[:, 0:2] + state[:, 2:4] * step + 0.5 * state[:, 4:6] * step.square()
+    step = tau[:, :, None]
+    return (
+        state[:, None, 0:2]
+        + state[:, None, 2:4] * step
+        + 0.5 * state[:, None, 4:6] * step.square()
+    )
+
+
+def ca_kalman(batch: dict, q: float = 1.0, r: float = 1.0) -> torch.Tensor:
+    """Constant-acceleration Kalman endpoint at the injected delay."""
+    state = _run_ca(batch, q, r)
+    delay_s = batch["delay_ms"].float().reshape(-1) / 1000.0
+    return _ca_at(state, delay_s.to(state.device))
+
+
+def ca_kalman_trajectory(batch: dict, steps: int, q: float, r: float) -> torch.Tensor:
+    state = _run_ca(batch, q, r)
+    tau = trajectory_times(batch["delay_ms"].float() / 1000.0, steps).to(state.device)
+    return _ca_at(state, tau)
+
+
+def _imm_transition_cv(dt: torch.Tensor) -> torch.Tensor:
+    """CV dynamics inside the shared 6D IMM state. Acceleration is zeroed."""
+    F = _eye(dt.shape[0], 6, dt)
+    F[:, 0, 2] = dt
+    F[:, 1, 3] = dt
+    F[:, 4, 4] = 0.0
+    F[:, 5, 5] = 0.0
+    return F
+
+
+def _imm_q_cv(dt: torch.Tensor, q: float) -> torch.Tensor:
+    """CV process noise embedded in the 6D state [x, y, vx, vy, ax, ay]."""
+    Q = torch.zeros(dt.shape[0], 6, 6, device=dt.device, dtype=dt.dtype)
+    Q[:, 0:4, 0:4] = cv_process_noise(dt, q)
+    # Keep the acceleration block from collapsing during the CV update.
+    Q[:, 4, 4] = 1e-4
+    Q[:, 5, 5] = 1e-4
+    return Q
+
+
+def _gaussian_loglik(innovation: torch.Tensor, S: torch.Tensor) -> torch.Tensor:
+    sign, logdet = torch.linalg.slogdet(S)
+    del sign
+    solved = torch.linalg.solve(S, innovation.unsqueeze(-1)).squeeze(-1)
+    quad = (innovation * solved).sum(dim=-1)
+    return -0.5 * (innovation.shape[-1] * math.log(2.0 * math.pi) + logdet + quad)
+
+
+def _run_imm(batch: dict, q_cv: float, q_ca: float, r: float, stay: float = 0.95):
+    """Two-model IMM. Mode 0 is CV, mode 1 is CA, both in a 6D state."""
+    if not 0.0 < stay < 1.0:
+        raise ValueError("stay probability must lie in (0, 1)")
+    obs = batch_centers(batch)
+    dt = _frame_dt(batch).to(obs.device)
+    n, h, _ = obs.shape
+    velocity = (obs[:, 1] - obs[:, 0]) / dt[:, None]
+    accel = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / dt[:, None].square()
+    cv_state = torch.cat((obs[:, 0], velocity, torch.zeros_like(velocity)), dim=-1)
+    ca_state = torch.cat((obs[:, 0], velocity, accel), dim=-1)
+    states = torch.stack((cv_state, ca_state), dim=1)
+    P = _eye(n, 6, obs).unsqueeze(1).repeat(1, 2, 1, 1) * 100.0
+    P[:, :, 2:, 2:] = torch.eye(4, device=obs.device, dtype=obs.dtype) * 1.0e3
+
+    log_mu = torch.full((n, 2), -math.log(2.0), device=obs.device, dtype=obs.dtype)
+    log_stay = math.log(stay)
+    log_switch = math.log(1.0 - stay)
+    log_trans = torch.tensor(
+        [[log_stay, log_switch], [log_switch, log_stay]],
+        device=obs.device,
+        dtype=obs.dtype,
+    )
+    F = torch.stack((_imm_transition_cv(dt), _ca_transition(dt)), dim=1)
+    Q = torch.stack((_imm_q_cv(dt, q_cv), ca_process_noise(dt, q_ca)), dim=1)
+    H = _measurement(6, obs)
+    R = _measurement_noise(n, r, obs)
 
     for t in range(1, h):
-        state = (F @ state.unsqueeze(-1)).squeeze(-1)
-        P = F @ P @ F.transpose(-1, -2) + Q
-        z = obs[:, t]
-        innovation = z - (Hmat @ state.unsqueeze(-1)).squeeze(-1)
-        S = Hmat @ P @ Hmat.transpose(-1, -2) + R
-        K = P @ Hmat.transpose(-1, -2) @ torch.linalg.inv(S)
-        state = state + (K @ innovation.unsqueeze(-1)).squeeze(-1)
-        P = (eye6 - K @ Hmat) @ P
+        log_joint = log_mu[:, :, None] + log_trans[None, :, :]
+        log_c = torch.logsumexp(log_joint, dim=1)
+        weights = torch.exp(log_joint - log_c[:, None, :])
+        mixed = torch.einsum("bij,bid->bjd", weights, states)
+        diff = states[:, :, None, :] - mixed[:, None, :, :]
+        outer = diff.unsqueeze(-1) * diff.unsqueeze(-2)
+        mixed_P = torch.einsum(
+            "bij,bijde->bjde",
+            weights,
+            P[:, :, None, :, :] + outer,
+        )
+        log_lik = []
+        updated_states = []
+        updated_P = []
+        for mode in range(2):
+            state, cov, innovation, S = _kalman_update(
+                mixed[:, mode], mixed_P[:, mode], F[:, mode], Q[:, mode], H, R, obs[:, t]
+            )
+            updated_states.append(state)
+            updated_P.append(cov)
+            log_lik.append(_gaussian_loglik(innovation, S))
+        states = torch.stack(updated_states, dim=1)
+        P = torch.stack(updated_P, dim=1)
+        log_mu = torch.stack(log_lik, dim=1) + log_c
+        log_mu = log_mu - torch.logsumexp(log_mu, dim=-1, keepdim=True)
+    mu = torch.exp(log_mu)
+    return states, mu
 
-    # Constant-acceleration prediction to the exact target time.
-    return (
-        state[:, 0:2]
-        + state[:, 2:4] * target_tau[:, None]
-        + 0.5 * state[:, 4:6] * (target_tau[:, None] ** 2)
-    )
+
+def _imm_at(states: torch.Tensor, mu: torch.Tensor, tau: torch.Tensor) -> torch.Tensor:
+    cv = _cv_at(states[:, 0], tau)
+    # CV state is 6D here; _cv_at only reads position and velocity.
+    ca = _ca_at(states[:, 1], tau)
+    if tau.dim() == 1:
+        return mu[:, 0:1] * cv + mu[:, 1:2] * ca
+    return mu[:, None, 0:1] * cv + mu[:, None, 1:2] * ca
+
+
+def imm_kalman(
+    batch: dict,
+    q_cv: float = 1.0,
+    q_ca: float = 1.0,
+    r: float = 1.0,
+    stay: float = 0.95,
+) -> torch.Tensor:
+    """Interacting CV+CA filter endpoint at the injected delay."""
+    states, mu = _run_imm(batch, q_cv, q_ca, r, stay)
+    delay_s = batch["delay_ms"].float().reshape(-1) / 1000.0
+    return _imm_at(states, mu, delay_s.to(states.device))
+
+
+def imm_trajectory(
+    batch: dict,
+    steps: int,
+    q_cv: float,
+    q_ca: float,
+    r: float,
+    stay: float = 0.95,
+) -> torch.Tensor:
+    states, mu = _run_imm(batch, q_cv, q_ca, r, stay)
+    tau = trajectory_times(batch["delay_ms"].float() / 1000.0, steps).to(states.device)
+    return _imm_at(states, mu, tau)
+
+
+def baseline_trajectories(
+    batch: dict,
+    steps: int,
+    q_cv: float,
+    q_ca: float,
+    q_imm_cv: float,
+    q_imm_ca: float,
+    r: float,
+    poly_degree: int = 2,
+) -> dict[str, torch.Tensor]:
+    """Every classical method on this batch. Each tensor is [B, steps, 2]."""
+    return {
+        "no_comp": no_comp_trajectory(batch, steps),
+        "linear": linear_trajectory(batch, steps),
+        "polynomial": polynomial_trajectory(batch, steps, poly_degree),
+        "cv_kalman": cv_kalman_trajectory(batch, steps, q_cv, r),
+        "ca_kalman": ca_kalman_trajectory(batch, steps, q_ca, r),
+        "imm": imm_trajectory(batch, steps, q_imm_cv, q_imm_ca, r),
+    }

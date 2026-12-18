@@ -130,7 +130,8 @@ class SplitNamesTests(unittest.TestCase):
             self.assertEqual(len(splits["DanceTrack"]["test"]), 15)
             for split in splits["DanceTrack"].values():
                 self.assertTrue(all(spec.dataset == "DanceTrack" for spec in split.values()))
-                self.assertTrue(all(spec.fps == 20.0 for spec in split.values()))
+                # seqinfo.ini says 20; the project clock is a unified 30 FPS.
+                self.assertTrue(all(spec.fps == 30.0 for spec in split.values()))
 
     @staticmethod
     def _make_sequences(parent, prefix, count):
