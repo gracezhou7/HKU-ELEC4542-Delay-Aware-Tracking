@@ -91,7 +91,19 @@ annotations without the videos:
 python tools/download_dancetrack_annotations.py --out data/raw
 ```
 
-DTB70 annotations and frames are already under `data/raw/DTB70`.
+This creates `data/raw/DanceTrack/dancetrack/{train,val}/<seq>/...` with
+40 train and 25 val sequences.
+
+MOT17 labels are a small separate archive:
+
+```bash
+wget https://motchallenge.net/data/MOT17Labels.zip
+mkdir -p data/raw/MOT17Labels
+unzip -q MOT17Labels.zip -d data/raw/MOT17Labels
+```
+
+DTB70 is hosted separately on Baidu Netdisk and must be downloaded manually.Therefore, I have already downloaded it and placed these data in the github repo.
+目前是把所有数据集都放在repo里了，便于实验时保持本地和AudoDL训练时的数据统一，也方便写代码，测试完成后会将两个数据集从repo里移除，减小repo的大小。
 
 ## Run
 
