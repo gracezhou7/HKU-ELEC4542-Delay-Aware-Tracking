@@ -93,6 +93,13 @@ source .venv/bin/activate
 The setup script creates `.venv`, installs PyTorch (CUDA 12.8 wheels on Linux),
 installs the local package in editable mode, and runs the unit tests.
 
+If the default PyPI mirror in your environment is unavailable, choose a working
+index explicitly (for example Tsinghua on AutoDL):
+
+```bash
+PYPI_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple bash scripts/setup.sh
+```
+
 ## Preprocess check
 
 ```bash
