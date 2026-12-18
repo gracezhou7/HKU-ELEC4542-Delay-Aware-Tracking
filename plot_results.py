@@ -27,6 +27,9 @@ def main() -> None:
     p.add_argument("csvs", nargs="+")
     p.add_argument("--out-dir", default="results")
     p.add_argument("--baselines-only", action="store_true")
+    p.add_argument("--exclude", nargs="*", default=[],
+                   help="method names to omit, e.g. --exclude ca_kalman")
+    p.add_argument("--no-ci", action="store_true", help="do not draw std bands")
     args = p.parse_args()
 
     rows = read_rows(args.csvs)
@@ -34,6 +37,7 @@ def main() -> None:
     methods = sorted({r["method"] for r in rows})
     if args.baselines_only:
         methods = [m for m in methods if m in {"no_comp", "linear", "cv_kalman", "polynomial"}]
+    methods = [m for m in methods if m not in set(args.exclude)]
 
     Path(args.out_dir).mkdir(parents=True, exist_ok=True)
     for dataset in datasets:
@@ -49,8 +53,9 @@ def main() -> None:
             y = [d[1] for d in data]
             e = [d[2] for d in data]
             ax.plot(x, y, marker="o", label=method, linewidth=1.6)
-            ax.fill_between(x, [a - b for a, b in zip(y, e)],
-                            [a + b for a, b in zip(y, e)], alpha=0.12)
+            if not args.no_ci:
+                ax.fill_between(x, [a - b for a, b in zip(y, e)],
+                                [a + b for a, b in zip(y, e)], alpha=0.12)
         ax.set_xlabel("Delay (ms)")
         ax.set_ylabel("FDE (pixel, mean center error)")
         ax.set_title(f"{dataset}: FDE vs delay")
