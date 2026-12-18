@@ -65,7 +65,11 @@ DanceTrack's official Hugging Face zips include all images (several GB).  To
 fetch only `gt/gt.txt` + `seqinfo.ini` with HTTP range requests:
 
 ```bash
-pip install remotezip
+python -m pip install \
+  -i https://pypi.tuna.tsinghua.edu.cn/simple \
+  --timeout 120 \
+  --retries 10 \
+  remotezip
 python tools/download_dancetrack_annotations.py --out data/raw
 ```
 
@@ -80,8 +84,7 @@ mkdir -p data/raw/MOT17Labels
 unzip -q MOT17Labels.zip -d data/raw/MOT17Labels
 ```
 
-DTB70's archive is downloaded separately; keep only
-`<seq>/groundtruth_rect.txt` (images are optional for the model).
+DTB70 is hosted separately on Baidu Netdisk and must be downloaded manually.Therefore, I have already downloaded it and placed these data in the github repo.
 
 ## Setup
 
@@ -93,12 +96,7 @@ source .venv/bin/activate
 The setup script creates `.venv`, installs PyTorch (CUDA 12.8 wheels on Linux),
 installs the local package in editable mode, and runs the unit tests.
 
-If the default PyPI mirror in your environment is unavailable, choose a working
-index explicitly (for example Tsinghua on AutoDL):
-
-```bash
-PYPI_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple bash scripts/setup.sh
-```
+We use Tsinghua mirror on default. You can also change PYPI_INDEX_URL if you wish to use PyPI mirror.
 
 ## Preprocess check
 
