@@ -36,7 +36,10 @@ def main():
         if not m:
             continue
         model = m.group(1)
+        seed = m.group(2)
         for row in read_rows(path):
+            if row.get("method") != f"{model}_seed{seed}":
+                continue
             groups[(model, row["dataset"], row["delay_ms"])].append(row["fde"])
 
     out = args.out or os.path.join(args.results, "seed_summary.csv")
