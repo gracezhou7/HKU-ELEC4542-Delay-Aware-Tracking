@@ -1,0 +1,3 @@
+Scale Variation
+Illumination Variation
+Fast Camera Motion
