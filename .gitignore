@@ -5,6 +5,3 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.egg-info/
-data/processed/
-runs/
-output/

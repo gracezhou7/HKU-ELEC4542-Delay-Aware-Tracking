@@ -1,12 +1,13 @@
 """Dataset sequence discovery and deterministic sequence-level splits."""
 
+import math
 import random
 import re
 from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Set
 
 from data.annotations import SequenceSpec, _read_seqinfo
-from data.protocol import DANCE_FPS, DTB_FPS, SPLIT_SEED
+from data.protocol import DTB_FPS, SPLIT_SEED
 
 DEFAULT_SEED = SPLIT_SEED
 SPLITS = ("train", "val", "test")
@@ -102,6 +103,18 @@ def _dtb_sequence_dirs(parent: Path) -> List[Path]:
     return sorted(dirs)
 
 
+def _native_fps(sequence_dir: Path, dataset: str) -> float:
+    """Read the native frameRate from a sequence's seqinfo.ini."""
+    fps, _, _ = _read_seqinfo(sequence_dir)
+    if fps is None or not math.isfinite(fps) or fps <= 0:
+        raise ValueError(
+            "{} frameRate is missing or invalid in {}".format(
+                dataset, sequence_dir / "seqinfo.ini"
+            )
+        )
+    return fps
+
+
 def discover_splits(
     root: Path,
     seed: int = DEFAULT_SEED,
@@ -141,17 +154,26 @@ def discover_splits(
             {"train": 0, "val": 10, "test": 15},
             seed,
         )
-        # Protocol clock: every DanceTrack sequence is simulated at 30 FPS.
-        # Official seqinfo.ini stores frameRate=20; that metadata is not the
-        # delay clock used by this experiment. Delays are injected in code.
+        # Native DanceTrack clock: each sequence uses the frameRate=20 stored
+        # in its own seqinfo.ini so millisecond delays map to real elapsed time.
         dance_train = {
-            path.name: _spec(path, path.name, DANCE_FPS, dataset="DanceTrack")
+            path.name: _spec(
+                path,
+                path.name,
+                _native_fps(path, "DanceTrack"),
+                dataset="DanceTrack",
+            )
             for path in dance_train_dirs
         }
         dance_val_by_name = {path.name: path for path in dance_val_dirs}
         dance_specs: Dict[str, SequenceSpec] = dict(dance_train)
         for name, path in dance_val_by_name.items():
-            dance_specs[name] = _spec(path, name, DANCE_FPS, dataset="DanceTrack")
+            dance_specs[name] = _spec(
+                path,
+                name,
+                _native_fps(path, "DanceTrack"),
+                dataset="DanceTrack",
+            )
         result["DanceTrack"] = {
             "train": dance_train,
             "val": {name: dance_specs[name] for name in dance_val_split["val"]},
@@ -181,13 +203,7 @@ def discover_splits(
                 candidates,
                 key=lambda path: (not path.name.endswith("-FRCNN"), path.name),
             )[0]
-            fps, _, _ = _read_seqinfo(selected)
-            if fps is None:
-                raise ValueError(
-                    "MOT17 frameRate is missing from {}".format(
-                        selected / "seqinfo.ini"
-                    )
-                )
+            fps = _native_fps(selected, "MOT17")
             mot_specs[name] = _spec(selected, name, fps, dataset="MOT17")
         result["MOT17"] = {
             split: {name: mot_specs[name] for name in mot_split[split]}
@@ -215,10 +231,12 @@ def discover_splits(
             annotation_format = (
                 "otb" if list(sequence_dir.glob("groundtruth_rect*.txt")) else "mot"
             )
+            # DTB70 has no per-sequence seqinfo.ini; use its native 30 FPS.
+            dtb_fps = _read_seqinfo(sequence_dir)[0] or DTB_FPS
             dtb_specs[name] = _spec(
                 sequence_dir,
                 name,
-                DTB_FPS,
+                dtb_fps,
                 annotation_format,
                 dataset="DTB70",
             )

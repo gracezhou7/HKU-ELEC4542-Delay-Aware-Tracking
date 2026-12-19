@@ -8,14 +8,22 @@ bus, or detector latency. Every delay is drawn in code.
 
 | Dataset | Train / val / test | Clock |
 | --- | --- | --- |
-| DanceTrack | official 40 train; official 25 val → 10 val + 15 test | unified 30 FPS |
-| MOT17 | 7 public train sequences → 5 / 1 / 1, FRCNN only | `seqinfo.ini` frameRate (14, 25, or 30) |
-| DTB70 | 70 sequences → 50 / 10 / 10 | unified 30 FPS |
+| DanceTrack | official 40 train; official 25 val → 10 val + 15 test | native `seqinfo.ini` frameRate (20 FPS) |
+| MOT17 | 7 public train sequences → 5 / 1 / 1, FRCNN only | native `seqinfo.ini` frameRate (14, 25, or 30) |
+| DTB70 | 70 sequences → 50 / 10 / 10 | native 30 FPS (no per-sequence metadata) |
 
-The split shuffle seed is `4542`. Official DanceTrack `seqinfo.ini` stores
-`frameRate=20`. This experiment does not use that value as the delay clock;
-DanceTrack is simulated at 30 FPS, as specified. MOT17 keeps each sequence's
-own frame rate, including MOT17-05 at 14 FPS.
+The split shuffle seed is `4542`. Delays are defined in milliseconds and are
+converted to frame offsets using each sequence's **native** frame rate, so the
+same nominal delay corresponds to the same real elapsed time across datasets:
+
+- **DanceTrack** uses the `frameRate=20` stored in each sequence's `seqinfo.ini`.
+- **MOT17** uses each sequence's own `seqinfo.ini` frameRate, including
+  MOT17-05 at 14 FPS.
+- **DTB70** ships no per-sequence `seqinfo.ini` and is evaluated at its native
+  30 FPS.
+
+A frame offset is `delay_ms * native_fps / 1000`; anchor windows are built over
+`ceil(max_delay_ms * native_fps / 1000)` future frames.
 
 Invalid boxes are dropped: non-positive size, confidence or visibility of 0,
 non-pedestrian MOT classes, and boxes that lie completely outside the frame.
@@ -79,8 +87,8 @@ scripts/                # setup and the full protocol runner
 tests/
 results/                # CSVs, figures, bootstrap summary
 checkpoints/            # validation-selected weights
-data/raw/DanceTrack/dancetrack/{train,val}/<seq>/gt/gt.txt
-data/raw/MOT17Labels/train/MOT17-xx-FRCNN/gt/gt.txt
+data/raw/DanceTrack/dancetrack/{train,val}/<seq>/{gt/gt.txt,seqinfo.ini}
+data/raw/MOT17Labels/train/MOT17-xx-FRCNN/{gt/gt.txt,seqinfo.ini}
 data/raw/DTB70/<seq>/groundtruth_rect.txt
 ```
 
@@ -138,6 +146,12 @@ slope, its bootstrap interval, and whether either predicted value sits inside
 that interval.
 
 ## This run
+
+> **Note:** the numbers in this section were produced under the earlier
+> protocol that forced DanceTrack to 30 FPS. The pipeline now uses each
+> dataset's native frame rate (DanceTrack is 20 FPS from its `seqinfo.ini`),
+> so these numbers are historical and must be regenerated with
+> `./scripts/run_protocol.sh` before comparing against the new clock.
 
 The numbers below are DanceTrack plus MOT17. DTB70 is in `data/raw` now, but
 this training pass did not include it. Seed `4542` put MOT17-05 (14 FPS) in

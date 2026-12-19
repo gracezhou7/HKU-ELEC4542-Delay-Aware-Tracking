@@ -24,8 +24,8 @@ class SplitNamesTests(unittest.TestCase):
     def test_discovers_project_splits_and_uses_mot17_metadata(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            self._make_sequences(root / "DanceTrack" / "train", "dance_train", 40)
-            self._make_sequences(root / "DanceTrack" / "val", "dance_val", 25)
+            self._make_sequences(root / "DanceTrack" / "train", "dance_train", 40, fps=20)
+            self._make_sequences(root / "DanceTrack" / "val", "dance_val", 25, fps=20)
             self._make_sequences(root / "DTB70", "dtb", 70)
             for index in range(7):
                 name = "MOT17-{:02d}".format(index + 1)
@@ -130,21 +130,35 @@ class SplitNamesTests(unittest.TestCase):
             self.assertEqual(len(splits["DanceTrack"]["test"]), 15)
             for split in splits["DanceTrack"].values():
                 self.assertTrue(all(spec.dataset == "DanceTrack" for spec in split.values()))
-                # seqinfo.ini says 20; the project clock is a unified 30 FPS.
-                self.assertTrue(all(spec.fps == 30.0 for spec in split.values()))
+                # Every sequence uses its native seqinfo.ini frameRate.
+                self.assertTrue(all(spec.fps == 20.0 for spec in split.values()))
+
+    def test_dancetrack_requires_native_frame_rate(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            base = root / "DanceTrack"
+            self._make_sequences(base / "train", "dance_train", 40)
+            self._make_sequences(base / "val", "dance_val", 25)
+
+            with self.assertRaises(ValueError):
+                discover_splits(root, strict=False)
 
     @staticmethod
-    def _make_sequences(parent, prefix, count):
+    def _make_sequences(parent, prefix, count, fps=None):
         for index in range(count):
             SplitNamesTests._make_sequence(
-                parent / "{}_{:02d}".format(prefix, index)
+                parent / "{}_{:02d}".format(prefix, index), fps=fps
             )
 
     @staticmethod
-    def _make_sequence(sequence_dir):
+    def _make_sequence(sequence_dir, fps=None):
         ground_truth_dir = sequence_dir / "gt"
         ground_truth_dir.mkdir(parents=True)
         (ground_truth_dir / "gt.txt").write_text("1,1,1,1,10,10,1,1,1\n", encoding="utf-8")
+        if fps is not None:
+            (sequence_dir / "seqinfo.ini").write_text(
+                "[Sequence]\nframeRate={}\n".format(fps), encoding="utf-8"
+            )
 
 
 if __name__ == "__main__":

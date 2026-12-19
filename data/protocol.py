@@ -4,9 +4,11 @@ Every delay in this project is sampled in software and injected into the
 dataloader. These values are not measurements of camera, network, or detector
 latency.
 
-DanceTrack and DTB70 use one simulation clock, 30 FPS, on every sequence.
-MOT17 keeps the frameRate stored in each sequence's seqinfo.ini (the public
-training set mixes 14, 25, and 30 FPS).
+Every dataset uses its native frame rate as the delay clock, so a delay in
+milliseconds always maps to the same elapsed time:
+  - DanceTrack and MOT17 read frameRate from each sequence's seqinfo.ini
+    (DanceTrack is 20 FPS; MOT17 mixes 14, 25, and 30 FPS).
+  - DTB70 has no per-sequence seqinfo.ini and is natively 30 FPS.
 """
 
 HISTORY = 8
@@ -15,7 +17,7 @@ DELAY_MIN_MS = 33.0
 DELAY_MAX_MS = 200.0
 # Identical grid for validation tuning, test evaluation, and the ADE curves.
 EVAL_DELAYS_MS = (33.0, 66.0, 100.0, 133.0, 166.0, 200.0)
-DANCE_FPS = 30.0
+# DTB70 ships no per-sequence metadata; its native rate is 30 FPS.
 DTB_FPS = 30.0
 TRAJ_STEPS = 8
 SPLIT_SEED = 4542
