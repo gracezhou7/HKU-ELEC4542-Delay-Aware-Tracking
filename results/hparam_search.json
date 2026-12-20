@@ -1,0 +1,334 @@
+{
+  "epochs_per_trial": 15,
+  "configs": [
+    {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "dropout": 0.1
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "dropout": 0.0
+    },
+    {
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "dropout": 0.2
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "dropout": 0.0
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.0,
+      "dropout": 0.1
+    },
+    {
+      "lr": 0.0003,
+      "weight_decay": 0.001,
+      "dropout": 0.2
+    },
+    {
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "dropout": 0.1
+    },
+    {
+      "lr": 0.003,
+      "weight_decay": 1e-05,
+      "dropout": 0.0
+    },
+    {
+      "lr": 0.003,
+      "weight_decay": 0.0001,
+      "dropout": 0.2
+    }
+  ],
+  "models": {
+    "lstm": {
+      "winner": {
+        "trial": 8,
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "dropout": 0.2,
+        "best_val_fde": 10.640766407027158,
+        "best_epoch": 14,
+        "output_dir": "runs/search/lstm/trial08"
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "dropout": 0.1,
+          "best_val_fde": 10.84822346644502,
+          "best_epoch": 14,
+          "output_dir": "runs/search/lstm/trial00"
+        },
+        {
+          "trial": 1,
+          "lr": 0.001,
+          "weight_decay": 1e-05,
+          "dropout": 0.0,
+          "best_val_fde": 10.961148779482146,
+          "best_epoch": 14,
+          "output_dir": "runs/search/lstm/trial01"
+        },
+        {
+          "trial": 2,
+          "lr": 0.001,
+          "weight_decay": 0.001,
+          "dropout": 0.2,
+          "best_val_fde": 10.826073026165552,
+          "best_epoch": 14,
+          "output_dir": "runs/search/lstm/trial02"
+        },
+        {
+          "trial": 3,
+          "lr": 0.0003,
+          "weight_decay": 0.0001,
+          "dropout": 0.0,
+          "best_val_fde": 11.600715200414522,
+          "best_epoch": 14,
+          "output_dir": "runs/search/lstm/trial03"
+        },
+        {
+          "trial": 4,
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "dropout": 0.1,
+          "best_val_fde": 11.31407806344223,
+          "best_epoch": 15,
+          "output_dir": "runs/search/lstm/trial04"
+        },
+        {
+          "trial": 5,
+          "lr": 0.0003,
+          "weight_decay": 0.001,
+          "dropout": 0.2,
+          "best_val_fde": 11.27848975212738,
+          "best_epoch": 15,
+          "output_dir": "runs/search/lstm/trial05"
+        },
+        {
+          "trial": 6,
+          "lr": 0.0001,
+          "weight_decay": 0.0001,
+          "dropout": 0.1,
+          "best_val_fde": 11.733200682446048,
+          "best_epoch": 10,
+          "output_dir": "runs/search/lstm/trial06"
+        },
+        {
+          "trial": 7,
+          "lr": 0.003,
+          "weight_decay": 1e-05,
+          "dropout": 0.0,
+          "best_val_fde": 10.761613604180306,
+          "best_epoch": 14,
+          "output_dir": "runs/search/lstm/trial07"
+        },
+        {
+          "trial": 8,
+          "lr": 0.003,
+          "weight_decay": 0.0001,
+          "dropout": 0.2,
+          "best_val_fde": 10.640766407027158,
+          "best_epoch": 14,
+          "output_dir": "runs/search/lstm/trial08"
+        }
+      ]
+    },
+    "transformer": {
+      "winner": {
+        "trial": 1,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "dropout": 0.0,
+        "best_val_fde": 10.614270666752711,
+        "best_epoch": 15,
+        "output_dir": "runs/search/transformer/trial01"
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "dropout": 0.1,
+          "best_val_fde": 10.711669692334773,
+          "best_epoch": 15,
+          "output_dir": "runs/search/transformer/trial00"
+        },
+        {
+          "trial": 1,
+          "lr": 0.001,
+          "weight_decay": 1e-05,
+          "dropout": 0.0,
+          "best_val_fde": 10.614270666752711,
+          "best_epoch": 15,
+          "output_dir": "runs/search/transformer/trial01"
+        },
+        {
+          "trial": 2,
+          "lr": 0.001,
+          "weight_decay": 0.001,
+          "dropout": 0.2,
+          "best_val_fde": 10.671103920066683,
+          "best_epoch": 15,
+          "output_dir": "runs/search/transformer/trial02"
+        },
+        {
+          "trial": 3,
+          "lr": 0.0003,
+          "weight_decay": 0.0001,
+          "dropout": 0.0,
+          "best_val_fde": 11.014054319760161,
+          "best_epoch": 15,
+          "output_dir": "runs/search/transformer/trial03"
+        },
+        {
+          "trial": 4,
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "dropout": 0.1,
+          "best_val_fde": 10.858711029275101,
+          "best_epoch": 14,
+          "output_dir": "runs/search/transformer/trial04"
+        },
+        {
+          "trial": 5,
+          "lr": 0.0003,
+          "weight_decay": 0.001,
+          "dropout": 0.2,
+          "best_val_fde": 11.018727708569758,
+          "best_epoch": 14,
+          "output_dir": "runs/search/transformer/trial05"
+        },
+        {
+          "trial": 6,
+          "lr": 0.0001,
+          "weight_decay": 0.0001,
+          "dropout": 0.1,
+          "best_val_fde": 11.319627779453421,
+          "best_epoch": 15,
+          "output_dir": "runs/search/transformer/trial06"
+        },
+        {
+          "trial": 7,
+          "lr": 0.003,
+          "weight_decay": 1e-05,
+          "dropout": 0.0,
+          "best_val_fde": 11.051926535838902,
+          "best_epoch": 15,
+          "output_dir": "runs/search/transformer/trial07"
+        },
+        {
+          "trial": 8,
+          "lr": 0.003,
+          "weight_decay": 0.0001,
+          "dropout": 0.2,
+          "best_val_fde": 11.91624911659804,
+          "best_epoch": 8,
+          "output_dir": "runs/search/transformer/trial08"
+        }
+      ]
+    },
+    "pvt": {
+      "winner": {
+        "trial": 8,
+        "lr": 0.003,
+        "weight_decay": 0.0001,
+        "dropout": 0.2,
+        "best_val_fde": 10.788493679847585,
+        "best_epoch": 15,
+        "output_dir": "runs/search/pvt/trial08"
+      },
+      "trials": [
+        {
+          "trial": 0,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "dropout": 0.1,
+          "best_val_fde": 10.992220484110831,
+          "best_epoch": 15,
+          "output_dir": "runs/search/pvt/trial00"
+        },
+        {
+          "trial": 1,
+          "lr": 0.001,
+          "weight_decay": 1e-05,
+          "dropout": 0.0,
+          "best_val_fde": 11.122550083341139,
+          "best_epoch": 12,
+          "output_dir": "runs/search/pvt/trial01"
+        },
+        {
+          "trial": 2,
+          "lr": 0.001,
+          "weight_decay": 0.001,
+          "dropout": 0.2,
+          "best_val_fde": 11.016677015651757,
+          "best_epoch": 14,
+          "output_dir": "runs/search/pvt/trial02"
+        },
+        {
+          "trial": 3,
+          "lr": 0.0003,
+          "weight_decay": 0.0001,
+          "dropout": 0.0,
+          "best_val_fde": 11.512663155348825,
+          "best_epoch": 13,
+          "output_dir": "runs/search/pvt/trial03"
+        },
+        {
+          "trial": 4,
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "dropout": 0.1,
+          "best_val_fde": 11.320735637938528,
+          "best_epoch": 9,
+          "output_dir": "runs/search/pvt/trial04"
+        },
+        {
+          "trial": 5,
+          "lr": 0.0003,
+          "weight_decay": 0.001,
+          "dropout": 0.2,
+          "best_val_fde": 11.347252299165092,
+          "best_epoch": 9,
+          "output_dir": "runs/search/pvt/trial05"
+        },
+        {
+          "trial": 6,
+          "lr": 0.0001,
+          "weight_decay": 0.0001,
+          "dropout": 0.1,
+          "best_val_fde": 12.102907834245656,
+          "best_epoch": 14,
+          "output_dir": "runs/search/pvt/trial06"
+        },
+        {
+          "trial": 7,
+          "lr": 0.003,
+          "weight_decay": 1e-05,
+          "dropout": 0.0,
+          "best_val_fde": 10.880373635600591,
+          "best_epoch": 13,
+          "output_dir": "runs/search/pvt/trial07"
+        },
+        {
+          "trial": 8,
+          "lr": 0.003,
+          "weight_decay": 0.0001,
+          "dropout": 0.2,
+          "best_val_fde": 10.788493679847585,
+          "best_epoch": 15,
+          "output_dir": "runs/search/pvt/trial08"
+        }
+      ]
+    }
+  }
+}
