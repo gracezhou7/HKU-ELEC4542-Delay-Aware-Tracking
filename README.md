@@ -79,19 +79,27 @@ are written next to them. Generated files:
 Search curves cover the 15 epochs per trial (`SEARCH_EPOCHS`); final training
 uses up to 100 epochs with cosine LR decay and early stopping (patience 20).
 
-Current snapshot figures (generated from the saved logs, which still come from
-the earlier 5-epoch search budget; `runs/<model>/` final histories are not
-present locally, so search-trial curves are plotted and
-`training_curves_<model>.png` will appear after `scripts/run_protocol.sh`
-retrains):
+Snapshot figures generated from the saved `runs/**/history.json` and
+`results/*.json` logs. The logs currently in the repository are from the
+earlier 30-epoch training run with a 5-epoch search budget; after the
+100-epoch `scripts/run_protocol.sh` retrain, rerun `tools/plot_training.py`
+to refresh them:
 
-![Hyperparameter search](results/visualizations/DTB70/test/hparam_search.png)
+![Hyperparameter search](results/hparam_search.png)
 
-![Kalman q selection](results/visualizations/DTB70/test/kalman_q_selection.png)
+![Kalman q selection](results/kalman_q_selection.png)
 
-![LSTM search curves](results/visualizations/DTB70/test/search_curves_lstm.png)
+![LSTM training curves](results/training_curves_lstm.png)
 
-![Transformer search curves](results/visualizations/DTB70/test/search_curves_transformer.png)
+![Transformer training curves](results/training_curves_transformer.png)
+
+![PVT++P_M training curves](results/training_curves_pvt.png)
+
+![LSTM search curves](results/search_curves_lstm.png)
+
+![Transformer search curves](results/search_curves_transformer.png)
+
+![PVT++P_M search curves](results/search_curves_pvt.png)
 
 Note: the current `kalman_q.json` was produced by the earlier tuning pass
 (selection by validation ADE, so the figure labels it as legacy); a fresh
@@ -421,20 +429,10 @@ python tools/visualize_tracking.py \
   --out results/visualizations/DTB70/test/Zebra/transformer_100ms.gif
 ```
 
-Local demo files generated from DTB70 test sequences (GIF because `ffmpeg` is
-not installed here; `.mp4` is produced when `ffmpeg` is available):
-
-```text
-results/visualizations/DTB70/test/Surfing03/comparison_100ms.gif
-results/visualizations/DTB70/test/Surfing03/comparison_200ms.gif
-results/visualizations/DTB70/test/Zebra/comparison_100ms.gif
-results/visualizations/DTB70/test/Zebra/comparison_200ms.gif
-results/visualizations/DTB70/test/Soccer1/comparison_100ms.gif
-results/visualizations/DTB70/test/Soccer1/comparison_200ms.gif
-```
-
-`results/visualizations/` is git-ignored so large GIF/MP4 files are not
-committed.
+Full-size demo videos generated from DTB70 test sequences are written under
+`outputs/visualizations/DTB70/{Surfing03,Motor1,Zebra}/{100ms,200ms}/`
+(git-ignored; regenerate with `tools/visualize_predictions.py`), and the
+lightweight README preview images/GIF live under `docs/visualizations/`.
 
 Useful options: `--history 8`, `--start-frame/--end-frame`, `--max-frames`,
 `--resize-width`, `--fps`, `--frames-dir`, `--track-id`, `--layout`,
@@ -594,7 +592,7 @@ Useful options: `--delay 33|66|100|133|166|200`, `--history 8`, `--split test`,
 motion-only checkpoints; it is not an end-to-end detector/tracker.
 
 Validation result for DTB70 test 200 ms (224 evaluation samples, all 9
-methods): visualizer FDE matched `results/visualizations/DTB70/test/eval_test.csv`
+methods): visualizer FDE matched `results/eval_test.csv`
 to within `1e-4` px for every method.
 
 ## This run
