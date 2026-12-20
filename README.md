@@ -4,6 +4,44 @@ ELEC4542 project: estimate the present bounding box from observations that are
 late by a software-injected delay. Nothing in this repository measures camera,
 bus, or detector latency. Every delay is drawn in code.
 
+## Visual results
+
+Qualitative results on DTB70 **test** sequence `Surfing03` (104 frames, 30 FPS)
+comparing all 9 methods: `no_comp`, `linear`, `polynomial`, `cv_kalman`,
+`ca_kalman`, `imm`, `lstm`, `transformer`, `pvt`. Every panel shows the same
+frame, target track, and injected delay; green = Ground Truth, blue = delayed
+box (last observation), red = delay-compensated prediction, yellow = history.
+Method names are shown both as a badge on each panel and in the label strip
+below it.
+
+Animated 200 ms preview (GIF, 26 sampled frames):
+
+![Surfing03 200 ms comparison preview](docs/visualizations/comparison_Surfing03_200ms_preview.gif)
+
+Static comparison frames (full resolution PNG):
+
+100 ms:
+
+![Surfing03 100 ms comparison](docs/visualizations/comparison_Surfing03_100ms.png)
+
+200 ms:
+
+![Surfing03 200 ms comparison](docs/visualizations/comparison_Surfing03_200ms.png)
+
+Full-resolution MP4 videos for individual methods and the 3x3 comparison are
+under `outputs/visualizations/DTB70/{Surfing03,Motor1,Zebra}/{100ms,200ms}/`,
+for example:
+
+- [Surfing03 comparison 200 ms](outputs/visualizations/DTB70/Surfing03/200ms/comparison_200ms.mp4)
+- [Surfing03 transformer 200 ms](outputs/visualizations/DTB70/Surfing03/200ms/transformer_200ms.mp4)
+- [Surfing03 lstm 200 ms](outputs/visualizations/DTB70/Surfing03/200ms/lstm_200ms.mp4)
+- [Surfing03 comparison 100 ms](outputs/visualizations/DTB70/Surfing03/100ms/comparison_100ms.mp4)
+- [Motor1 comparison 200 ms](outputs/visualizations/DTB70/Motor1/200ms/comparison_200ms.mp4)
+- [Zebra comparison 200 ms](outputs/visualizations/DTB70/Zebra/200ms/comparison_200ms.mp4)
+
+All predictions in these visualizations were verified against the evaluation
+pipeline (max feature/prediction diff = 0; FDE matches `eval_test.csv`).
+
 ## Splits and clocks
 
 | Dataset | Train / val / test | Clock |
@@ -369,6 +407,133 @@ Note the DTB70 domain difference (aerial, single-target sequences) vs
 DanceTrack/MOT17 pedestrians: DTB70 videos illustrate delay compensation on
 aerial scenes, while generalisation claims should rely on the full 3-dataset
 test metrics, not a single clip.
+
+## All-method prediction videos (`tools/visualize_predictions.py`)
+
+`tools/visualize_predictions.py` generates one video per method plus a combined
+comparison video for all nine methods:
+
+- baselines: `no_comp`, `linear`, `polynomial`, `cv_kalman`, `ca_kalman`, `imm`
+- learned models: `lstm`, `transformer`, `pvt`
+
+The visualization reuses the existing evaluation pipeline instead of
+reimplementing prediction formulas:
+
+- `data.datasets.SequenceWindowDataset` builds the same history windows,
+  normalized motion, time intervals, delay encoding and interpolated target
+  box as training/evaluation.
+- `tools.visualize_tracking.predict_methods` calls the same
+  `core.baselines.baseline_forecasts` / `models.target_boxes_from_motion` /
+  `tools.train.forward_model` paths as `tools/evaluate.py`.
+- `kalman_q.json` is auto-discovered (first `results/kalman_q.json`, then
+  `results/visualizations/{dataset}/{split}/kalman_q.json`, then the DTB70 test
+  copy) so baseline `q` values match the evaluation results.
+- checkpoints are loaded from `checkpoints/{method}.pt` (falling back to
+  `runs/{method}/best.pt`), placed in `eval()` mode and run under
+  `torch.no_grad()`.
+
+### Render and verification
+
+For each frame the video shows:
+
+- **green**: Ground Truth bounding box at the delayed time (`anchor + delay`);
+- **blue**: delayed observation box (last observed box at the anchor frame);
+- **red**: predicted box after delay compensation (same red across all methods);
+- **yellow**: history centers used as model input;
+- text: dataset, sequence, split, track ID, delay, anchor/display frame,
+  timestamp, method name and endpoint center error.
+
+The individual videos preserve the original image resolution and native FPS by
+default (`--resize-width 0`, `--fps 0`). The combined comparison video is a
+3x3 mosaic (one panel per method) with a shared header/legend; each panel is
+scaled to `--comparison-panel-width` (default 480) and can be set to 0 to keep
+the original resolution. Every comparison panel carries a high-contrast method
+badge (name + center error) in its top-left corner, in addition to the label
+strip below the panel, so all 9 methods — including `lstm`, `transformer`, and
+`pvt` in the last row — remain clearly labelled.
+
+Every run verifies before rendering (`--verify` is on by default; disable with
+`--no-verify`):
+
+1. visualization features match `SequenceWindowDataset` / evaluation features;
+2. visualizer predictions match the evaluation-style prediction path
+   (`max prediction diff = 0` on the tested DTB70 sample);
+3. changing future GT fields (`target_box`, `trajectory_boxes`,
+   `target_motion`) does not change model inputs (no future-GT leakage).
+
+The prediction loop only receives history boxes up to the anchor frame; future
+GT boxes are used only for drawing GT and computing error/IoU/Box L1.
+
+### Data availability
+
+Current local data:
+
+- **DTB70**: all 10 test sequences have images under `<seq>/img/` and matching
+  `groundtruth_rect.txt` (0 missing frames).
+- **DanceTrack** and **MOT17**: current `data/raw` contains annotations only
+  (no `img/` / `img1/` frames). The script stops with a clear message telling
+  which image directory is missing; download the frames before rendering these
+  datasets. It never fabricates frames or annotations.
+
+### Commands
+
+```bash
+# All 9 methods at 200 ms on a DTB70 test sequence
+python tools/visualize_predictions.py \
+  --dataset DTB70 --sequence Surfing03 --delay 200 --methods all
+
+# Only selected methods (learned models)
+python tools/visualize_predictions.py \
+  --dataset DTB70 --sequence Surfing03 --delay 200 \
+  --methods lstm transformer pvt
+
+# Only selected methods (baseline + model subset)
+python tools/visualize_predictions.py \
+  --dataset DTB70 --sequence Surfing03 --delay 200 \
+  --methods transformer cv_kalman no_comp
+```
+
+Output structure:
+
+```text
+outputs/visualizations/{dataset}/{sequence}/{delay}ms/
+├── <method>_<delay>ms.mp4        # one per method
+├── comparison_<delay>ms.mp4      # 3x3 mosaic of all selected methods
+└── predictions_<delay>ms.csv     # per-frame predictions/errors/metrics
+```
+
+Example generated for DTB70 test (`Surfing03`, 200 ms, all 9 methods, 104
+frames, original 1280x720 at 30 FPS):
+
+```text
+outputs/visualizations/DTB70/Surfing03/200ms/
+├── no_comp_200ms.mp4
+├── linear_200ms.mp4
+├── polynomial_200ms.mp4
+├── cv_kalman_200ms.mp4
+├── ca_kalman_200ms.mp4
+├── imm_200ms.mp4
+├── lstm_200ms.mp4
+├── transformer_200ms.mp4
+├── pvt_200ms.mp4
+├── comparison_200ms.mp4
+└── predictions_200ms.csv
+```
+
+MP4 encoding uses system `ffmpeg` or the `imageio-ffmpeg` pip package
+(`pip install imageio-ffmpeg`); without either, `--format auto` writes GIF and
+`--format mp4` reports an error.
+
+Useful options: `--delay 33|66|100|133|166|200`, `--history 8`, `--split test`,
+`--track-id`, `--start-frame/--end-frame`, `--max-frames`,
+`--resize-width`, `--comparison-panel-width`, `--fps`, `--format mp4|gif`,
+`--no-csv`, `--skip-individual`, `--skip-comparison`, and
+`--checkpoint-dir`. This is a qualitative demonstration using GT track IDs and
+motion-only checkpoints; it is not an end-to-end detector/tracker.
+
+Validation result for DTB70 test 200 ms (224 evaluation samples, all 9
+methods): visualizer FDE matched `results/visualizations/DTB70/test/eval_test.csv`
+to within `1e-4` px for every method.
 
 ## This run
 

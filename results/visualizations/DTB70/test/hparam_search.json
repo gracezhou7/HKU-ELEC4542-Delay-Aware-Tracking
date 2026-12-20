@@ -54,8 +54,8 @@
         "lr": 0.003,
         "weight_decay": 1e-05,
         "dropout": 0.0,
-        "best_val_fde": 15.380938510255348,
-        "best_epoch": 2,
+        "best_val_fde": 11.598683352339265,
+        "best_epoch": 4,
         "output_dir": "runs/search/lstm/trial07"
       },
       "trials": [
@@ -64,8 +64,8 @@
           "lr": 0.001,
           "weight_decay": 0.0001,
           "dropout": 0.1,
-          "best_val_fde": 15.82906750388623,
-          "best_epoch": 5,
+          "best_val_fde": 11.858394877577014,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial00"
         },
         {
@@ -73,8 +73,8 @@
           "lr": 0.001,
           "weight_decay": 1e-05,
           "dropout": 0.0,
-          "best_val_fde": 15.96495375534675,
-          "best_epoch": 3,
+          "best_val_fde": 12.747518398591948,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial01"
         },
         {
@@ -82,8 +82,8 @@
           "lr": 0.001,
           "weight_decay": 0.001,
           "dropout": 0.2,
-          "best_val_fde": 16.244239326597647,
-          "best_epoch": 5,
+          "best_val_fde": 11.931053135234215,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial02"
         },
         {
@@ -91,8 +91,8 @@
           "lr": 0.0003,
           "weight_decay": 0.0001,
           "dropout": 0.0,
-          "best_val_fde": 16.92389066774687,
-          "best_epoch": 3,
+          "best_val_fde": 13.415574079779788,
+          "best_epoch": 1,
           "output_dir": "runs/search/lstm/trial03"
         },
         {
@@ -100,8 +100,8 @@
           "lr": 0.0003,
           "weight_decay": 0.0,
           "dropout": 0.1,
-          "best_val_fde": 15.930404697542123,
-          "best_epoch": 3,
+          "best_val_fde": 12.952800702698054,
+          "best_epoch": 5,
           "output_dir": "runs/search/lstm/trial04"
         },
         {
@@ -109,8 +109,8 @@
           "lr": 0.0003,
           "weight_decay": 0.001,
           "dropout": 0.2,
-          "best_val_fde": 16.261729583024607,
-          "best_epoch": 3,
+          "best_val_fde": 12.637613207805325,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial05"
         },
         {
@@ -118,8 +118,8 @@
           "lr": 0.0001,
           "weight_decay": 0.0001,
           "dropout": 0.1,
-          "best_val_fde": 15.831267755007152,
-          "best_epoch": 5,
+          "best_val_fde": 12.232290711205472,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial06"
         },
         {
@@ -127,8 +127,8 @@
           "lr": 0.003,
           "weight_decay": 1e-05,
           "dropout": 0.0,
-          "best_val_fde": 15.380938510255348,
-          "best_epoch": 2,
+          "best_val_fde": 11.598683352339265,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial07"
         },
         {
@@ -136,21 +136,21 @@
           "lr": 0.003,
           "weight_decay": 0.0001,
           "dropout": 0.2,
-          "best_val_fde": 15.407694689002078,
-          "best_epoch": 2,
+          "best_val_fde": 11.622439213362036,
+          "best_epoch": 4,
           "output_dir": "runs/search/lstm/trial08"
         }
       ]
     },
     "transformer": {
       "winner": {
-        "trial": 3,
-        "lr": 0.0003,
-        "weight_decay": 0.0001,
+        "trial": 7,
+        "lr": 0.003,
+        "weight_decay": 1e-05,
         "dropout": 0.0,
-        "best_val_fde": 15.267387301345778,
-        "best_epoch": 3,
-        "output_dir": "runs/search/transformer/trial03"
+        "best_val_fde": 11.533231556221418,
+        "best_epoch": 5,
+        "output_dir": "runs/search/transformer/trial07"
       },
       "trials": [
         {
@@ -158,8 +158,8 @@
           "lr": 0.001,
           "weight_decay": 0.0001,
           "dropout": 0.1,
-          "best_val_fde": 16.627401786938048,
-          "best_epoch": 3,
+          "best_val_fde": 12.040155225225854,
+          "best_epoch": 5,
           "output_dir": "runs/search/transformer/trial00"
         },
         {
@@ -167,7 +167,7 @@
           "lr": 0.001,
           "weight_decay": 1e-05,
           "dropout": 0.0,
-          "best_val_fde": 16.86891134188203,
+          "best_val_fde": 13.974720480667727,
           "best_epoch": 5,
           "output_dir": "runs/search/transformer/trial01"
         },
@@ -176,8 +176,8 @@
           "lr": 0.001,
           "weight_decay": 0.001,
           "dropout": 0.2,
-          "best_val_fde": 15.37025956151716,
-          "best_epoch": 5,
+          "best_val_fde": 12.687329645285914,
+          "best_epoch": 4,
           "output_dir": "runs/search/transformer/trial02"
         },
         {
@@ -185,8 +185,8 @@
           "lr": 0.0003,
           "weight_decay": 0.0001,
           "dropout": 0.0,
-          "best_val_fde": 15.267387301345778,
-          "best_epoch": 3,
+          "best_val_fde": 11.988175083546084,
+          "best_epoch": 5,
           "output_dir": "runs/search/transformer/trial03"
         },
         {
@@ -194,8 +194,8 @@
           "lr": 0.0003,
           "weight_decay": 0.0,
           "dropout": 0.1,
-          "best_val_fde": 16.990234223392786,
-          "best_epoch": 3,
+          "best_val_fde": 12.627064349536775,
+          "best_epoch": 5,
           "output_dir": "runs/search/transformer/trial04"
         },
         {
@@ -203,7 +203,7 @@
           "lr": 0.0003,
           "weight_decay": 0.001,
           "dropout": 0.2,
-          "best_val_fde": 16.68743867011084,
+          "best_val_fde": 12.175289632218844,
           "best_epoch": 4,
           "output_dir": "runs/search/transformer/trial05"
         },
@@ -212,7 +212,7 @@
           "lr": 0.0001,
           "weight_decay": 0.0001,
           "dropout": 0.1,
-          "best_val_fde": 16.600564024426447,
+          "best_val_fde": 13.781107162445357,
           "best_epoch": 4,
           "output_dir": "runs/search/transformer/trial06"
         },
@@ -221,8 +221,8 @@
           "lr": 0.003,
           "weight_decay": 1e-05,
           "dropout": 0.0,
-          "best_val_fde": 16.754243419144288,
-          "best_epoch": 4,
+          "best_val_fde": 11.533231556221418,
+          "best_epoch": 5,
           "output_dir": "runs/search/transformer/trial07"
         },
         {
@@ -230,7 +230,7 @@
           "lr": 0.003,
           "weight_decay": 0.0001,
           "dropout": 0.2,
-          "best_val_fde": 17.65811598265732,
+          "best_val_fde": 14.103111318582684,
           "best_epoch": 2,
           "output_dir": "runs/search/transformer/trial08"
         }
@@ -238,13 +238,13 @@
     },
     "pvt": {
       "winner": {
-        "trial": 8,
-        "lr": 0.003,
-        "weight_decay": 0.0001,
+        "trial": 2,
+        "lr": 0.001,
+        "weight_decay": 0.001,
         "dropout": 0.2,
-        "best_val_fde": 14.9899796854814,
-        "best_epoch": 3,
-        "output_dir": "runs/search/pvt/trial08"
+        "best_val_fde": 11.196923611086518,
+        "best_epoch": 5,
+        "output_dir": "runs/search/pvt/trial02"
       },
       "trials": [
         {
@@ -252,7 +252,7 @@
           "lr": 0.001,
           "weight_decay": 0.0001,
           "dropout": 0.1,
-          "best_val_fde": 15.307996312085592,
+          "best_val_fde": 11.211336263635673,
           "best_epoch": 5,
           "output_dir": "runs/search/pvt/trial00"
         },
@@ -261,8 +261,8 @@
           "lr": 0.001,
           "weight_decay": 1e-05,
           "dropout": 0.0,
-          "best_val_fde": 15.647422228891527,
-          "best_epoch": 5,
+          "best_val_fde": 11.709637157688299,
+          "best_epoch": 3,
           "output_dir": "runs/search/pvt/trial01"
         },
         {
@@ -270,7 +270,7 @@
           "lr": 0.001,
           "weight_decay": 0.001,
           "dropout": 0.2,
-          "best_val_fde": 15.021917393299903,
+          "best_val_fde": 11.196923611086518,
           "best_epoch": 5,
           "output_dir": "runs/search/pvt/trial02"
         },
@@ -279,7 +279,7 @@
           "lr": 0.0003,
           "weight_decay": 0.0001,
           "dropout": 0.0,
-          "best_val_fde": 16.18911758218765,
+          "best_val_fde": 12.699212312626313,
           "best_epoch": 5,
           "output_dir": "runs/search/pvt/trial03"
         },
@@ -288,7 +288,7 @@
           "lr": 0.0003,
           "weight_decay": 0.0,
           "dropout": 0.1,
-          "best_val_fde": 15.971553498348138,
+          "best_val_fde": 11.877562655751243,
           "best_epoch": 5,
           "output_dir": "runs/search/pvt/trial04"
         },
@@ -297,7 +297,7 @@
           "lr": 0.0003,
           "weight_decay": 0.001,
           "dropout": 0.2,
-          "best_val_fde": 15.399562210843696,
+          "best_val_fde": 11.938262937403659,
           "best_epoch": 5,
           "output_dir": "runs/search/pvt/trial05"
         },
@@ -306,7 +306,7 @@
           "lr": 0.0001,
           "weight_decay": 0.0001,
           "dropout": 0.1,
-          "best_val_fde": 16.984784306613484,
+          "best_val_fde": 12.471879227639109,
           "best_epoch": 5,
           "output_dir": "runs/search/pvt/trial06"
         },
@@ -315,7 +315,7 @@
           "lr": 0.003,
           "weight_decay": 1e-05,
           "dropout": 0.0,
-          "best_val_fde": 15.13394520732912,
+          "best_val_fde": 12.03493246262495,
           "best_epoch": 3,
           "output_dir": "runs/search/pvt/trial07"
         },
@@ -324,8 +324,8 @@
           "lr": 0.003,
           "weight_decay": 0.0001,
           "dropout": 0.2,
-          "best_val_fde": 14.9899796854814,
-          "best_epoch": 3,
+          "best_val_fde": 11.812831734815193,
+          "best_epoch": 1,
           "output_dir": "runs/search/pvt/trial08"
         }
       ]
