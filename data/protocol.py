@@ -28,9 +28,12 @@ KALMAN_R = 1.0
 # reused directly. Fixed scale-matched constants are used for log w and log h.
 KALMAN_SIZE_Q = 1.0
 KALMAN_SIZE_R = 0.01
-FINAL_EPOCHS = 30
+FINAL_EPOCHS = 100
+# Early stopping for final training: stop after this many epochs without a
+# validation-FDE improvement. The best checkpoint seen so far is kept.
+EARLY_STOP_PATIENCE = 20
 # Same trial list and the same epoch count for every learned model.
-SEARCH_EPOCHS = 5
+SEARCH_EPOCHS = 15
 SEARCH_CONFIGS = (
     {"lr": 1e-3, "weight_decay": 1e-4, "dropout": 0.1},
     {"lr": 1e-3, "weight_decay": 1e-5, "dropout": 0.0},

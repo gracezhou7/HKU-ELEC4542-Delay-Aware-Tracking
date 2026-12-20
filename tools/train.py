@@ -6,7 +6,7 @@ FDE. Validation delays are the shared evaluation grid; the test split is not
 read here.
 
 Example:
-    python tools/train.py --model lstm --root data/raw --epochs 30 --allow-missing
+    python tools/train.py --model lstm --root data/raw --allow-missing
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ from data.datasets import build_data_loaders, build_eval_loaders
 from data.protocol import (
     DELAY_MAX_MS,
     DELAY_MIN_MS,
+    EARLY_STOP_PATIENCE,
     EVAL_DELAYS_MS,
     FINAL_EPOCHS,
     HISTORY,
@@ -52,6 +53,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--root", default="data/raw")
     parser.add_argument("--output-dir", default="runs/lstm")
     parser.add_argument("--epochs", type=int, default=FINAL_EPOCHS)
+    parser.add_argument(
+        "--early-stop-patience",
+        type=int,
+        default=EARLY_STOP_PATIENCE,
+        help="stop after this many epochs without validation-FDE improvement; 0 disables",
+    )
+    parser.add_argument(
+        "--lr-scheduler",
+        choices=["cosine", "none"],
+        default="cosine",
+        help="per-epoch learning-rate schedule",
+    )
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--history", type=int, default=HISTORY)
@@ -169,6 +182,8 @@ def train_model(
     weight_decay: float = 1e-4,
     dropout: float = 0.1,
     seed: int = 0,
+    early_stop_patience: int = EARLY_STOP_PATIENCE,
+    lr_scheduler: str = "cosine",
     no_delay: bool = False,
     allow_missing: bool = False,
     require_dtb: bool = False,
@@ -176,7 +191,7 @@ def train_model(
     max_batches: int = 0,
     device: str = "auto",
 ) -> dict:
-    """Train one model for exactly ``epochs`` epochs and keep the best val FDE."""
+    """Train for up to ``epochs`` epochs and keep the best val FDE checkpoint."""
     set_seed(seed)
     device_t = choose_device(device)
     out_dir = Path(output_dir)
@@ -215,9 +230,17 @@ def train_model(
     }
     del val_loaders
 
+    if early_stop_patience < 0:
+        raise ValueError("early_stop_patience cannot be negative")
+    if lr_scheduler not in ("cosine", "none"):
+        raise ValueError("Unknown lr_scheduler {}".format(lr_scheduler))
+
     kwargs = model_kwargs(model_name, dropout)
     model = build_model(model_name, **kwargs).to(device_t)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    scheduler = None
+    if lr_scheduler == "cosine":
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     loss_fn = nn.SmoothL1Loss()
     print(
         "device={} model={} params={} train_batches={} val_delays={}".format(
@@ -231,6 +254,7 @@ def train_model(
 
     best = float("inf")
     best_epoch = 0
+    epochs_without_improvement = 0
     history_rows = []
     for epoch in range(1, epochs + 1):
         model.train()
@@ -257,6 +281,7 @@ def train_model(
         val_ade = float(np.mean([item["ade"] for item in per_delay.values()]))
         row = {
             "epoch": epoch,
+            "lr": optimizer.param_groups[0]["lr"],
             "train_loss": running / max(seen, 1),
             "val_fde": val_fde,
             "val_ade": val_ade,
@@ -272,6 +297,7 @@ def train_model(
         if val_fde < best:
             best = val_fde
             best_epoch = epoch
+            epochs_without_improvement = 0
             torch.save(
                 {
                     "model": model_name,
@@ -292,11 +318,26 @@ def train_model(
                 out_dir / "best.pt",
             )
             print("  saved {}".format(out_dir / "best.pt"))
+        else:
+            epochs_without_improvement += 1
+        if scheduler is not None:
+            scheduler.step()
+        if early_stop_patience and epochs_without_improvement >= early_stop_patience:
+            print(
+                "early stop at epoch {}: no val FDE improvement for {} epochs".format(
+                    epoch, early_stop_patience
+                )
+            )
+            break
 
     summary = {
         "best_val_fde": best,
         "best_epoch": best_epoch,
         "epochs": epochs,
+        "epochs_run": len(history_rows),
+        "stopped_early": len(history_rows) < epochs,
+        "early_stop_patience": early_stop_patience,
+        "lr_scheduler": lr_scheduler,
         "history": history_rows,
         "model": model_name,
         "lr": lr,
@@ -327,6 +368,8 @@ def main() -> None:
         weight_decay=args.weight_decay,
         dropout=args.dropout,
         seed=args.seed,
+        early_stop_patience=args.early_stop_patience,
+        lr_scheduler=args.lr_scheduler,
         no_delay=args.no_delay,
         allow_missing=args.allow_missing,
         require_dtb=args.require_dtb,

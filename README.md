@@ -29,18 +29,74 @@ Static comparison frames (full resolution PNG):
 ![Surfing03 200 ms comparison](docs/visualizations/comparison_Surfing03_200ms.png)
 
 Full-resolution MP4 videos for individual methods and the 3x3 comparison are
-under `outputs/visualizations/DTB70/{Surfing03,Motor1,Zebra}/{100ms,200ms}/`,
-for example:
+generated locally under
+`outputs/visualizations/DTB70/{Surfing03,Motor1,Zebra}/{100ms,200ms}/` and are
+git-ignored (not stored in the repository). For example:
 
-- [Surfing03 comparison 200 ms](outputs/visualizations/DTB70/Surfing03/200ms/comparison_200ms.mp4)
-- [Surfing03 transformer 200 ms](outputs/visualizations/DTB70/Surfing03/200ms/transformer_200ms.mp4)
-- [Surfing03 lstm 200 ms](outputs/visualizations/DTB70/Surfing03/200ms/lstm_200ms.mp4)
-- [Surfing03 comparison 100 ms](outputs/visualizations/DTB70/Surfing03/100ms/comparison_100ms.mp4)
-- [Motor1 comparison 200 ms](outputs/visualizations/DTB70/Motor1/200ms/comparison_200ms.mp4)
-- [Zebra comparison 200 ms](outputs/visualizations/DTB70/Zebra/200ms/comparison_200ms.mp4)
+```text
+outputs/visualizations/DTB70/Surfing03/200ms/comparison_200ms.mp4
+outputs/visualizations/DTB70/Surfing03/200ms/transformer_200ms.mp4
+outputs/visualizations/DTB70/Surfing03/200ms/lstm_200ms.mp4
+outputs/visualizations/DTB70/Surfing03/100ms/comparison_100ms.mp4
+outputs/visualizations/DTB70/Motor1/200ms/comparison_200ms.mp4
+outputs/visualizations/DTB70/Zebra/200ms/comparison_200ms.mp4
+```
 
 All predictions in these visualizations were verified against the evaluation
 pipeline (max feature/prediction diff = 0; FDE matches `eval_test.csv`).
+
+## Training and tuning figures
+
+`tools/plot_training.py` draws figures from the training/tuning JSON logs:
+
+- `runs/**/history.json` -> per-epoch `train_loss`, `val_fde`, `val_ade`;
+- `hparam_search.json` -> per-model trial `best_val_fde` bars + winner
+  (`lr`, `weight_decay`, `dropout`);
+- `kalman_q.json` -> CV/CA validation metric vs `q` and IMM `q_cv x q_ca`
+  heatmap with the selected point marked.
+
+```bash
+python tools/plot_training.py
+# or explicitly:
+python tools/plot_training.py \
+  --runs-dir runs \
+  --hparam-file results/hparam_search.json \
+  --kalman-file results/kalman_q.json \
+  --out-dir results
+```
+
+When files are not given, `hparam_search.json` and `kalman_q.json` are
+auto-discovered under `results/` or `results/visualizations/*/*/`, and figures
+are written next to them. Generated files:
+
+- `training_curves_<model>.png`: final `runs/<model>/history.json` (plot when
+  present);
+- `search_curves_<model>.png`: all available search-trial epoch curves with
+  the winning trial highlighted;
+- `hparam_search.png`: hyperparameter trial comparison and winner;
+- `kalman_q_selection.png`: Kalman `q` validation curves and IMM heatmap.
+
+Search curves cover the 15 epochs per trial (`SEARCH_EPOCHS`); final training
+uses up to 100 epochs with cosine LR decay and early stopping (patience 20).
+
+Current snapshot figures (generated from the saved logs, which still come from
+the earlier 5-epoch search budget; `runs/<model>/` final histories are not
+present locally, so search-trial curves are plotted and
+`training_curves_<model>.png` will appear after `scripts/run_protocol.sh`
+retrains):
+
+![Hyperparameter search](results/visualizations/DTB70/test/hparam_search.png)
+
+![Kalman q selection](results/visualizations/DTB70/test/kalman_q_selection.png)
+
+![LSTM search curves](results/visualizations/DTB70/test/search_curves_lstm.png)
+
+![Transformer search curves](results/visualizations/DTB70/test/search_curves_transformer.png)
+
+Note: the current `kalman_q.json` was produced by the earlier tuning pass
+(selection by validation ADE, so the figure labels it as legacy); a fresh
+`tools/tune_kalman.py` run selects by validation FDE and the figure switches
+to `val_fde` automatically.
 
 ## Splits and clocks
 
@@ -87,9 +143,13 @@ The network input token is `[m_i; Δf_i; e(Δ)]`:
 
 The training target is the 4-D relative motion from the last observed box to
 the target box (normalized center offset and log width/height). The loss is
-Smooth L1. The optimizer is AdamW. LSTM, Transformer, and PVT++P_M train for
-the same number of epochs. Checkpoints and hyperparameters are chosen only by
-mean validation FDE.
+Smooth L1. The optimizer is AdamW with a cosine learning-rate decay over the
+run. LSTM, Transformer, and PVT++P_M use the same budgets: hyperparameter
+search trains each trial for `SEARCH_EPOCHS = 15` epochs (equal budget, no
+early stopping), and final training runs up to `FINAL_EPOCHS = 100` epochs
+with early stopping patience `EARLY_STOP_PATIENCE = 20` (the best validation
+checkpoint seen so far is kept). Checkpoints and hyperparameters are chosen
+only by mean validation FDE.
 
 ## Models
 
@@ -215,19 +275,21 @@ repository root.
 | 1 | Unit tests | `python -m unittest discover -s tests -q` | test exit status |
 | 2 | Preprocess / validate data | `python tools/preprocess.py --root data/raw --allow-missing --output data/processed/preprocess_summary.json` | `data/processed/preprocess_summary.json` |
 | 3 | Tune Kalman `q` on validation FDE | `python tools/tune_kalman.py --root data/raw --allow-missing --out results/kalman_q.json --q-min 1 --q-max 1e7 --q-count 8 --imm-count 4` | `results/kalman_q.json` |
-| 4 | Tune neural hyperparameters on validation | `python tools/tune_hparams.py --root data/raw --allow-missing --out results/hparam_search.json` | `results/hparam_search.json` (winner per model) |
-| 5 | Final training with winners (30 epochs, seed 0) | embedded loop: for each model in `results/hparam_search.json`, run `tools/train.py --model <model> --root data/raw --allow-missing --epochs 30 --lr <winner> --weight-decay <winner> --dropout <winner> --output-dir runs/<model> --seed 0` | `runs/<model>/best.pt`, `runs/<model>/history.json` |
+| 4 | Tune neural hyperparameters on validation (9 configs x 15 epochs) | `python tools/tune_hparams.py --root data/raw --allow-missing --out results/hparam_search.json` | `results/hparam_search.json` (winner per model) |
+| 5 | Final training with winners (up to 100 epochs, cosine LR, early stop 20, seed 0) | embedded loop: for each model in `results/hparam_search.json`, run `tools/train.py --model <model> --root data/raw --allow-missing --epochs 100 --lr <winner> --weight-decay <winner> --dropout <winner> --output-dir runs/<model> --seed 0` | `runs/<model>/best.pt`, `runs/<model>/history.json` |
 | 6 | Copy final checkpoints | `cp runs/<model>/best.pt checkpoints/<model>.pt` (done by the stage-5 loop) | `checkpoints/{lstm,transformer,pvt}.pt` |
 | 7 | Validation evaluation | `python tools/evaluate.py --root data/raw --split val --allow-missing --kalman-config results/kalman_q.json --checkpoint checkpoints/lstm.pt checkpoints/transformer.pt checkpoints/pvt.pt --out results/eval_val.csv` | `results/eval_val.csv` |
 | 8 | Test evaluation + per-sample dump | `python tools/evaluate.py --root data/raw --split test --allow-missing --kalman-config results/kalman_q.json --checkpoint checkpoints/lstm.pt checkpoints/transformer.pt checkpoints/pvt.pt --out results/eval_test.csv --per-sample results/per_sample_test.npz` | `results/eval_test.csv`, `results/per_sample_test.npz` |
 | 9 | Statistical analysis | `python tools/analysis.py --per-sample results/per_sample_test.npz --val-csv results/eval_val.csv --root data/raw --out-dir results` | `results/analysis.json`, analysis figures |
 | 10 | Plot curves | `python tools/plot.py results/eval_test.csv --out-dir results` | `results/fde_vs_delay_*.png` (FDE default; use `--metric ade` for ADE) |
+| 11 | Training/tuning figures | `python tools/plot_training.py --runs-dir runs --out-dir results` | `training_curves_<model>.png`, `search_curves_<model>.png`, `hparam_search.png`, `kalman_q_selection.png` |
 
 Stage 5 details: `run_protocol.sh` reads `results/hparam_search.json`, takes
-each model's `winner` (`lr`, `weight_decay`, `dropout`), trains for 30 epochs
-with seed 0 into `runs/<model>/`, then copies `runs/<model>/best.pt` to
-`checkpoints/<model>.pt`. The model loop covers `lstm`, `transformer`, and
-`pvt`.
+each model's `winner` (`lr`, `weight_decay`, `dropout`), trains for up to
+`FINAL_EPOCHS = 100` epochs with cosine LR decay and early stopping (patience
+`EARLY_STOP_PATIENCE = 20`) with seed 0 into `runs/<model>/`, then copies
+`runs/<model>/best.pt` to `checkpoints/<model>.pt`. The model loop covers
+`lstm`, `transformer`, and `pvt`.
 
 Stage 8 details: `evaluate.py` writes one row per
 `(method, dataset, delay_ms)` with columns:

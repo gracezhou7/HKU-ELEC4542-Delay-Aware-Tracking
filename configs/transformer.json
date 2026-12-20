@@ -2,7 +2,7 @@
   "model": "transformer",
   "root": "data/raw",
   "output_dir": "runs/transformer",
-  "epochs": 30,
+  "epochs": 100,
   "batch_size": 256,
   "num_workers": 4,
   "history": 8,

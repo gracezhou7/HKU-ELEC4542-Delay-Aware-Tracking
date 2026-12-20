@@ -1,8 +1,9 @@
 """Validation search for learning rate, weight decay, and dropout.
 
 LSTM, Transformer, and PVT++P_M see the same config list and the same number
-of epochs in every trial. The winner is the config with the lowest mean
-validation FDE. The test split is not used.
+of epochs in every trial (SEARCH_EPOCHS, equal budget, no early stopping).
+The winner is the config with the lowest mean validation FDE. The test split
+is not used.
 """
 
 from __future__ import annotations
@@ -59,6 +60,7 @@ def main() -> None:
                 weight_decay=config["weight_decay"],
                 dropout=config["dropout"],
                 seed=args.seed,
+                early_stop_patience=0,
                 allow_missing=args.allow_missing,
                 load_images=args.load_images,
                 max_batches=args.max_batches,

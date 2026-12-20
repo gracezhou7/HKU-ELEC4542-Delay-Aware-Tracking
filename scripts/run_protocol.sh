@@ -23,8 +23,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+from data.protocol import FINAL_EPOCHS
+
 report = json.loads(Path("results/hparam_search.json").read_text())
-epochs = "30"
+epochs = str(FINAL_EPOCHS)
 for model, payload in report["models"].items():
     winner = payload["winner"]
     cmd = [
@@ -60,3 +62,4 @@ PY
 "${PY}" tools/analysis.py --per-sample results/per_sample_test.npz \
   --val-csv results/eval_val.csv --root data/raw --out-dir results
 "${PY}" tools/plot.py results/eval_test.csv --out-dir results
+"${PY}" tools/plot_training.py --runs-dir runs --out-dir results
