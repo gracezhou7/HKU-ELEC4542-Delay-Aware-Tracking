@@ -32,18 +32,21 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from core.baselines import baseline_trajectories
+from core.baselines import baseline_forecasts
 from data.datasets import build_eval_loaders
 from data.protocol import EVAL_DELAYS_MS, HISTORY, KALMAN_R, STRIDE, TRAJ_STEPS
 from data.splits import assert_protocol_splits, discover_splits
 from core.metrics import (
     box_center,
+    box_iou,
+    box_l1,
+    box_size_error,
     normalized_center_error,
     success_rate,
     trajectory_ade,
     trajectory_fde,
 )
-from models import build_model, trajectory_from_motion
+from models import build_model, target_boxes_from_motion, trajectory_from_motion
 from tools.config import parse_with_config
 from tools.train import choose_device, forward_model
 
@@ -147,6 +150,8 @@ def main() -> None:
         print("delay {:.0f} ms, batches {}".format(delay, len(loader)))
         ade_chunks = defaultdict(list)
         fde_chunks = defaultdict(list)
+        iou_chunks = defaultdict(list)
+        box_l1_chunks = defaultdict(list)
         ids = []
         for batch_index, batch in enumerate(loader):
             if args.max_batches and batch_index >= args.max_batches:
@@ -160,7 +165,7 @@ def main() -> None:
 
             device_batch = _move_float(batch, device)
             gt = box_center(device_batch["trajectory_boxes"])
-            forecasts = baseline_trajectories(
+            forecasts, endpoint_boxes = baseline_forecasts(
                 device_batch,
                 steps=TRAJ_STEPS,
                 q_cv=kalman["q_cv"],
@@ -170,11 +175,12 @@ def main() -> None:
                 r=kalman["r"],
                 poly_degree=args.poly_degree,
             )
+            last = device_batch["history_boxes"][:, -1]
             with torch.no_grad():
                 for name, model, no_delay, _path in models:
                     pred_motion = forward_model(model, batch, device, no_delay)
-                    last = device_batch["history_boxes"][:, -1]
                     forecasts[name] = trajectory_from_motion(last, pred_motion, TRAJ_STEPS)
+                    endpoint_boxes[name] = target_boxes_from_motion(last, pred_motion)
 
             if method_names is None:
                 method_names = list(forecasts)
@@ -183,8 +189,13 @@ def main() -> None:
             for name, pred in forecasts.items():
                 ade = trajectory_ade(pred, gt).detach().cpu()
                 fde = trajectory_fde(pred, gt).detach().cpu()
+                iou = box_iou(endpoint_boxes[name], target_boxes).detach().cpu()
+                size_err = box_size_error(endpoint_boxes[name], target_boxes).detach().cpu()
+                l1_box = box_l1(endpoint_boxes[name], target_boxes).detach().cpu()
                 ade_chunks[name].append(ade)
                 fde_chunks[name].append(fde)
+                iou_chunks[name].append(iou)
+                box_l1_chunks[name].append(l1_box)
                 norm = normalized_center_error(pred[:, -1], endpoint_gt, target_boxes).detach().cpu()
                 ok = success_rate(pred[:, -1], endpoint_gt, target_boxes).detach().cpu()
                 for dataset_name in sorted(set(datasets)):
@@ -194,6 +205,9 @@ def main() -> None:
                     pooled[key]["fde"].append(fde[mask])
                     pooled[key]["norm"].append(norm[mask])
                     pooled[key]["success"].append(ok[mask])
+                    pooled[key]["iou"].append(iou[mask])
+                    pooled[key]["size_err"].append(size_err[mask])
+                    pooled[key]["box_l1"].append(l1_box[mask])
 
         packed_ids = np.array(ids, dtype=object)
         if reference_ids is None:
@@ -204,6 +218,8 @@ def main() -> None:
             name: (
                 torch.cat(ade_chunks[name]).numpy(),
                 torch.cat(fde_chunks[name]).numpy(),
+                torch.cat(iou_chunks[name]).numpy(),
+                torch.cat(box_l1_chunks[name]).numpy(),
             )
             for name in method_names
         }
@@ -214,6 +230,9 @@ def main() -> None:
         fde = torch.cat(chunks["fde"])
         norm = torch.cat(chunks["norm"])
         ok = torch.cat(chunks["success"])
+        iou = torch.cat(chunks["iou"])
+        size_err = torch.cat(chunks["size_err"])
+        l1_box = torch.cat(chunks["box_l1"])
         rows.append(
             {
                 "method": method,
@@ -226,6 +245,10 @@ def main() -> None:
                 "fde_std": float(fde.std(unbiased=False)) if fde.numel() > 1 else 0.0,
                 "norm_fde": float(norm.mean()),
                 "success_0.5diag": float(ok.mean()),
+                "iou": float(iou.mean()),
+                "width_mae": float(size_err[:, 0].mean()),
+                "height_mae": float(size_err[:, 1].mean()),
+                "box_l1": float(l1_box.mean()),
             }
         )
     rows.sort(key=lambda row: (row["dataset"], row["delay_ms"], row["method"]))
@@ -260,6 +283,20 @@ def main() -> None:
             ],
             axis=0,
         )
+        iou = np.stack(
+            [
+                np.stack([per_delay[delay][name][2] for name in method_names], axis=0)
+                for delay in delays
+            ],
+            axis=0,
+        )
+        box_l1_values = np.stack(
+            [
+                np.stack([per_delay[delay][name][3] for name in method_names], axis=0)
+                for delay in delays
+            ],
+            axis=0,
+        )
         per_path = Path(args.per_sample)
         per_path.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(
@@ -272,6 +309,8 @@ def main() -> None:
             anchor_frame=reference_ids[:, 3].astype(np.int64),
             ade=ade.astype(np.float32),
             fde=fde.astype(np.float32),
+            iou=iou.astype(np.float32),
+            box_l1=box_l1_values.astype(np.float32),
         )
         print("saved {} ade shape {}".format(per_path, ade.shape))
 

@@ -1,4 +1,4 @@
-"""Plot ADE-vs-delay curves from one or more evaluate.py CSV files."""
+"""Plot error-vs-delay curves (FDE by default) from evaluate.py CSV files."""
 
 from __future__ import annotations
 
@@ -37,6 +37,8 @@ def main() -> None:
     p.add_argument("--baselines-only", action="store_true")
     p.add_argument("--exclude", nargs="*", default=[],
                    help="method names to omit, e.g. --exclude ca_kalman")
+    p.add_argument("--metric", choices=["fde", "ade", "iou", "box_l1"], default="fde",
+                   help="y-axis metric; FDE is the primary metric")
     p.add_argument("--no-ci", action="store_true", help="do not draw std bands")
     args = p.parse_args()
 
@@ -47,13 +49,21 @@ def main() -> None:
         methods = [m for m in methods if m in {"no_comp", "linear", "cv_kalman", "polynomial"}]
     methods = [m for m in methods if m not in set(args.exclude)]
 
+    ylabel = {
+        "fde": "FDE (pixels)",
+        "ade": "ADE (pixels)",
+        "iou": "Box IoU",
+        "box_l1": "Box L1 (pixels)",
+    }[args.metric]
+
     Path(args.out_dir).mkdir(parents=True, exist_ok=True)
     for dataset in datasets:
         fig, ax = plt.subplots(figsize=(7.0, 4.5))
         for method in methods:
             data = sorted(
-                (r["delay_ms"], r["ade"]) for r in rows
+                (r["delay_ms"], float(r[args.metric])) for r in rows
                 if r["dataset"] == dataset and r["method"] == method
+                and args.metric in r and r[args.metric] != ""
             )
             if not data:
                 continue
@@ -61,12 +71,12 @@ def main() -> None:
             y = [d[1] for d in data]
             ax.plot(x, y, marker="o", label=method, linewidth=1.6)
         ax.set_xlabel("Simulated delay (ms)")
-        ax.set_ylabel("ADE (pixels)")
-        ax.set_title(f"{dataset}: ADE vs injected delay")
+        ax.set_ylabel(ylabel)
+        ax.set_title(f"{dataset}: {args.metric.upper()} vs injected delay")
         ax.grid(True, alpha=0.3)
         ax.legend(fontsize=7, ncol=2)
         fig.tight_layout()
-        out = Path(args.out_dir) / f"ade_vs_delay_{dataset}.png"
+        out = Path(args.out_dir) / f"{args.metric}_vs_delay_{dataset}.png"
         fig.savefig(out, dpi=180)
         plt.close(fig)
         print("saved", out)

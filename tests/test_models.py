@@ -6,6 +6,7 @@ from models import (
     MotionConvPredictor,
     PVTPPPredictor,
     TransformerPredictor,
+    target_boxes_from_motion,
     target_centers_from_motion,
     trajectory_from_motion,
 )
@@ -59,6 +60,14 @@ class ModelTests(unittest.TestCase):
         motion = torch.tensor([[1.0, 2.0, 0.0, 0.0]])
         centers = target_centers_from_motion(last, motion)
         self.assertTrue(torch.allclose(centers, torch.tensor([[30.0, 100.0]])))
+
+    def test_reconstruct_boxes_with_size_change(self):
+        last = torch.tensor([[0.0, 0.0, 20.0, 40.0]])
+        motion = torch.tensor([[1.0, 2.0, 0.6931472, -0.6931472]])
+        boxes = target_boxes_from_motion(last, motion)
+        self.assertTrue(
+            torch.allclose(boxes, torch.tensor([[10.0, 90.0, 40.0, 20.0]]), atol=1e-4)
+        )
 
 
 if __name__ == "__main__":

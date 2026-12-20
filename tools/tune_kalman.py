@@ -1,7 +1,8 @@
 """Pick Kalman process-noise scales on the validation split.
 
 q is the scalar in the analytical discrete white-noise Q. r is fixed.
-The selected value is the one with the lowest mean validation ADE. Test
+The selected value is the one with the lowest mean validation FDE (the
+primary metric); validation ADE is also recorded for reference. Test
 episodes are not loaded.
 """
 
@@ -26,7 +27,7 @@ from core.baselines import ca_kalman_trajectory, cv_kalman_trajectory, imm_traje
 from data.datasets import build_eval_loaders
 from data.protocol import EVAL_DELAYS_MS, KALMAN_R, TRAJ_STEPS
 from data.splits import assert_protocol_splits, discover_splits
-from core.metrics import box_center, trajectory_ade
+from core.metrics import box_center, trajectory_ade, trajectory_fde
 from tools.train import choose_device
 
 
@@ -69,11 +70,16 @@ def _prepare(loader, max_batches: int) -> list[dict]:
 
 
 def _accumulate(pred: torch.Tensor, gt: torch.Tensor, datasets: list[str], pools: dict) -> None:
-    ade = trajectory_ade(pred, gt).detach()
-    pools["all"].append(ade.cpu())
-    for name in sorted(set(datasets)):
-        mask = torch.tensor([item == name for item in datasets], device=ade.device)
-        pools.setdefault(name, []).append(ade[mask].cpu())
+    metrics = {
+        "fde": trajectory_fde(pred, gt).detach(),
+        "ade": trajectory_ade(pred, gt).detach(),
+    }
+    for metric_name, values in metrics.items():
+        metric_pools = pools[metric_name]
+        metric_pools["all"].append(values.cpu())
+        for name in sorted(set(datasets)):
+            mask = torch.tensor([item == name for item in datasets], device=values.device)
+            metric_pools.setdefault(name, []).append(values[mask].cpu())
 
 
 def _mean(chunks) -> float:
@@ -89,7 +95,7 @@ def _search(cached, predict, grid_points, device) -> list[dict]:
     trials = []
     for point in grid_points:
         label, kwargs = point
-        pools = {"all": []}
+        pools = {"fde": {"all": []}, "ade": {"all": []}}
         for batches in cached.values():
             for batch in batches:
                 moved = {
@@ -99,17 +105,29 @@ def _search(cached, predict, grid_points, device) -> list[dict]:
                 }
                 pred = predict(moved, **kwargs)
                 _accumulate(pred, batch["gt"].to(device), batch["dataset"], pools)
-        record = {"label": label, "val_ade": _mean(pools["all"]), **kwargs}
-        record["per_dataset"] = {
-            key: _mean(value) for key, value in pools.items() if key != "all"
+        record = {
+            "label": label,
+            "val_fde": _mean(pools["fde"]["all"]),
+            "val_ade": _mean(pools["ade"]["all"]),
+            **kwargs,
+        }
+        record["per_dataset_fde"] = {
+            key: _mean(value) for key, value in pools["fde"].items() if key != "all"
+        }
+        record["per_dataset_ade"] = {
+            key: _mean(value) for key, value in pools["ade"].items() if key != "all"
         }
         trials.append(record)
-        print("  {} val_ADE {:.4f}".format(label, record["val_ade"]))
+        print(
+            "  {} val_FDE {:.4f} val_ADE {:.4f}".format(
+                label, record["val_fde"], record["val_ade"]
+            )
+        )
     return trials
 
 
 def _best(trials: list[dict]) -> dict:
-    return min(trials, key=lambda item: (item["val_ade"], item["label"]))
+    return min(trials, key=lambda item: (item["val_fde"], item["val_ade"], item["label"]))
 
 
 def main() -> None:
@@ -166,43 +184,61 @@ def main() -> None:
     best_cv = _best(cv_trials)
     best_ca = _best(ca_trials)
     best_imm = _best(imm_trials)
-    payload = {
-        "r": args.r,
-        "selection": "minimum mean validation ADE, pooled over the delay grid",
-        "cv_kalman": {"q": best_cv["q"], "val_ade": best_cv["val_ade"], "per_dataset": best_cv["per_dataset"]},
-        "ca_kalman": {"q": best_ca["q"], "val_ade": best_ca["val_ade"], "per_dataset": best_ca["per_dataset"]},
-        "imm": {
-            "q_cv": best_imm["q_cv"],
-            "q_ca": best_imm["q_ca"],
-            "val_ade": best_imm["val_ade"],
-            "per_dataset": best_imm["per_dataset"],
-        },
-        "cv_trials": [{k: v for k, v in trial.items() if k != "label"} | {"label": trial["label"]} for trial in cv_trials],
-        "ca_trials": [{k: v for k, v in trial.items() if k != "label"} | {"label": trial["label"]} for trial in ca_trials],
-        "imm_trials": [
-            {k: v for k, v in trial.items() if k != "label"} | {"label": trial["label"]} for trial in imm_trials
-        ],
-    }
-    # The merge above uses dict union which needs the label key handled. Rebuild plainly.
+
     def dump_trial(trial):
         return {
             "label": trial["label"],
+            "val_fde": trial["val_fde"],
             "val_ade": trial["val_ade"],
-            **{key: value for key, value in trial.items() if key not in ("label", "val_ade", "per_dataset")},
-            "per_dataset": trial["per_dataset"],
+            **{
+                key: value
+                for key, value in trial.items()
+                if key not in (
+                    "label", "val_fde", "val_ade",
+                    "per_dataset_fde", "per_dataset_ade",
+                )
+            },
+            "per_dataset_fde": trial["per_dataset_fde"],
+            "per_dataset_ade": trial["per_dataset_ade"],
         }
 
-    payload["cv_trials"] = [dump_trial(trial) for trial in cv_trials]
-    payload["ca_trials"] = [dump_trial(trial) for trial in ca_trials]
-    payload["imm_trials"] = [dump_trial(trial) for trial in imm_trials]
+    payload = {
+        "r": args.r,
+        "selection": "minimum mean validation FDE, pooled over the delay grid",
+        "cv_kalman": {
+            "q": best_cv["q"],
+            "val_fde": best_cv["val_fde"],
+            "val_ade": best_cv["val_ade"],
+            "per_dataset_fde": best_cv["per_dataset_fde"],
+            "per_dataset_ade": best_cv["per_dataset_ade"],
+        },
+        "ca_kalman": {
+            "q": best_ca["q"],
+            "val_fde": best_ca["val_fde"],
+            "val_ade": best_ca["val_ade"],
+            "per_dataset_fde": best_ca["per_dataset_fde"],
+            "per_dataset_ade": best_ca["per_dataset_ade"],
+        },
+        "imm": {
+            "q_cv": best_imm["q_cv"],
+            "q_ca": best_imm["q_ca"],
+            "val_fde": best_imm["val_fde"],
+            "val_ade": best_imm["val_ade"],
+            "per_dataset_fde": best_imm["per_dataset_fde"],
+            "per_dataset_ade": best_imm["per_dataset_ade"],
+        },
+        "cv_trials": [dump_trial(trial) for trial in cv_trials],
+        "ca_trials": [dump_trial(trial) for trial in ca_trials],
+        "imm_trials": [dump_trial(trial) for trial in imm_trials],
+    }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print("saved {}".format(out))
     print(
-        "chosen cv q={:.4g} ({:.3f})  ca q={:.4g} ({:.3f})  imm q_cv={:.4g} q_ca={:.4g} ({:.3f})".format(
-            best_cv["q"], best_cv["val_ade"], best_ca["q"], best_ca["val_ade"],
-            best_imm["q_cv"], best_imm["q_ca"], best_imm["val_ade"],
+        "chosen cv q={:.4g} (FDE {:.3f})  ca q={:.4g} (FDE {:.3f})  imm q_cv={:.4g} q_ca={:.4g} (FDE {:.3f})".format(
+            best_cv["q"], best_cv["val_fde"], best_ca["q"], best_ca["val_fde"],
+            best_imm["q_cv"], best_imm["q_ca"], best_imm["val_fde"],
         )
     )
 

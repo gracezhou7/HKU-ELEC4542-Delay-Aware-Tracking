@@ -4,6 +4,9 @@ Center errors are Euclidean distances in pixels. ``trajectory_ade`` averages
 that distance along a predicted path. ``trajectory_fde`` is the error at the
 final timestamp. A one-step forecast still has an ADE: the path is the
 constant-rate line from the last observation to the predicted box.
+
+Endpoint box metrics complement the center-only scores: ``box_iou``,
+``box_size_error`` and ``box_l1`` evaluate the predicted width and height.
 """
 
 from __future__ import annotations
@@ -59,6 +62,46 @@ def success_rate(
     """Fraction of predictions whose error is below threshold_scale * box diagonal."""
     diagonal = torch.sqrt(target_boxes[..., 2] ** 2 + target_boxes[..., 3] ** 2).clamp_min(1.0)
     return (center_error(pred_centers, target_centers) <= threshold_scale * diagonal).float()
+
+
+def box_iou(
+    pred_boxes: torch.Tensor,
+    target_boxes: torch.Tensor,
+    eps: float = 1e-6,
+) -> torch.Tensor:
+    """Intersection-over-union for xywh boxes shaped [..., 4]."""
+    pred_x1 = pred_boxes[..., 0]
+    pred_y1 = pred_boxes[..., 1]
+    pred_w = pred_boxes[..., 2].clamp_min(0.0)
+    pred_h = pred_boxes[..., 3].clamp_min(0.0)
+    target_x1 = target_boxes[..., 0]
+    target_y1 = target_boxes[..., 1]
+    target_w = target_boxes[..., 2].clamp_min(0.0)
+    target_h = target_boxes[..., 3].clamp_min(0.0)
+
+    inter_x1 = torch.maximum(pred_x1, target_x1)
+    inter_y1 = torch.maximum(pred_y1, target_y1)
+    inter_x2 = torch.minimum(pred_x1 + pred_w, target_x1 + target_w)
+    inter_y2 = torch.minimum(pred_y1 + pred_h, target_y1 + target_h)
+    inter = (inter_x2 - inter_x1).clamp_min(0.0) * (inter_y2 - inter_y1).clamp_min(0.0)
+    union = pred_w * pred_h + target_w * target_h - inter
+    return inter / union.clamp_min(eps)
+
+
+def box_size_error(
+    pred_boxes: torch.Tensor,
+    target_boxes: torch.Tensor,
+) -> torch.Tensor:
+    """Absolute width and height errors in pixels, shape [..., 2]."""
+    return (pred_boxes[..., 2:4] - target_boxes[..., 2:4]).abs()
+
+
+def box_l1(
+    pred_boxes: torch.Tensor,
+    target_boxes: torch.Tensor,
+) -> torch.Tensor:
+    """Mean absolute coordinate error over (x, y, w, h), in pixels."""
+    return (pred_boxes - target_boxes).abs().mean(dim=-1)
 
 
 def summarize_errors(

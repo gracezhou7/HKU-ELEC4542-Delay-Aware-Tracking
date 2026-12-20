@@ -24,6 +24,10 @@ SPLIT_SEED = 4542
 FOURIER_FREQUENCIES = 8
 # Measurement variance in pixels^2. Process-noise scale q is what gets tuned.
 KALMAN_R = 1.0
+# Size channels are filtered in log-size units, so pixel-tuned q/r cannot be
+# reused directly. Fixed scale-matched constants are used for log w and log h.
+KALMAN_SIZE_Q = 1.0
+KALMAN_SIZE_R = 0.01
 FINAL_EPOCHS = 30
 # Same trial list and the same epoch count for every learned model.
 SEARCH_EPOCHS = 5

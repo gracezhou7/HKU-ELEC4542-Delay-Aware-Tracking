@@ -8,6 +8,10 @@ selected on the validation split. The measurement variance r stays fixed.
 Each trajectory has ``steps`` positions at fractions k/steps of the delay,
 k = 1..steps. The last position is the target time, which is the FDE instant.
 ADE averages the Euclidean error over those positions.
+
+Baselines predict full bounding boxes: center motion follows the classical
+model, and log(width) / log(height) are extrapolated by the same family
+(linear, polynomial, or CV/CA/IMM Kalman filters).
 """
 
 from __future__ import annotations
@@ -16,6 +20,8 @@ import math
 
 import numpy as np
 import torch
+
+from data.protocol import KALMAN_SIZE_Q, KALMAN_SIZE_R
 
 BASELINE_NAMES = (
     "no_comp",
@@ -42,6 +48,18 @@ def target_center(batch: dict) -> torch.Tensor:
         (boxes[..., 0] + boxes[..., 2] / 2.0, boxes[..., 1] + boxes[..., 3] / 2.0),
         dim=-1,
     )
+
+
+def batch_log_sizes(batch: dict) -> torch.Tensor:
+    """History log(width) and log(height), shape [B, H, 2]."""
+    boxes = batch["history_boxes"].float()
+    widths = boxes[..., 2].clamp_min(1e-3)
+    heights = boxes[..., 3].clamp_min(1e-3)
+    return torch.stack((torch.log(widths), torch.log(heights)), dim=-1)
+
+
+def _delay_seconds(batch: dict) -> torch.Tensor:
+    return batch["delay_ms"].float().reshape(-1) / 1000.0
 
 
 def trajectory_times(delay_s: torch.Tensor, steps: int) -> torch.Tensor:
@@ -86,22 +104,52 @@ def polynomial_extrapolation(batch: dict, degree: int = 2) -> torch.Tensor:
     return polynomial_trajectory(batch, steps=1, degree=degree)[:, -1]
 
 
+def _poly_forecast(series: np.ndarray, fps: np.ndarray, tau: np.ndarray, degree: int) -> np.ndarray:
+    n, h, channels = series.shape
+    steps = tau.shape[1]
+    pred = np.empty((n, steps, channels), dtype=np.float32)
+    for i in range(n):
+        t_hist = (np.arange(h, dtype=np.float64) - (h - 1)) / fps[i]
+        for axis in range(channels):
+            try:
+                coef = np.polyfit(t_hist, series[i, :, axis], deg=degree)
+                pred[i, :, axis] = np.polyval(coef, tau[i])
+            except (ValueError, np.linalg.LinAlgError):
+                pred[i, :, axis] = series[i, -1, axis]
+    return pred
+
+
 def polynomial_trajectory(batch: dict, steps: int, degree: int = 2) -> torch.Tensor:
     """Least-squares polynomial in time, extrapolated over the delay."""
     centers = batch_centers(batch).detach().cpu().numpy()
     fps = batch["fps"].detach().cpu().numpy().reshape(-1)
     tau = trajectory_times(batch["delay_ms"].float() / 1000.0, steps).detach().cpu().numpy()
-    n, h, _ = centers.shape
-    pred = np.empty((n, steps, 2), dtype=np.float32)
-    for i in range(n):
-        t_hist = (np.arange(h, dtype=np.float64) - (h - 1)) / fps[i]
-        for axis in range(2):
-            try:
-                coef = np.polyfit(t_hist, centers[i, :, axis], deg=degree)
-                pred[i, :, axis] = np.polyval(coef, tau[i])
-            except (ValueError, np.linalg.LinAlgError):
-                pred[i, :, axis] = centers[i, -1, axis]
+    pred = _poly_forecast(centers, fps, tau, degree)
     return torch.from_numpy(pred).to(device=batch["history_boxes"].device, dtype=torch.float32)
+
+
+def polynomial_log_size(batch: dict, degree: int = 2) -> torch.Tensor:
+    """Polynomial extrapolation of log(width) and log(height)."""
+    log_sizes = batch_log_sizes(batch).detach().cpu().numpy()
+    fps = batch["fps"].detach().cpu().numpy().reshape(-1)
+    delay_s = _delay_seconds(batch).detach().cpu().numpy().reshape(-1, 1)
+    pred = _poly_forecast(log_sizes, fps, delay_s, degree)[:, -1, :]
+    return torch.from_numpy(pred).to(
+        device=batch["history_boxes"].device, dtype=torch.float32
+    )
+
+
+def no_comp_log_size(batch: dict) -> torch.Tensor:
+    return batch_log_sizes(batch)[:, -1]
+
+
+def linear_log_size(batch: dict) -> torch.Tensor:
+    """Constant-velocity extrapolation of log(width) and log(height)."""
+    log_sizes = batch_log_sizes(batch)
+    dt = _frame_dt(batch).to(log_sizes.device)
+    velocity = (log_sizes[:, -1] - log_sizes[:, -2]) / dt[:, None]
+    delay_s = _delay_seconds(batch).to(log_sizes.device)
+    return log_sizes[:, -1] + velocity * delay_s[:, None]
 
 
 def cv_process_noise(dt: torch.Tensor, q: float) -> torch.Tensor:
@@ -226,9 +274,8 @@ def _ca_transition(dt: torch.Tensor) -> torch.Tensor:
     return F
 
 
-def _run_cv(batch: dict, q: float, r: float):
-    obs = batch_centers(batch)
-    dt = _frame_dt(batch).to(obs.device)
+def _cv_filter(obs: torch.Tensor, dt: torch.Tensor, q: float, r: float) -> torch.Tensor:
+    """Run the CV filter over a 2-channel observation series [B, H, 2]."""
     n, h, _ = obs.shape
     velocity = (obs[:, 1] - obs[:, 0]) / dt[:, None]
     state = torch.cat((obs[:, 0], velocity), dim=-1)
@@ -244,6 +291,12 @@ def _run_cv(batch: dict, q: float, r: float):
     for t in range(1, h):
         state, P, _, _ = _kalman_update(state, P, F, Q, H, R, obs[:, t])
     return state
+
+
+def _run_cv(batch: dict, q: float, r: float):
+    obs = batch_centers(batch)
+    dt = _frame_dt(batch).to(obs.device)
+    return _cv_filter(obs, dt, q, r)
 
 
 def _cv_at(state: torch.Tensor, tau: torch.Tensor) -> torch.Tensor:
@@ -266,12 +319,14 @@ def cv_kalman_trajectory(batch: dict, steps: int, q: float, r: float) -> torch.T
     return _cv_at(state, tau)
 
 
-def _run_ca(batch: dict, q: float, r: float):
-    obs = batch_centers(batch)
-    dt = _frame_dt(batch).to(obs.device)
+def _ca_filter(obs: torch.Tensor, dt: torch.Tensor, q: float, r: float) -> torch.Tensor:
+    """Run the CA filter over a 2-channel observation series [B, H, 2]."""
     n, h, _ = obs.shape
     velocity = (obs[:, 1] - obs[:, 0]) / dt[:, None]
-    accel = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / dt[:, None].square()
+    if h >= 3:
+        accel = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / dt[:, None].square()
+    else:
+        accel = torch.zeros_like(obs[:, 0])
     state = torch.cat((obs[:, 0], velocity, accel), dim=-1)
     P = _eye(n, 6, obs) * 100.0
     P[:, 2:6, 2:6] = torch.eye(4, device=obs.device, dtype=obs.dtype) * 1.0e3
@@ -282,6 +337,12 @@ def _run_ca(batch: dict, q: float, r: float):
     for t in range(1, h):
         state, P, _, _ = _kalman_update(state, P, F, Q, H, R, obs[:, t])
     return state
+
+
+def _run_ca(batch: dict, q: float, r: float):
+    obs = batch_centers(batch)
+    dt = _frame_dt(batch).to(obs.device)
+    return _ca_filter(obs, dt, q, r)
 
 
 def _ca_at(state: torch.Tensor, tau: torch.Tensor) -> torch.Tensor:
@@ -337,15 +398,23 @@ def _gaussian_loglik(innovation: torch.Tensor, S: torch.Tensor) -> torch.Tensor:
     return -0.5 * (innovation.shape[-1] * math.log(2.0 * math.pi) + logdet + quad)
 
 
-def _run_imm(batch: dict, q_cv: float, q_ca: float, r: float, stay: float = 0.95):
-    """Two-model IMM. Mode 0 is CV, mode 1 is CA, both in a 6D state."""
+def _imm_filter(
+    obs: torch.Tensor,
+    dt: torch.Tensor,
+    q_cv: float,
+    q_ca: float,
+    r: float,
+    stay: float = 0.95,
+):
+    """Two-model IMM over a 2-channel observation series [B, H, 2]."""
     if not 0.0 < stay < 1.0:
         raise ValueError("stay probability must lie in (0, 1)")
-    obs = batch_centers(batch)
-    dt = _frame_dt(batch).to(obs.device)
     n, h, _ = obs.shape
     velocity = (obs[:, 1] - obs[:, 0]) / dt[:, None]
-    accel = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / dt[:, None].square()
+    if h >= 3:
+        accel = (obs[:, 2] - 2.0 * obs[:, 1] + obs[:, 0]) / dt[:, None].square()
+    else:
+        accel = torch.zeros_like(obs[:, 0])
     cv_state = torch.cat((obs[:, 0], velocity, torch.zeros_like(velocity)), dim=-1)
     ca_state = torch.cat((obs[:, 0], velocity, accel), dim=-1)
     states = torch.stack((cv_state, ca_state), dim=1)
@@ -395,6 +464,13 @@ def _run_imm(batch: dict, q_cv: float, q_ca: float, r: float, stay: float = 0.95
     return states, mu
 
 
+def _run_imm(batch: dict, q_cv: float, q_ca: float, r: float, stay: float = 0.95):
+    """Two-model IMM. Mode 0 is CV, mode 1 is CA, both in a 6D state."""
+    obs = batch_centers(batch)
+    dt = _frame_dt(batch).to(obs.device)
+    return _imm_filter(obs, dt, q_cv, q_ca, r, stay)
+
+
 def _imm_at(states: torch.Tensor, mu: torch.Tensor, tau: torch.Tensor) -> torch.Tensor:
     cv = _cv_at(states[:, 0], tau)
     # CV state is 6D here; _cv_at only reads position and velocity.
@@ -430,6 +506,104 @@ def imm_trajectory(
     return _imm_at(states, mu, tau)
 
 
+def _boxes_from_center_and_log_size(
+    centers: torch.Tensor,
+    pred_log_sizes: torch.Tensor,
+    last_boxes: torch.Tensor,
+) -> torch.Tensor:
+    """Rebuild xywh endpoint boxes from predicted centers and log sizes."""
+    last_log = torch.log(last_boxes[:, 2:4].clamp_min(1e-3))
+    relative = (pred_log_sizes - last_log).clamp(-5.0, 5.0)
+    widths = last_boxes[:, 2].clamp_min(1e-3) * torch.exp(relative[:, 0])
+    heights = last_boxes[:, 3].clamp_min(1e-3) * torch.exp(relative[:, 1])
+    return torch.stack(
+        [
+            centers[:, 0] - widths / 2.0,
+            centers[:, 1] - heights / 2.0,
+            widths,
+            heights,
+        ],
+        dim=-1,
+    )
+
+
+def _cv_log_size_endpoint(
+    batch: dict, q: float = KALMAN_SIZE_Q, r: float = KALMAN_SIZE_R
+) -> torch.Tensor:
+    log_sizes = batch_log_sizes(batch)
+    dt = _frame_dt(batch).to(log_sizes.device)
+    state = _cv_filter(log_sizes, dt, q, r)
+    delay_s = _delay_seconds(batch).to(state.device)
+    return _cv_at(state, delay_s)
+
+
+def _ca_log_size_endpoint(
+    batch: dict, q: float = KALMAN_SIZE_Q, r: float = KALMAN_SIZE_R
+) -> torch.Tensor:
+    log_sizes = batch_log_sizes(batch)
+    dt = _frame_dt(batch).to(log_sizes.device)
+    state = _ca_filter(log_sizes, dt, q, r)
+    delay_s = _delay_seconds(batch).to(state.device)
+    return _ca_at(state, delay_s)
+
+
+def _imm_log_size_endpoint(
+    batch: dict,
+    q_cv: float = KALMAN_SIZE_Q,
+    q_ca: float = KALMAN_SIZE_Q,
+    r: float = KALMAN_SIZE_R,
+) -> torch.Tensor:
+    log_sizes = batch_log_sizes(batch)
+    dt = _frame_dt(batch).to(log_sizes.device)
+    states, mu = _imm_filter(log_sizes, dt, q_cv, q_ca, r)
+    delay_s = _delay_seconds(batch).to(states.device)
+    return _imm_at(states, mu, delay_s)
+
+
+def baseline_forecasts(
+    batch: dict,
+    steps: int,
+    q_cv: float,
+    q_ca: float,
+    q_imm_cv: float,
+    q_imm_ca: float,
+    r: float,
+    poly_degree: int = 2,
+    size_q: float = KALMAN_SIZE_Q,
+    size_r: float = KALMAN_SIZE_R,
+) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
+    """Center trajectories [B, steps, 2] and endpoint boxes [B, 4] per baseline.
+
+    Baselines now predict complete boxes: centers come from the original
+    motion model, while width and height are extrapolated in log-size space by
+    the corresponding method (linear, polynomial, CV/CA/IMM Kalman).
+    """
+    trajectories = {
+        "no_comp": no_comp_trajectory(batch, steps),
+        "linear": linear_trajectory(batch, steps),
+        "polynomial": polynomial_trajectory(batch, steps, poly_degree),
+        "cv_kalman": cv_kalman_trajectory(batch, steps, q_cv, r),
+        "ca_kalman": ca_kalman_trajectory(batch, steps, q_ca, r),
+        "imm": imm_trajectory(batch, steps, q_imm_cv, q_imm_ca, r),
+    }
+    last_boxes = batch["history_boxes"].float()[:, -1]
+    log_size_endpoints = {
+        "no_comp": no_comp_log_size(batch),
+        "linear": linear_log_size(batch),
+        "polynomial": polynomial_log_size(batch, poly_degree),
+        "cv_kalman": _cv_log_size_endpoint(batch, size_q, size_r),
+        "ca_kalman": _ca_log_size_endpoint(batch, size_q, size_r),
+        "imm": _imm_log_size_endpoint(batch, size_q, size_q, size_r),
+    }
+    boxes = {
+        name: _boxes_from_center_and_log_size(
+            trajectory[:, -1], log_size_endpoints[name], last_boxes
+        )
+        for name, trajectory in trajectories.items()
+    }
+    return trajectories, boxes
+
+
 def baseline_trajectories(
     batch: dict,
     steps: int,
@@ -440,12 +614,25 @@ def baseline_trajectories(
     r: float,
     poly_degree: int = 2,
 ) -> dict[str, torch.Tensor]:
-    """Every classical method on this batch. Each tensor is [B, steps, 2]."""
-    return {
-        "no_comp": no_comp_trajectory(batch, steps),
-        "linear": linear_trajectory(batch, steps),
-        "polynomial": polynomial_trajectory(batch, steps, poly_degree),
-        "cv_kalman": cv_kalman_trajectory(batch, steps, q_cv, r),
-        "ca_kalman": ca_kalman_trajectory(batch, steps, q_ca, r),
-        "imm": imm_trajectory(batch, steps, q_imm_cv, q_imm_ca, r),
-    }
+    """Every classical method's center trajectory. Each tensor is [B, steps, 2]."""
+    trajectories, _ = baseline_forecasts(
+        batch, steps, q_cv, q_ca, q_imm_cv, q_imm_ca, r, poly_degree
+    )
+    return trajectories
+
+
+def baseline_endpoint_boxes(
+    batch: dict,
+    steps: int,
+    q_cv: float,
+    q_ca: float,
+    q_imm_cv: float,
+    q_imm_ca: float,
+    r: float,
+    poly_degree: int = 2,
+) -> dict[str, torch.Tensor]:
+    """Every classical method's predicted endpoint box. Each tensor is [B, 4]."""
+    _, boxes = baseline_forecasts(
+        batch, steps, q_cv, q_ca, q_imm_cv, q_imm_ca, r, poly_degree
+    )
+    return boxes

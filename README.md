@@ -55,14 +55,18 @@ mean validation FDE.
 
 ## Models
 
-Classical, closed form after `q` is chosen on the validation ADE:
+Classical, closed form after `q` is chosen on validation FDE:
 
-1. No compensation: repeat the last center
-2. Linear extrapolation
-3. CV Kalman, analytical discrete white-noise `Q(q)`
-4. CA Kalman, analytical discrete white-noise `Q(q)`
-5. IMM with a CV mode and a CA mode; both `q` values are tuned on validation
-6. Quadratic polynomial in time
+1. No compensation: repeat the last center and the last width/height
+2. Linear extrapolation: constant-velocity centers and constant-velocity `log w`, `log h`
+3. CV Kalman, analytical discrete white-noise `Q(q)` on centers; CV filter on `log w`, `log h`
+4. CA Kalman, analytical discrete white-noise `Q(q)` on centers; CA filter on `log w`, `log h`
+5. IMM with a CV mode and a CA mode; both `q` values are tuned on validation; IMM on `log w`, `log h`
+6. Quadratic polynomial in time on centers and on `log w`, `log h`
+
+For size channels, pixel-tuned Kalman `q`/`r` are not directly comparable to
+log-size units, so `log w` / `log h` filters use fixed scale-matched constants
+`KALMAN_SIZE_Q = 1.0` and `KALMAN_SIZE_R = 0.01` (in `data/protocol.py`).
 
 Learned, same training protocol:
 
@@ -70,10 +74,45 @@ Learned, same training protocol:
 2. Delay-aware Transformer: 6 encoder layers, `d=128`, 4 heads, full-window attention
 3. PVT++P_M: 1D conv over the motion tokens, plus a 3D conv on target crops when frame files are present. Without images the visual branch is not applied.
 
-The learned models emit one box at the target time. ADE walks a constant-rate
-path from the last observation to that box. Kalman ADE uses the filter's own
-dynamics, so a CA or IMM path can bend. FDE is the error at the final time
-for every method. Both are Euclidean center errors in pixels.
+## Model output and evaluation protocol
+
+The learned models emit **one 4-D relative motion vector at the target time**
+(normalized center offset `dx, dy` and log size change `log w/w0, log h/h0`).
+Reconstructing the endpoint box gives a complete predicted bounding box
+`(x, y, w, h)`. They do not predict eight independent future boxes.
+
+Both the ground truth and each method are evaluated on a fixed future grid of
+`TRAJ_STEPS = 8` points at fractions `k/8` of the injected delay
+(`anchor + Δ·k/8`, `k = 1..8`):
+
+- ground-truth trajectory: GT box interpolated at those eight fractions;
+- learned models: the predicted endpoint is expanded into a constant-rate
+  center path from the last observed center to the predicted center;
+- classical baselines: their own forecast dynamics produce the eight points
+  (for example, Kalman paths can bend).
+
+ADE is the mean Euclidean center error over those eight points; FDE is the
+center error at the final point (`k = 8`). Thus for learned models ADE is a
+trajectory-shaped proxy derived from one endpoint prediction, not evidence of
+eight separate multi-step predictions.
+
+### Primary metrics
+
+- **FDE** — endpoint center Euclidean error in pixels.
+- **Box IoU** — IoU between the predicted endpoint box and the GT target box.
+- **Box L1** — mean absolute coordinate error `|Δx|, |Δy|, |Δw|, |Δh|` in pixels.
+
+### Secondary / diagnostic metrics
+
+- **ADE** — mean center error over the 8-point future grid (endpoint-expanded
+  path for learned models).
+- **Normalized FDE** — FDE divided by the GT target box diagonal.
+- **Success Rate** — fraction with center error ≤ `0.5 ×` GT box diagonal.
+- **Width MAE / Height MAE** — absolute width and height errors in pixels.
+
+All methods now predict full endpoint boxes: learned models use their predicted
+`log w` / `log h`, and classical baselines extrapolate `log w` / `log h` with
+the same family (linear, polynomial, CV/CA/IMM Kalman).
 
 ## Layout
 
@@ -82,7 +121,7 @@ configs/                # JSON defaults for train and evaluate
 core/                   # Kalman-family baselines and metrics
 data/                   # splits, windows, features, loaders
 models/                 # LSTM, Transformer, PVT++P_M
-tools/                  # train, evaluate, tune, analysis, plot
+tools/                  # train, evaluate, tune, analysis, plot, visualize
 scripts/                # setup and the full protocol runner
 tests/
 results/                # CSVs, figures, bootstrap summary
@@ -113,45 +152,233 @@ unzip -q MOT17Labels.zip -d data/raw/MOT17Labels
 DTB70 is hosted separately on Baidu Netdisk and must be downloaded manually.Therefore, I have already downloaded it and placed these data in the github repo.
 目前是把所有数据集都放在repo里了，便于实验时保持本地和AudoDL训练时的数据统一，也方便写代码，测试完成后会将两个数据集从repo里移除，减小repo的大小。
 
-## Run
+## Experiment protocol
+
+One-time environment setup:
 
 ```bash
 ./scripts/setup.sh
 source .venv/bin/activate
+```
+
+Full protocol (runs all stages below; stops on the first failure):
+
+```bash
 ./scripts/run_protocol.sh
 ```
 
-`run_protocol.sh` tunes Kalman `q`, runs the shared hyperparameter budget
-(learning rate, weight decay, dropout; 9 configs, 5 epochs, same list for
-LSTM, Transformer, and PVT++P_M), retrains each winner for 30 epochs, evaluates
-validation and test, and writes:
+### Stages, commands and outputs
 
-- `results/kalman_q.json` — validation-chosen process-noise scales
-- `results/hparam_search.json` — every trial's validation FDE
-- `results/eval_val.csv`, `results/eval_test.csv` — ADE and FDE
-- `results/per_sample_test.npz` — paired per-window errors
-- `results/analysis.json` — crossover delays and the acceleration fit
-- `results/ade_vs_delay_*.png`, `results/acceleration_tau_DanceTrack.png`
+Every stage can also be run separately. All commands are run from the
+repository root.
 
-The crossover test is a paired block bootstrap over tracks (1000 resamples,
-95% interval). A delay counts as the crossover when the learned ADE is lower
-than the Kalman ADE and the interval stays below zero at that delay and every
-larger delay on the grid.
+| # | Stage | Command (as used by `run_protocol.sh`) | Output |
+| --- | --- | --- | --- |
+| 1 | Unit tests | `python -m unittest discover -s tests -q` | test exit status |
+| 2 | Preprocess / validate data | `python tools/preprocess.py --root data/raw --allow-missing --output data/processed/preprocess_summary.json` | `data/processed/preprocess_summary.json` |
+| 3 | Tune Kalman `q` on validation FDE | `python tools/tune_kalman.py --root data/raw --allow-missing --out results/kalman_q.json --q-min 1 --q-max 1e7 --q-count 8 --imm-count 4` | `results/kalman_q.json` |
+| 4 | Tune neural hyperparameters on validation | `python tools/tune_hparams.py --root data/raw --allow-missing --out results/hparam_search.json` | `results/hparam_search.json` (winner per model) |
+| 5 | Final training with winners (30 epochs, seed 0) | embedded loop: for each model in `results/hparam_search.json`, run `tools/train.py --model <model> --root data/raw --allow-missing --epochs 30 --lr <winner> --weight-decay <winner> --dropout <winner> --output-dir runs/<model> --seed 0` | `runs/<model>/best.pt`, `runs/<model>/history.json` |
+| 6 | Copy final checkpoints | `cp runs/<model>/best.pt checkpoints/<model>.pt` (done by the stage-5 loop) | `checkpoints/{lstm,transformer,pvt}.pt` |
+| 7 | Validation evaluation | `python tools/evaluate.py --root data/raw --split val --allow-missing --kalman-config results/kalman_q.json --checkpoint checkpoints/lstm.pt checkpoints/transformer.pt checkpoints/pvt.pt --out results/eval_val.csv` | `results/eval_val.csv` |
+| 8 | Test evaluation + per-sample dump | `python tools/evaluate.py --root data/raw --split test --allow-missing --kalman-config results/kalman_q.json --checkpoint checkpoints/lstm.pt checkpoints/transformer.pt checkpoints/pvt.pt --out results/eval_test.csv --per-sample results/per_sample_test.npz` | `results/eval_test.csv`, `results/per_sample_test.npz` |
+| 9 | Statistical analysis | `python tools/analysis.py --per-sample results/per_sample_test.npz --val-csv results/eval_val.csv --root data/raw --out-dir results` | `results/analysis.json`, analysis figures |
+| 10 | Plot curves | `python tools/plot.py results/eval_test.csv --out-dir results` | `results/fde_vs_delay_*.png` (FDE default; use `--metric ade` for ADE) |
 
-On DanceTrack test tracklets the script also estimates normal acceleration `a`
-and the delay `τ` where the validation-chosen learned model crosses below
-CV-Kalman. `τ ∝ 2/a` is a log-log slope of -1. The constant-velocity lag
-`(1/2) a τ²` instead predicts a slope of -1/2. The report gives the fitted
-slope, its bootstrap interval, and whether either predicted value sits inside
-that interval.
+Stage 5 details: `run_protocol.sh` reads `results/hparam_search.json`, takes
+each model's `winner` (`lr`, `weight_decay`, `dropout`), trains for 30 epochs
+with seed 0 into `runs/<model>/`, then copies `runs/<model>/best.pt` to
+`checkpoints/<model>.pt`. The model loop covers `lstm`, `transformer`, and
+`pvt`.
+
+Stage 8 details: `evaluate.py` writes one row per
+`(method, dataset, delay_ms)` with columns:
+
+```text
+method,dataset,delay_ms,n,ade,ade_std,fde,fde_std,norm_fde,
+success_0.5diag,iou,width_mae,height_mae,box_l1
+```
+
+`per_sample_test.npz` stores `delay_ms` `[D]`, `methods` `[M]`,
+`dataset/sequence/track_id/anchor_frame` `[N]`, and `ade/fde/iou/box_l1`
+arrays `[D, M, N]`.
+
+Stage 3 details: `tune_kalman.py` selects `q` by minimum mean validation FDE
+and also records validation ADE per trial.
+
+Stage 9 details: the crossover test uses paired block bootstrap over tracks
+(1000 resamples, 95% interval); the primary comparison metric is FDE, while
+the analysis also reports ADE curves. A delay counts as crossover when learned
+error is lower than Kalman error and the interval stays below zero at that
+delay and every larger delay on the grid. On DanceTrack test tracklets the script also
+estimates normal acceleration `a` and the delay `τ` where the
+validation-chosen learned model crosses below CV-Kalman. `τ ∝ 2/a` gives a
+log-log slope of -1; `(1/2) a τ²` gives -1/2.
+
+### `--allow-missing` and dataset coverage
+
+`run_protocol.sh` passes `--allow-missing` to stages 2–8. This means "skip a
+dataset if its directory is absent", **not** "ignore extra datasets". To
+confirm that all three datasets actually participated, inspect the
+preprocessing summary:
+
+```bash
+python - <<'PY'
+import json
+p = json.load(open("data/processed/preprocess_summary.json"))
+print("datasets:", list(p["datasets"]))
+for name, payload in p["datasets"].items():
+    print(name, {s: v["totals"]["sequences"] for s, v in payload["splits"].items()})
+PY
+```
+
+Expected sequence counts are DanceTrack `40 / 10 / 15`, MOT17 `5 / 1 / 1`,
+and DTB70 `50 / 10 / 10`. To require complete data instead of skipping
+missing datasets, omit `--allow-missing` (strict mode raises an error on any
+missing or mis-sized dataset).
+
+## Tracking-style demo video
+
+The final qualitative demo uses **DTB70 test split** sequences, while training
+and quantitative evaluation still use all three datasets (DanceTrack, MOT17,
+DTB70): train splits for training, val splits for hyper-parameter/Kalman-`q`
+selection and checkpoint choice, and test splits for final report tables. The
+DTB70 test split is never used for tuning or model selection; videos are only
+an illustration, not a replacement for the full test-split metrics.
+
+### DTB70 test-split check
+
+`data/raw/DTB70` contains 10 test-split sequences, each with images under
+`<seq>/img/` and annotations in `<seq>/groundtruth_rect.txt`:
+
+| Sequence | GT frames | Images | Missing | FPS |
+| --- | ---: | ---: | ---: | ---: |
+| Car2 | 74 | 74 | 0 | 30 |
+| Car5 | 84 | 84 | 0 | 30 |
+| Motor1 | 78 | 78 | 0 | 30 |
+| MountainBike5 | 107 | 107 | 0 | 30 |
+| RcCar8 | 211 | 211 | 0 | 30 |
+| SUP2 | 133 | 133 | 0 | 30 |
+| Soccer1 | 613 | 613 | 0 | 30 |
+| SpeedCar2 | 308 | 308 | 0 | 30 |
+| Surfing03 | 117 | 117 | 0 | 30 |
+| Zebra | 177 | 177 | 0 | 30 |
+
+All image files are named `00001.jpg ...`, matching GT lines 1..N (0 missing
+images, frame indexes aligned).
+
+### Renderer
+
+`tools/visualize_tracking.py` renders a demo on one raw sequence. It uses the
+dataset's GT track IDs and boxes as the observation stream of a hypothetical
+tracker — it does **not** run a detector or an ID-association tracker. The
+default `--split` is `test` (override with `--split train/val/any` only for
+debugging) and the default `--layout` is `side-by-side`:
+
+- **Left panel**: original frame + GT target box + last observed box + history trail.
+- **Right panel**: original frame + GT target box + delay-compensated prediction(s).
+- **Bottom strip**: per-frame center-error curve (px) for each method.
+
+Colors:
+
+- green: target GT box at the delayed time (`anchor + delay`);
+- blue: last observed box at the anchor frame (`t - delay`);
+- red / other colors: predicted box after delay compensation (one per method);
+- yellow: history centers used as model input.
+
+The overlay shows dataset, sequence, track ID, delay, anchor/display frame,
+method name and endpoint center error (px). `--layout overlay` draws the
+single-panel view without the error curve.
+
+A sequence directory must contain images (for example DTB70 `<seq>/img/`, or
+DanceTrack `dancetrack0001/img1/`). `DanceTrack` annotations in this repo do
+not include videos; download the sequence images before rendering them.
+
+```bash
+# Recommended: DTB70 test sequence, 100 ms and 200 ms, side-by-side comparison
+python tools/visualize_tracking.py \
+  --root data/raw --dataset DTB70 --split test --sequence Surfing03 \
+  --delay-ms 100 --kalman-config results/kalman_q.json \
+  --method checkpoints/transformer.pt \
+  --method checkpoints/lstm.pt \
+  --method cv_kalman \
+  --method no_comp \
+  --out results/visualizations/DTB70/test/Surfing03/comparison_100ms.gif
+
+python tools/visualize_tracking.py \
+  --root data/raw --dataset DTB70 --split test --sequence Surfing03 \
+  --delay-ms 200 --kalman-config results/kalman_q.json \
+  --method checkpoints/transformer.pt \
+  --method checkpoints/lstm.pt \
+  --method cv_kalman \
+  --method no_comp \
+  --out results/visualizations/DTB70/test/Surfing03/comparison_200ms.gif
+
+# Single-model view is also possible
+python tools/visualize_tracking.py \
+  --root data/raw --dataset DTB70 --split test --sequence Zebra \
+  --delay-ms 100 --method checkpoints/transformer.pt \
+  --out results/visualizations/DTB70/test/Zebra/transformer_100ms.gif
+```
+
+Local demo files generated from DTB70 test sequences (GIF because `ffmpeg` is
+not installed here; `.mp4` is produced when `ffmpeg` is available):
+
+```text
+results/visualizations/DTB70/test/Surfing03/comparison_100ms.gif
+results/visualizations/DTB70/test/Surfing03/comparison_200ms.gif
+results/visualizations/DTB70/test/Zebra/comparison_100ms.gif
+results/visualizations/DTB70/test/Zebra/comparison_200ms.gif
+results/visualizations/DTB70/test/Soccer1/comparison_100ms.gif
+results/visualizations/DTB70/test/Soccer1/comparison_200ms.gif
+```
+
+`results/visualizations/` is git-ignored so large GIF/MP4 files are not
+committed.
+
+Useful options: `--history 8`, `--start-frame/--end-frame`, `--max-frames`,
+`--resize-width`, `--fps`, `--frames-dir`, `--track-id`, `--layout`,
+`--split`, and `--kalman-config results/kalman_q.json` for tuned baseline `q`
+values. With `--use-images`, visual models such as `checkpoints/pvt.pt`
+receive history crops when the sequence images are present. Output format
+follows the `--out` suffix (`.gif` uses Pillow; `.mp4` requires `ffmpeg`).
+
+### Quantitative metrics for the DTB70 test split
+
+Videos show only a qualitative slice. Always report the full test-split
+numbers from stage 8 of `scripts/run_protocol.sh`, which includes DTB70 test
+(10 sequences) alongside DanceTrack and MOT17 test:
+
+```bash
+python tools/evaluate.py --root data/raw --split test --allow-missing \
+  --kalman-config results/kalman_q.json \
+  --checkpoint checkpoints/lstm.pt checkpoints/transformer.pt checkpoints/pvt.pt \
+  --out results/eval_test.csv --per-sample results/per_sample_test.npz
+
+# Show the DTB70 test rows (FDE / IoU / Box L1 by method and delay)
+python - <<'PY'
+import csv
+with open("results/eval_test.csv", newline="") as f:
+    rows = [r for r in csv.DictReader(f) if r["dataset"] == "DTB70"]
+for r in sorted(rows, key=lambda r: (float(r["delay_ms"]), r["method"])):
+    print(f'{float(r["delay_ms"]):5.0f} ms  {r["method"]:14s} FDE={float(r["fde"]):7.2f}  IoU={float(r["iou"]):.3f}  BoxL1={float(r["box_l1"]):7.2f}')
+PY
+```
+
+Note the DTB70 domain difference (aerial, single-target sequences) vs
+DanceTrack/MOT17 pedestrians: DTB70 videos illustrate delay compensation on
+aerial scenes, while generalisation claims should rely on the full 3-dataset
+test metrics, not a single clip.
 
 ## This run
 
 > **Note:** the numbers in this section were produced under the earlier
-> protocol that forced DanceTrack to 30 FPS. The pipeline now uses each
-> dataset's native frame rate (DanceTrack is 20 FPS from its `seqinfo.ini`),
-> so these numbers are historical and must be regenerated with
-> `./scripts/run_protocol.sh` before comparing against the new clock.
+> protocol that forced DanceTrack to 30 FPS, before endpoint box metrics
+> (IoU, Box L1, width/height MAE) were added, and while baseline size
+> extrapolation was not modelled. The pipeline now uses each dataset's
+> native frame rate (DanceTrack is 20 FPS from its `seqinfo.ini`) and predicts
+> full boxes for every method, so these numbers are historical and must be
+> regenerated with `./scripts/run_protocol.sh` before comparing.
 
 The numbers below are DanceTrack plus MOT17. DTB70 is in `data/raw` now, but
 this training pass did not include it. Seed `4542` put MOT17-05 (14 FPS) in

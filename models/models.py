@@ -258,6 +258,25 @@ def trajectory_from_motion(
     return last_center[:, None, :] + delta[:, None, :] * fractions[None, :, None]
 
 
+def target_boxes_from_motion(
+    last_boxes: torch.Tensor, target_motion: torch.Tensor
+) -> torch.Tensor:
+    """Reconstruct predicted xywh boxes from the 4-D relative motion."""
+    center = target_centers_from_motion(last_boxes, target_motion)
+    log_scale = target_motion[:, 2:4].clamp(-5.0, 5.0)
+    widths = last_boxes[:, 2].clamp_min(1e-3) * torch.exp(log_scale[:, 0])
+    heights = last_boxes[:, 3].clamp_min(1e-3) * torch.exp(log_scale[:, 1])
+    return torch.stack(
+        [
+            center[:, 0] - widths / 2.0,
+            center[:, 1] - heights / 2.0,
+            widths,
+            heights,
+        ],
+        dim=-1,
+    )
+
+
 def build_model(name: str, **kwargs):
     name = name.lower()
     if name == "lstm":

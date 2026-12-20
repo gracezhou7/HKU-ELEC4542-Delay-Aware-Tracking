@@ -1,7 +1,7 @@
 数据集与划分
 > 实现说明：传统方法含 No-comp、Linear、CV-Kalman、CA-Kalman、IMM、Polynomial；
 > 学习方法含 LSTM、Transformer、PVT++P_M，同一套 Smooth L1 / AdamW / epoch 预算。
-> 指标是轨迹 ADE 和终点 FDE。Kalman 的 q 在 validation ADE 上选择。详见 README.md。
+> 指标是轨迹 ADE、终点 FDE，以及终点框级 IoU/宽度 MAE/高度 MAE。Kalman 的 q 在 validation ADE 上选择。详见 README.md。
 1) DanceTrack
 用官方的40个Train当作我们的Train
 官方的25个Val当作我们的Val和Test（10val&15test），因为官方没有给Test的GT
@@ -48,7 +48,8 @@ step2.2 验证集调参（Validation）
 
 3）Step3 Evaluation
 当所有模型（前面提到的所有Baseline方法，以及我们训练的LSTM和Transformer）都准备好后，进入最后的统一对决和评估。使用前面对3个数据集划分好的Test集合，让所有模型在相同的Episode、相同的观测集O、相同的延迟Δ下进行测试。传统方法直接使用调好q的公式计算。深度学习方法吃入历史特征e（Δ）吐出预测框b_hat (t)。
-评判指标分为两个：ADE（Average Displacement Error) 和 FDE（Final Displacement Error)。ADE是整条预测轨迹与真值的平均欧式距离。FDE是最终目标时刻t的断点误差。
+任务定义为完整 Bounding Box 预测：输入 8 个历史框与延迟 Δ，输出延迟结束时刻的完整框 B_hat(t+Δ)=(x,y,w,h)。学习模型的训练目标为 4 维相对运动（中心偏移 Δcx, Δcy + log 宽高变化 Δlog w, Δlog h）；经典 baseline 也在各自中心运动模型之外，对 log w、log h 使用同一家族（Linear/Polynomial/CV/CA/IMM Kalman）进行外推（Kalman 尺寸通道使用固定尺度匹配参数 KALMAN_SIZE_Q=1.0、KALMAN_SIZE_R=0.01），因此所有方法都输出完整预测框并参与框级指标比较。
+主要指标：FDE（最终时刻中心点欧氏误差）、Box IoU、Box L1（|Δx|,|Δy|,|Δw|,|Δh| 平均绝对误差）。辅助指标：ADE、Normalized FDE、Success Rate、Width MAE、Height MAE。ADE 是在未来 8 个分数时刻（k/8·Δ）上预测中心轨迹与真值中心的平均欧式距离；注意学习模型只输出终点的一个 4 维相对运动，ADE 评估中的 8 个点是由终点展开的恒速直线轨迹采样点，并非 8 个独立模型输出。FDE 是最终目标时刻 t 的中心点误差。Kalman 的 q 在 validation FDE 上选择。
 
 
 4）整理结果&分析

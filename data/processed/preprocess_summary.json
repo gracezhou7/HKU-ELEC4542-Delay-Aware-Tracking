@@ -1,0 +1,1551 @@
+{
+  "root": "data/raw",
+  "config": {
+    "history": 8,
+    "stride": 8,
+    "max_delay_ms": 200.0,
+    "seed": 4542,
+    "strict": false
+  },
+  "datasets": {
+    "DanceTrack": {
+      "splits": {
+        "train": {
+          "totals": {
+            "sequences": 40,
+            "tracks": 419,
+            "frames": 41796,
+            "boxes": 348930,
+            "windows": 41386
+          },
+          "sequences": [
+            {
+              "name": "dancetrack0001",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 703,
+              "tracks": 7,
+              "boxes": 4912,
+              "max_future_frames": 4,
+              "windows": 602
+            },
+            {
+              "name": "dancetrack0002",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 8,
+              "boxes": 9257,
+              "max_future_frames": 4,
+              "windows": 1090
+            },
+            {
+              "name": "dancetrack0006",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1202,
+              "tracks": 9,
+              "boxes": 10559,
+              "max_future_frames": 4,
+              "windows": 1244
+            },
+            {
+              "name": "dancetrack0008",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 883,
+              "tracks": 8,
+              "boxes": 6850,
+              "max_future_frames": 4,
+              "windows": 794
+            },
+            {
+              "name": "dancetrack0012",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 12,
+              "boxes": 13032,
+              "max_future_frames": 4,
+              "windows": 1488
+            },
+            {
+              "name": "dancetrack0015",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 9,
+              "boxes": 10720,
+              "max_future_frames": 4,
+              "windows": 1308
+            },
+            {
+              "name": "dancetrack0016",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 2163,
+              "tracks": 6,
+              "boxes": 12613,
+              "max_future_frames": 4,
+              "windows": 1501
+            },
+            {
+              "name": "dancetrack0020",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 583,
+              "tracks": 40,
+              "boxes": 20174,
+              "max_future_frames": 4,
+              "windows": 2327
+            },
+            {
+              "name": "dancetrack0023",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1483,
+              "tracks": 9,
+              "boxes": 13025,
+              "max_future_frames": 4,
+              "windows": 1561
+            },
+            {
+              "name": "dancetrack0024",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 763,
+              "tracks": 6,
+              "boxes": 4512,
+              "max_future_frames": 4,
+              "windows": 543
+            },
+            {
+              "name": "dancetrack0027",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 403,
+              "tracks": 13,
+              "boxes": 3445,
+              "max_future_frames": 4,
+              "windows": 382
+            },
+            {
+              "name": "dancetrack0029",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1263,
+              "tracks": 7,
+              "boxes": 7886,
+              "max_future_frames": 4,
+              "windows": 978
+            },
+            {
+              "name": "dancetrack0032",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 604,
+              "tracks": 6,
+              "boxes": 3360,
+              "max_future_frames": 4,
+              "windows": 387
+            },
+            {
+              "name": "dancetrack0033",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 803,
+              "tracks": 8,
+              "boxes": 6237,
+              "max_future_frames": 4,
+              "windows": 734
+            },
+            {
+              "name": "dancetrack0037",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 7,
+              "boxes": 8305,
+              "max_future_frames": 4,
+              "windows": 1007
+            },
+            {
+              "name": "dancetrack0039",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1242,
+              "tracks": 5,
+              "boxes": 6092,
+              "max_future_frames": 4,
+              "windows": 720
+            },
+            {
+              "name": "dancetrack0044",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 13,
+              "boxes": 13389,
+              "max_future_frames": 4,
+              "windows": 1333
+            },
+            {
+              "name": "dancetrack0045",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 14,
+              "boxes": 15830,
+              "max_future_frames": 4,
+              "windows": 1835
+            },
+            {
+              "name": "dancetrack0049",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 8,
+              "boxes": 9502,
+              "max_future_frames": 4,
+              "windows": 1146
+            },
+            {
+              "name": "dancetrack0051",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 9,
+              "boxes": 10808,
+              "max_future_frames": 4,
+              "windows": 1335
+            },
+            {
+              "name": "dancetrack0052",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 4,
+              "boxes": 4462,
+              "max_future_frames": 4,
+              "windows": 528
+            },
+            {
+              "name": "dancetrack0053",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1204,
+              "tracks": 5,
+              "boxes": 5954,
+              "max_future_frames": 4,
+              "windows": 713
+            },
+            {
+              "name": "dancetrack0055",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 5,
+              "boxes": 5820,
+              "max_future_frames": 4,
+              "windows": 665
+            },
+            {
+              "name": "dancetrack0057",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 622,
+              "tracks": 6,
+              "boxes": 3004,
+              "max_future_frames": 4,
+              "windows": 358
+            },
+            {
+              "name": "dancetrack0061",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 5,
+              "boxes": 6015,
+              "max_future_frames": 4,
+              "windows": 745
+            },
+            {
+              "name": "dancetrack0062",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 6,
+              "boxes": 6227,
+              "max_future_frames": 4,
+              "windows": 771
+            },
+            {
+              "name": "dancetrack0066",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1202,
+              "tracks": 5,
+              "boxes": 6010,
+              "max_future_frames": 4,
+              "windows": 745
+            },
+            {
+              "name": "dancetrack0068",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 5,
+              "boxes": 6002,
+              "max_future_frames": 4,
+              "windows": 736
+            },
+            {
+              "name": "dancetrack0069",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1403,
+              "tracks": 6,
+              "boxes": 8259,
+              "max_future_frames": 4,
+              "windows": 1014
+            },
+            {
+              "name": "dancetrack0072",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 5,
+              "boxes": 5905,
+              "max_future_frames": 4,
+              "windows": 713
+            },
+            {
+              "name": "dancetrack0074",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 5,
+              "boxes": 5304,
+              "max_future_frames": 4,
+              "windows": 610
+            },
+            {
+              "name": "dancetrack0075",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 803,
+              "tracks": 7,
+              "boxes": 5442,
+              "max_future_frames": 4,
+              "windows": 659
+            },
+            {
+              "name": "dancetrack0080",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1201,
+              "tracks": 16,
+              "boxes": 12040,
+              "max_future_frames": 4,
+              "windows": 1491
+            },
+            {
+              "name": "dancetrack0082",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 603,
+              "tracks": 24,
+              "boxes": 12370,
+              "max_future_frames": 4,
+              "windows": 1497
+            },
+            {
+              "name": "dancetrack0083",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 603,
+              "tracks": 25,
+              "boxes": 14994,
+              "max_future_frames": 4,
+              "windows": 1820
+            },
+            {
+              "name": "dancetrack0086",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 603,
+              "tracks": 16,
+              "boxes": 9496,
+              "max_future_frames": 4,
+              "windows": 1138
+            },
+            {
+              "name": "dancetrack0087",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1003,
+              "tracks": 11,
+              "boxes": 10699,
+              "max_future_frames": 4,
+              "windows": 1273
+            },
+            {
+              "name": "dancetrack0096",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 603,
+              "tracks": 40,
+              "boxes": 15787,
+              "max_future_frames": 4,
+              "windows": 1920
+            },
+            {
+              "name": "dancetrack0098",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 8,
+              "boxes": 8426,
+              "max_future_frames": 4,
+              "windows": 955
+            },
+            {
+              "name": "dancetrack0099",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 603,
+              "tracks": 11,
+              "boxes": 6206,
+              "max_future_frames": 4,
+              "windows": 720
+            }
+          ]
+        },
+        "val": {
+          "totals": {
+            "sequences": 10,
+            "tracks": 104,
+            "frames": 9223,
+            "boxes": 76493,
+            "windows": 9148
+          },
+          "sequences": [
+            {
+              "name": "dancetrack0005",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 4,
+              "boxes": 4739,
+              "max_future_frames": 4,
+              "windows": 574
+            },
+            {
+              "name": "dancetrack0018",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 503,
+              "tracks": 8,
+              "boxes": 2935,
+              "max_future_frames": 4,
+              "windows": 335
+            },
+            {
+              "name": "dancetrack0025",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 803,
+              "tracks": 9,
+              "boxes": 7079,
+              "max_future_frames": 4,
+              "windows": 853
+            },
+            {
+              "name": "dancetrack0026",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 302,
+              "tracks": 19,
+              "boxes": 3993,
+              "max_future_frames": 4,
+              "windows": 338
+            },
+            {
+              "name": "dancetrack0035",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 703,
+              "tracks": 8,
+              "boxes": 5263,
+              "max_future_frames": 4,
+              "windows": 607
+            },
+            {
+              "name": "dancetrack0058",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1601,
+              "tracks": 7,
+              "boxes": 11050,
+              "max_future_frames": 4,
+              "windows": 1365
+            },
+            {
+              "name": "dancetrack0063",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1000,
+              "tracks": 8,
+              "boxes": 7614,
+              "max_future_frames": 4,
+              "windows": 907
+            },
+            {
+              "name": "dancetrack0073",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 703,
+              "tracks": 14,
+              "boxes": 8470,
+              "max_future_frames": 4,
+              "windows": 1033
+            },
+            {
+              "name": "dancetrack0077",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 9,
+              "boxes": 10827,
+              "max_future_frames": 4,
+              "windows": 1341
+            },
+            {
+              "name": "dancetrack0079",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1202,
+              "tracks": 18,
+              "boxes": 14523,
+              "max_future_frames": 4,
+              "windows": 1795
+            }
+          ]
+        },
+        "test": {
+          "totals": {
+            "sequences": 15,
+            "tracks": 169,
+            "frames": 16285,
+            "boxes": 148655,
+            "windows": 17196
+          },
+          "sequences": [
+            {
+              "name": "dancetrack0004",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 4,
+              "boxes": 4586,
+              "max_future_frames": 4,
+              "windows": 541
+            },
+            {
+              "name": "dancetrack0007",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 8,
+              "boxes": 9471,
+              "max_future_frames": 4,
+              "windows": 1149
+            },
+            {
+              "name": "dancetrack0010",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 6,
+              "boxes": 7029,
+              "max_future_frames": 4,
+              "windows": 855
+            },
+            {
+              "name": "dancetrack0014",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 12,
+              "boxes": 12655,
+              "max_future_frames": 4,
+              "windows": 1421
+            },
+            {
+              "name": "dancetrack0019",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 2402,
+              "tracks": 7,
+              "boxes": 16504,
+              "max_future_frames": 4,
+              "windows": 2014
+            },
+            {
+              "name": "dancetrack0030",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1263,
+              "tracks": 6,
+              "boxes": 7572,
+              "max_future_frames": 4,
+              "windows": 938
+            },
+            {
+              "name": "dancetrack0034",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 923,
+              "tracks": 14,
+              "boxes": 11142,
+              "max_future_frames": 4,
+              "windows": 1268
+            },
+            {
+              "name": "dancetrack0041",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1003,
+              "tracks": 22,
+              "boxes": 16738,
+              "max_future_frames": 4,
+              "windows": 1683
+            },
+            {
+              "name": "dancetrack0043",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 183,
+              "tracks": 14,
+              "boxes": 1675,
+              "max_future_frames": 4,
+              "windows": 160
+            },
+            {
+              "name": "dancetrack0047",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 8,
+              "boxes": 9410,
+              "max_future_frames": 4,
+              "windows": 1147
+            },
+            {
+              "name": "dancetrack0065",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 702,
+              "tracks": 5,
+              "boxes": 3505,
+              "max_future_frames": 4,
+              "windows": 430
+            },
+            {
+              "name": "dancetrack0081",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 984,
+              "tracks": 20,
+              "boxes": 18809,
+              "max_future_frames": 4,
+              "windows": 2234
+            },
+            {
+              "name": "dancetrack0090",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1004,
+              "tracks": 14,
+              "boxes": 13142,
+              "max_future_frames": 4,
+              "windows": 1516
+            },
+            {
+              "name": "dancetrack0094",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 603,
+              "tracks": 25,
+              "boxes": 11749,
+              "max_future_frames": 4,
+              "windows": 1277
+            },
+            {
+              "name": "dancetrack0097",
+              "format": "mot",
+              "fps": 20.0,
+              "frames": 1203,
+              "tracks": 4,
+              "boxes": 4668,
+              "max_future_frames": 4,
+              "windows": 563
+            }
+          ]
+        }
+      }
+    },
+    "MOT17": {
+      "splits": {
+        "train": {
+          "totals": {
+            "sequences": 5,
+            "tracks": 299,
+            "frames": 3729,
+            "boxes": 84752,
+            "windows": 9803
+          },
+          "sequences": [
+            {
+              "name": "MOT17-02",
+              "format": "mot",
+              "fps": 30.0,
+              "frames": 600,
+              "tracks": 59,
+              "boxes": 13130,
+              "max_future_frames": 6,
+              "windows": 1378
+            },
+            {
+              "name": "MOT17-04",
+              "format": "mot",
+              "fps": 30.0,
+              "frames": 1050,
+              "tracks": 83,
+              "boxes": 47316,
+              "max_future_frames": 6,
+              "windows": 5789
+            },
+            {
+              "name": "MOT17-09",
+              "format": "mot",
+              "fps": 30.0,
+              "frames": 525,
+              "tracks": 26,
+              "boxes": 4328,
+              "max_future_frames": 6,
+              "windows": 457
+            },
+            {
+              "name": "MOT17-10",
+              "format": "mot",
+              "fps": 30.0,
+              "frames": 654,
+              "tracks": 57,
+              "boxes": 11634,
+              "max_future_frames": 6,
+              "windows": 1269
+            },
+            {
+              "name": "MOT17-11",
+              "format": "mot",
+              "fps": 30.0,
+              "frames": 900,
+              "tracks": 74,
+              "boxes": 8344,
+              "max_future_frames": 6,
+              "windows": 910
+            }
+          ]
+        },
+        "val": {
+          "totals": {
+            "sequences": 1,
+            "tracks": 127,
+            "frames": 837,
+            "boxes": 5526,
+            "windows": 512
+          },
+          "sequences": [
+            {
+              "name": "MOT17-05",
+              "format": "mot",
+              "fps": 14.0,
+              "frames": 837,
+              "tracks": 127,
+              "boxes": 5526,
+              "max_future_frames": 3,
+              "windows": 512
+            }
+          ]
+        },
+        "test": {
+          "totals": {
+            "sequences": 1,
+            "tracks": 110,
+            "frames": 750,
+            "boxes": 11532,
+            "windows": 1306
+          },
+          "sequences": [
+            {
+              "name": "MOT17-13",
+              "format": "mot",
+              "fps": 25.0,
+              "frames": 750,
+              "tracks": 110,
+              "boxes": 11532,
+              "max_future_frames": 5,
+              "windows": 1306
+            }
+          ]
+        }
+      }
+    },
+    "DTB70": {
+      "splits": {
+        "train": {
+          "totals": {
+            "sequences": 50,
+            "tracks": 50,
+            "frames": 11550,
+            "boxes": 11550,
+            "windows": 1377
+          },
+          "sequences": [
+            {
+              "name": "Animal1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 147,
+              "tracks": 1,
+              "boxes": 147,
+              "max_future_frames": 6,
+              "windows": 17
+            },
+            {
+              "name": "Animal3",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 309,
+              "tracks": 1,
+              "boxes": 309,
+              "max_future_frames": 6,
+              "windows": 37
+            },
+            {
+              "name": "Animal4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 167,
+              "tracks": 1,
+              "boxes": 167,
+              "max_future_frames": 6,
+              "windows": 20
+            },
+            {
+              "name": "BMX3",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 121,
+              "tracks": 1,
+              "boxes": 121,
+              "max_future_frames": 6,
+              "windows": 14
+            },
+            {
+              "name": "BMX4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 364,
+              "tracks": 1,
+              "boxes": 364,
+              "max_future_frames": 6,
+              "windows": 44
+            },
+            {
+              "name": "BMX5",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 277,
+              "tracks": 1,
+              "boxes": 277,
+              "max_future_frames": 6,
+              "windows": 33
+            },
+            {
+              "name": "Basketball",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 427,
+              "tracks": 1,
+              "boxes": 427,
+              "max_future_frames": 6,
+              "windows": 52
+            },
+            {
+              "name": "Car6",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 362,
+              "tracks": 1,
+              "boxes": 362,
+              "max_future_frames": 6,
+              "windows": 42
+            },
+            {
+              "name": "Car8",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 319,
+              "tracks": 1,
+              "boxes": 319,
+              "max_future_frames": 6,
+              "windows": 39
+            },
+            {
+              "name": "Girl1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 218,
+              "tracks": 1,
+              "boxes": 218,
+              "max_future_frames": 6,
+              "windows": 26
+            },
+            {
+              "name": "Girl2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 626,
+              "tracks": 1,
+              "boxes": 626,
+              "max_future_frames": 6,
+              "windows": 77
+            },
+            {
+              "name": "Gull1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 120,
+              "tracks": 1,
+              "boxes": 120,
+              "max_future_frames": 6,
+              "windows": 14
+            },
+            {
+              "name": "Horse1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 149,
+              "tracks": 1,
+              "boxes": 149,
+              "max_future_frames": 6,
+              "windows": 17
+            },
+            {
+              "name": "Horse2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 126,
+              "tracks": 1,
+              "boxes": 126,
+              "max_future_frames": 6,
+              "windows": 15
+            },
+            {
+              "name": "Kiting",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 129,
+              "tracks": 1,
+              "boxes": 129,
+              "max_future_frames": 6,
+              "windows": 15
+            },
+            {
+              "name": "ManRunning1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 619,
+              "tracks": 1,
+              "boxes": 619,
+              "max_future_frames": 6,
+              "windows": 76
+            },
+            {
+              "name": "ManRunning2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 260,
+              "tracks": 1,
+              "boxes": 260,
+              "max_future_frames": 6,
+              "windows": 31
+            },
+            {
+              "name": "Motor2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 68,
+              "tracks": 1,
+              "boxes": 68,
+              "max_future_frames": 6,
+              "windows": 7
+            },
+            {
+              "name": "MountainBike1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 109,
+              "tracks": 1,
+              "boxes": 109,
+              "max_future_frames": 6,
+              "windows": 12
+            },
+            {
+              "name": "MountainBike6",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 81,
+              "tracks": 1,
+              "boxes": 81,
+              "max_future_frames": 6,
+              "windows": 9
+            },
+            {
+              "name": "Paragliding3",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 211,
+              "tracks": 1,
+              "boxes": 211,
+              "max_future_frames": 6,
+              "windows": 25
+            },
+            {
+              "name": "Paragliding5",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 220,
+              "tracks": 1,
+              "boxes": 220,
+              "max_future_frames": 6,
+              "windows": 26
+            },
+            {
+              "name": "RaceCar",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 80,
+              "tracks": 1,
+              "boxes": 80,
+              "max_future_frames": 6,
+              "windows": 9
+            },
+            {
+              "name": "RaceCar1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 249,
+              "tracks": 1,
+              "boxes": 249,
+              "max_future_frames": 6,
+              "windows": 30
+            },
+            {
+              "name": "RcCar3",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 181,
+              "tracks": 1,
+              "boxes": 181,
+              "max_future_frames": 6,
+              "windows": 19
+            },
+            {
+              "name": "RcCar5",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 330,
+              "tracks": 1,
+              "boxes": 330,
+              "max_future_frames": 6,
+              "windows": 40
+            },
+            {
+              "name": "RcCar6",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 210,
+              "tracks": 1,
+              "boxes": 210,
+              "max_future_frames": 6,
+              "windows": 25
+            },
+            {
+              "name": "RcCar7",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 287,
+              "tracks": 1,
+              "boxes": 287,
+              "max_future_frames": 6,
+              "windows": 35
+            },
+            {
+              "name": "RcCar9",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 208,
+              "tracks": 1,
+              "boxes": 208,
+              "max_future_frames": 6,
+              "windows": 25
+            },
+            {
+              "name": "SUP4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 295,
+              "tracks": 1,
+              "boxes": 295,
+              "max_future_frames": 6,
+              "windows": 36
+            },
+            {
+              "name": "SUP5",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 222,
+              "tracks": 1,
+              "boxes": 222,
+              "max_future_frames": 6,
+              "windows": 27
+            },
+            {
+              "name": "Sheep1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 391,
+              "tracks": 1,
+              "boxes": 391,
+              "max_future_frames": 6,
+              "windows": 48
+            },
+            {
+              "name": "SkateBoarding4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 201,
+              "tracks": 1,
+              "boxes": 201,
+              "max_future_frames": 6,
+              "windows": 24
+            },
+            {
+              "name": "Skiing2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 178,
+              "tracks": 1,
+              "boxes": 178,
+              "max_future_frames": 6,
+              "windows": 21
+            },
+            {
+              "name": "SnowBoarding2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 117,
+              "tracks": 1,
+              "boxes": 117,
+              "max_future_frames": 6,
+              "windows": 13
+            },
+            {
+              "name": "SnowBoarding6",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 100,
+              "tracks": 1,
+              "boxes": 100,
+              "max_future_frames": 6,
+              "windows": 11
+            },
+            {
+              "name": "Soccer2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 233,
+              "tracks": 1,
+              "boxes": 233,
+              "max_future_frames": 6,
+              "windows": 28
+            },
+            {
+              "name": "StreetBasketball1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 241,
+              "tracks": 1,
+              "boxes": 241,
+              "max_future_frames": 6,
+              "windows": 29
+            },
+            {
+              "name": "StreetBasketball2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 114,
+              "tracks": 1,
+              "boxes": 114,
+              "max_future_frames": 6,
+              "windows": 13
+            },
+            {
+              "name": "StreetBasketball3",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 501,
+              "tracks": 1,
+              "boxes": 501,
+              "max_future_frames": 6,
+              "windows": 61
+            },
+            {
+              "name": "Surfing04",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 158,
+              "tracks": 1,
+              "boxes": 158,
+              "max_future_frames": 6,
+              "windows": 19
+            },
+            {
+              "name": "Surfing06",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 106,
+              "tracks": 1,
+              "boxes": 106,
+              "max_future_frames": 6,
+              "windows": 12
+            },
+            {
+              "name": "Surfing10",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 165,
+              "tracks": 1,
+              "boxes": 165,
+              "max_future_frames": 6,
+              "windows": 19
+            },
+            {
+              "name": "Surfing12",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 135,
+              "tracks": 1,
+              "boxes": 135,
+              "max_future_frames": 6,
+              "windows": 16
+            },
+            {
+              "name": "Vaulting",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 171,
+              "tracks": 1,
+              "boxes": 171,
+              "max_future_frames": 6,
+              "windows": 20
+            },
+            {
+              "name": "Wakeboarding1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 77,
+              "tracks": 1,
+              "boxes": 77,
+              "max_future_frames": 6,
+              "windows": 8
+            },
+            {
+              "name": "Wakeboarding2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 76,
+              "tracks": 1,
+              "boxes": 76,
+              "max_future_frames": 6,
+              "windows": 8
+            },
+            {
+              "name": "Walking",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 395,
+              "tracks": 1,
+              "boxes": 395,
+              "max_future_frames": 6,
+              "windows": 48
+            },
+            {
+              "name": "Yacht2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 239,
+              "tracks": 1,
+              "boxes": 239,
+              "max_future_frames": 6,
+              "windows": 29
+            },
+            {
+              "name": "Yacht4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 461,
+              "tracks": 1,
+              "boxes": 461,
+              "max_future_frames": 6,
+              "windows": 56
+            }
+          ]
+        },
+        "val": {
+          "totals": {
+            "sequences": 10,
+            "tracks": 10,
+            "frames": 2256,
+            "boxes": 2256,
+            "windows": 267
+          },
+          "sequences": [
+            {
+              "name": "Animal2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 149,
+              "tracks": 1,
+              "boxes": 149,
+              "max_future_frames": 6,
+              "windows": 17
+            },
+            {
+              "name": "BMX2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 160,
+              "tracks": 1,
+              "boxes": 160,
+              "max_future_frames": 6,
+              "windows": 19
+            },
+            {
+              "name": "Car4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 217,
+              "tracks": 1,
+              "boxes": 217,
+              "max_future_frames": 6,
+              "windows": 26
+            },
+            {
+              "name": "ChasingDrones",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 212,
+              "tracks": 1,
+              "boxes": 212,
+              "max_future_frames": 6,
+              "windows": 25
+            },
+            {
+              "name": "Gull2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 237,
+              "tracks": 1,
+              "boxes": 237,
+              "max_future_frames": 6,
+              "windows": 28
+            },
+            {
+              "name": "RcCar4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 670,
+              "tracks": 1,
+              "boxes": 670,
+              "max_future_frames": 6,
+              "windows": 81
+            },
+            {
+              "name": "Sheep2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 251,
+              "tracks": 1,
+              "boxes": 251,
+              "max_future_frames": 6,
+              "windows": 30
+            },
+            {
+              "name": "Skiing1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 87,
+              "tracks": 1,
+              "boxes": 87,
+              "max_future_frames": 6,
+              "windows": 10
+            },
+            {
+              "name": "SnowBoarding4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 109,
+              "tracks": 1,
+              "boxes": 109,
+              "max_future_frames": 6,
+              "windows": 12
+            },
+            {
+              "name": "SpeedCar4",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 164,
+              "tracks": 1,
+              "boxes": 164,
+              "max_future_frames": 6,
+              "windows": 19
+            }
+          ]
+        },
+        "test": {
+          "totals": {
+            "sequences": 10,
+            "tracks": 10,
+            "frames": 1902,
+            "boxes": 1902,
+            "windows": 224
+          },
+          "sequences": [
+            {
+              "name": "Car2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 74,
+              "tracks": 1,
+              "boxes": 74,
+              "max_future_frames": 6,
+              "windows": 8
+            },
+            {
+              "name": "Car5",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 84,
+              "tracks": 1,
+              "boxes": 84,
+              "max_future_frames": 6,
+              "windows": 9
+            },
+            {
+              "name": "Motor1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 78,
+              "tracks": 1,
+              "boxes": 78,
+              "max_future_frames": 6,
+              "windows": 9
+            },
+            {
+              "name": "MountainBike5",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 107,
+              "tracks": 1,
+              "boxes": 107,
+              "max_future_frames": 6,
+              "windows": 12
+            },
+            {
+              "name": "RcCar8",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 211,
+              "tracks": 1,
+              "boxes": 211,
+              "max_future_frames": 6,
+              "windows": 25
+            },
+            {
+              "name": "SUP2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 133,
+              "tracks": 1,
+              "boxes": 133,
+              "max_future_frames": 6,
+              "windows": 15
+            },
+            {
+              "name": "Soccer1",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 613,
+              "tracks": 1,
+              "boxes": 613,
+              "max_future_frames": 6,
+              "windows": 75
+            },
+            {
+              "name": "SpeedCar2",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 308,
+              "tracks": 1,
+              "boxes": 308,
+              "max_future_frames": 6,
+              "windows": 37
+            },
+            {
+              "name": "Surfing03",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 117,
+              "tracks": 1,
+              "boxes": 117,
+              "max_future_frames": 6,
+              "windows": 13
+            },
+            {
+              "name": "Zebra",
+              "format": "otb",
+              "fps": 30.0,
+              "frames": 177,
+              "tracks": 1,
+              "boxes": 177,
+              "max_future_frames": 6,
+              "windows": 21
+            }
+          ]
+        }
+      }
+    }
+  },
+  "totals": {
+    "sequences": 142,
+    "tracks": 1298,
+    "frames": 88328,
+    "boxes": 691596,
+    "windows": 81219,
+    "empty_sequences": 0
+  }
+}
